@@ -6,7 +6,7 @@
 @section('content')
 <div class="admin-page-heading">
     <p class="text-muted mb-0">A live overview of consultancy and travel activity.</p>
-    <span class="text-muted small"><i class="fas fa-sync-alt mr-1" aria-hidden="true"></i>Updated {{ now()->format('M d, Y - H:i') }}</span>
+                    <span class="text-muted small"><i class="fas fa-sync-alt mr-1" aria-hidden="true"></i>Updated {{ now()->format('M d, Y - H:i') }}</span>
 </div>
 
 <div class="row" aria-label="Key performance indicators">
@@ -164,11 +164,11 @@
                         </div>
                         <div class="product-info">
                             <a href="{{ route('admin.bookings') }}" class="product-title">
-                                {{ $booking->name }}
+                                {{ \Illuminate\Support\Str::limit(strip_tags($booking->name), 46) }}
                                 <span class="badge badge-warning float-right">Pending</span>
                             </a>
                             <span class="product-description">
-                                {{ $booking->destination ?: 'Destination to be confirmed' }}
+                                {{ \Illuminate\Support\Str::limit(strip_tags($booking->destination ?: 'Destination to be confirmed'), 54) }}
                                 @if($booking->created_at)
                                     &middot; {{ $booking->created_at->format('M d, Y') }}
                                 @endif
