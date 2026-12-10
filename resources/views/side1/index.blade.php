@@ -363,7 +363,7 @@
                             <div class="card-icon" style="background:rgba(29,78,216,0.25);border:1px solid rgba(29,78,216,0.4);color:#60a5fa;"><i class="bi bi-building-fill"></i></div>
                             <h4 class="text-white fw-bold mb-2" style="font-family:'EB Garamond',serif;">Company &amp; Org. Management</h4>
                             <p style="color:rgba(255,255,255,0.7);font-size:0.88rem;margin-bottom:12px;">BRELA · NGO/CSO · Tax Compliance · SACCOS · Org. Structuring</p>
-                            <span style="color:#60a5fa;font-size:0.82rem;font-weight:700;">6 Services &rarr;</span>
+                            <span style="color:#60a5fa;font-size:0.82rem;font-weight:700;">7 Services &rarr;</span>
                         </div>
                     </div>
                 </a>
@@ -960,7 +960,7 @@
             <div class="col-lg-4 col-md-6 k1-animate-scale k1-stagger-{{ $i + 1 }}">
                 <div class="k1-blog-card h-100" style="border-radius:16px;overflow:hidden;border:1px solid #e8d9b8;transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);background:#fff;">
                     <div style="overflow:hidden;position:relative;">
-                        <img src="{{ $blog->image ?? 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80' }}" alt="{{ $blog->title }}" style="width:100%;height:220px;object-fit:cover;transition:transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);">
+                        <img src="{{ $blog->image_url ?? asset('images/blog-placeholder.svg') }}" alt="{{ $blog->title }}" style="width:100%;height:220px;object-fit:cover;transition:transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);">
                         <div style="position:absolute;top:12px;left:12px;background:rgba(201,153,58,0.95);color:white;padding:6px 14px;border-radius:20px;font-size:0.75rem;font-weight:600;">{{ $blog->category }}</div>
                     </div>
                     <div class="p-4">
@@ -1038,76 +1038,6 @@
                 </div>
             </div>
             @endforelse
-        </div>
-    </div>
-</section>
-
-{{-- ═══ TRAVEL SERVICES ═══ --}}
-<section id="travel" class="py-5 position-relative overflow-hidden" style="background:linear-gradient(155deg,#0a1c38 0%,#162c56 100%);">
-    <div style="position:absolute;top:-50px;right:-50px;width:400px;height:400px;background:radial-gradient(circle,rgba(201,153,58,0.1),transparent);border-radius:50%;filter:blur(60px);pointer-events:none;"></div>
-    <div class="container py-4 position-relative" style="z-index:1;">
-        <div class="text-center mb-5">
-            <span class="k1-section-badge" style="background:rgba(201,153,58,0.1);border-color:rgba(201,153,58,0.3);color:var(--gold);"><i class="bi bi-airplane-engined me-2"></i>Travel Services</span>
-            <h2 class="display-4 fw-bold text-white mt-2" style="font-family:'EB Garamond',serif;">We Love Helping Our <span style="color:var(--gold);">Customers</span></h2>
-            <p class="text-white mt-3" style="opacity:0.85;font-size:1.05rem;line-height:1.7;">The services we provide for your travel needs</p>
-        </div>
-        <div class="row g-4">
-            {{-- Airline Ticketing --}}
-            <div class="col-lg-3 col-md-6">
-                <div class="p-4 rounded-4 h-100" style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,153,58,0.2);transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
-                    <div style="width:56px;height:56px;background:linear-gradient(135deg,rgba(201,153,58,0.2),rgba(201,153,58,0.1));border:2px solid rgba(201,153,58,0.3);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
-                        <i class="bi bi-airplane" style="font-size:1.5rem;color:var(--gold);"></i>
-                    </div>
-                    <h5 class="fw-bold text-white mb-3" style="font-family:'EB Garamond',serif;">Airline Ticketing</h5>
-                    <p class="text-white mb-4" style="opacity:0.8;font-size:0.9rem;line-height:1.6;">Fortune Travel is a registered IATA member since 1997. We offer air tickets for all major airlines around the world both international and domestic.</p>
-                    <a href="#contact" class="fw-bold text-decoration-none small" style="color:var(--gold);">Contact Us <i class="bi bi-arrow-right ms-1"></i></a>
-                </div>
-            </div>
-            {{-- Tour Packages --}}
-            <div class="col-lg-3 col-md-6">
-                <div class="p-4 rounded-4 h-100" style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,153,58,0.2);transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
-                    <div style="width:56px;height:56px;background:linear-gradient(135deg,rgba(201,153,58,0.2),rgba(201,153,58,0.1));border:2px solid rgba(201,153,58,0.3);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
-                        <i class="bi bi-suitcase" style="font-size:1.5rem;color:var(--gold);"></i>
-                    </div>
-                    <h5 class="fw-bold text-white mb-3" style="font-family:'EB Garamond',serif;">Tour Packages</h5>
-                    <p class="text-white mb-4" style="opacity:0.8;font-size:0.9rem;line-height:1.6;">From Safaris in Tanzania, Relaxing Zanzibar Beaches or International Locations, we perfectly plan everything for you.</p>
-                    <a href="#contact" class="fw-bold text-decoration-none small" style="color:var(--gold);">Write to us <i class="bi bi-arrow-right ms-1"></i></a>
-                </div>
-            </div>
-            {{-- Pilgrimage Packages --}}
-            <div class="col-lg-3 col-md-6">
-                <div class="p-4 rounded-4 h-100" style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,153,58,0.2);transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
-                    <div style="width:56px;height:56px;background:linear-gradient(135deg,rgba(201,153,58,0.2),rgba(201,153,58,0.1));border:2px solid rgba(201,153,58,0.3);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
-                        <i class="bi bi-stars" style="font-size:1.5rem;color:var(--gold);"></i>
-                    </div>
-                    <h5 class="fw-bold text-white mb-3" style="font-family:'EB Garamond',serif;">Pilgrimage Packages</h5>
-                    <p class="text-white mb-4" style="opacity:0.8;font-size:0.9rem;line-height:1.6;">Give us the opportunity to facilitate your spiritual journeys to all of the holy places around the world.</p>
-                    <a href="#contact" class="fw-bold text-decoration-none small" style="color:var(--gold);">Learn More <i class="bi bi-arrow-right ms-1"></i></a>
-                </div>
-            </div>
-            {{-- Visa Services --}}
-            <div class="col-lg-3 col-md-6">
-                <div class="p-4 rounded-4 h-100" style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,153,58,0.2);transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
-                    <div style="width:56px;height:56px;background:linear-gradient(135deg,rgba(201,153,58,0.2),rgba(201,153,58,0.1));border:2px solid rgba(201,153,58,0.3);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
-                        <i class="bi bi-passport" style="font-size:1.5rem;color:var(--gold);"></i>
-                    </div>
-                    <h5 class="fw-bold text-white mb-3" style="font-family:'EB Garamond',serif;">Visa Services</h5>
-                    <p class="text-white mb-4" style="opacity:0.8;font-size:0.9rem;line-height:1.6;">We assist and facilitate the process of obtaining Visa for Dubai, Tanzania, Thailand, Turkey, India, Egypt and many more.</p>
-                    <a href="#contact" class="fw-bold text-decoration-none small" style="color:var(--gold);">Contact Us <i class="bi bi-arrow-right ms-1"></i></a>
-                </div>
-            </div>
-        </div>
-        <div class="text-center mt-5">
-            <div class="d-inline-flex align-items-center gap-3 p-4 rounded-4" style="background:rgba(201,153,58,0.1);border:1px solid rgba(201,153,58,0.3);">
-                <div class="text-start">
-                    <div class="fw-bold text-white" style="font-size:1.1rem;">Kasimbagu Travel Services</div>
-                    <div class="text-white" style="opacity:0.7;font-size:0.9rem;">Your trusted travel partner</div>
-                </div>
-                <div class="d-flex flex-column gap-2 ms-3" style="font-size:0.88rem;">
-                    <a href="tel:+255690075672" class="text-decoration-none text-white d-flex gap-2"><i class="bi bi-telephone-fill" style="color:var(--gold);"></i>+255 690 075 672</a>
-                    <a href="mailto:info@kasimbagu.com" class="text-decoration-none text-white d-flex gap-2"><i class="bi bi-envelope-fill" style="color:var(--gold);"></i>info@kasimbagu.com</a>
-                </div>
-            </div>
         </div>
     </div>
 </section>

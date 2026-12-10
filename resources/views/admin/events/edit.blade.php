@@ -2,80 +2,84 @@
 
 @section('title', 'Edit Event')
 
+@section('page_title', 'Edit Event')
 @section('content')
-<div class="page-header mb-4">
-    <div class="d-flex justify-content-between align-items-center">
-        <div>
-            <h1 class="h3 mb-1">Edit Event</h1>
-            <p class="text-secondary mb-0">Edit: {{ $event->title }}</p>
-        </div>
-        <a href="{{ route('admin.events') }}" class="btn btn-outline-secondary">
-            <i class="bi bi-arrow-left me-2"></i>Back to Events
-        </a>
-    </div>
+<div class="admin-page-heading">
+    <p class="text-muted mb-0">Update {{ $event->title }}.</p>
+    <a href="{{ route('admin.events') }}" class="btn btn-default"><i class="fas fa-arrow-left mr-1"></i> Back to Events</a>
 </div>
 
-<div class="dashboard-panel-card">
-    <form action="{{ route('admin.events.update', $event->id) }}" method="POST" enctype="multipart/form-data">
+<div class="card admin-card">
+    <div class="card-body">
+    <form action="{{ route('admin.events.update', $event->id) }}" method="POST" enctype="multipart/form-data" data-loading-form>
         @csrf
         @method('PUT')
-        <div class="row g-4">
+        <div class="row">
             <div class="col-md-8">
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">Title *</label>
-                    <input type="text" name="title" class="form-control" required value="{{ old('title', $event->title) }}">
+                <div class="form-group">
+                    <label for="eventTitle">Title <span class="text-danger">*</span></label>
+                    <input id="eventTitle" type="text" name="title" class="form-control @error('title') is-invalid @enderror" required maxlength="255" value="{{ old('title', $event->title) }}">
+                    @error('title')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">Description *</label>
-                    <textarea name="description" class="form-control" rows="5" required>{{ old('description', $event->description) }}</textarea>
+                <div class="form-group">
+                    <label for="eventDescription">Description <span class="text-danger">*</span></label>
+                    <textarea id="eventDescription" name="description" class="form-control @error('description') is-invalid @enderror" rows="5" required>{{ old('description', $event->description) }}</textarea>
+                    @error('description')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">Location *</label>
-                    <input type="text" name="location" class="form-control" required value="{{ old('location', $event->location) }}">
+                <div class="form-group">
+                    <label for="eventLocation">Location <span class="text-danger">*</span></label>
+                    <input id="eventLocation" type="text" name="location" class="form-control @error('location') is-invalid @enderror" required maxlength="255" value="{{ old('location', $event->location) }}">
+                    @error('location')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">Google Maps Link</label>
-                    <input type="url" name="google_maps_link" class="form-control" value="{{ old('google_maps_link', $event->google_maps_link) }}">
+                <div class="form-group">
+                    <label for="eventMapLink">Google Maps Link</label>
+                    <input id="eventMapLink" type="url" name="google_maps_link" class="form-control @error('google_maps_link') is-invalid @enderror" value="{{ old('google_maps_link', $event->google_maps_link) }}" placeholder="https://maps.google.com/...">
                     <small class="text-secondary">Optional: Google Maps URL for the location</small>
+                    @error('google_maps_link')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">Event Date *</label>
-                    <input type="date" name="event_date" class="form-control" required value="{{ old('event_date', $event->event_date ? $event->event_date->format('Y-m-d') : '') }}">
+                <div class="form-group">
+                    <label for="eventDate">Event Date <span class="text-danger">*</span></label>
+                    <input id="eventDate" type="date" name="event_date" class="form-control @error('event_date') is-invalid @enderror" required value="{{ old('event_date', $event->event_date ? $event->event_date->format('Y-m-d') : '') }}">
+                    @error('event_date')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">Event Time</label>
-                    <input type="text" name="event_time" class="form-control" value="{{ old('event_time', $event->event_time) }}" placeholder="e.g., 2:00 PM">
+                <div class="form-group">
+                    <label for="eventTime">Event Time</label>
+                    <input id="eventTime" type="text" name="event_time" class="form-control @error('event_time') is-invalid @enderror" value="{{ old('event_time', $event->event_time) }}" placeholder="e.g., 2:00 PM">
+                    @error('event_time')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">Event Image</label>
-                    <input type="file" name="image" id="eventImage" class="form-control" accept="image/*">
+                <div class="form-group">
+                    <label for="eventImage">Event Image</label>
+                    <input type="file" name="image" id="eventImage" class="form-control @error('image') is-invalid @enderror" accept="image/*">
                     <small class="text-secondary">Optional: Upload new image to replace current (JPG, PNG, GIF, WebP max 2MB)</small>
+                    @error('image')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     <div id="imagePreview" class="mt-3 {{ $event->image ? '' : 'd-none' }}">
                         <img src="{{ $event->image_url }}" alt="Event image" class="img-fluid rounded border" style="max-height: 200px; object-fit: cover;">
                     </div>
                 </div>
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">Sort Order</label>
-                    <input type="number" name="sort_order" class="form-control" value="{{ old('sort_order', $event->sort_order) }}">
+                <div class="form-group">
+                    <label for="eventSortOrder">Sort order</label>
+                    <input id="eventSortOrder" type="number" name="sort_order" class="form-control @error('sort_order') is-invalid @enderror" value="{{ old('sort_order', $event->sort_order) }}">
                     <small class="text-secondary">Lower numbers appear first</small>
+                    @error('sort_order')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
-                <div class="mb-3">
-                    <div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" name="is_published" id="is_published" {{ old('is_published', $event->is_published) ? 'checked' : '' }}>
-                        <label class="form-check-label" for="is_published">Published</label>
+                <div class="form-group">
+                    <div class="custom-control custom-checkbox">
+                        <input class="custom-control-input" type="checkbox" name="is_published" value="1" id="is_published" {{ old('is_published', $event->is_published) ? 'checked' : '' }}>
+                        <label class="custom-control-label" for="is_published">Published</label>
                     </div>
                 </div>
-                <div class="d-flex gap-2">
-                    <button type="submit" class="btn btn-primary flex-grow-1">
-                        <i class="bi bi-check-lg me-2"></i>Update Event
+                <div class="admin-record-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save mr-1"></i>Update Event
                     </button>
-                    <a href="{{ route('admin.events') }}" class="btn btn-outline-secondary">Cancel</a>
+                    <a href="{{ route('admin.events') }}" class="btn btn-default">Cancel</a>
                 </div>
             </div>
         </div>
     </form>
+    </div>
 </div>
 @endsection
 

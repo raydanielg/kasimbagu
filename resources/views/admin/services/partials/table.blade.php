@@ -1,70 +1,85 @@
 <div class="table-responsive">
-    <table class="table">
+    <table class="table table-hover admin-data-table mb-0">
         <thead>
             <tr>
-                <th>Service</th>
-                <th>Category</th>
-                <th>Icon</th>
-                <th>Featured</th>
-                <th>Created</th>
-                <th>Actions</th>
+                <th scope="col">Service</th>
+                <th scope="col">Service Code</th>
+                <th scope="col">Category</th>
+                <th scope="col">Status</th>
+                <th scope="col">Created</th>
+                <th scope="col" class="text-right">Actions</th>
             </tr>
         </thead>
         <tbody>
-            @if($services->count() > 0)
-                @foreach($services as $service)
+            @forelse($services as $service)
                 <tr>
                     <td>
-                        <div class="fw-bold text-dark">{{ $service->name }}</div>
-                        <div class="text-muted small">{{ Str::limit($service->short_description, 50) }}</div>
+                        <a href="{{ route('admin.services.show', $service->id) }}" class="admin-row-title">{{ $service->name }}</a>
+                        <div class="text-muted small mt-1">{{ Str::limit($service->short_description, 85) }}</div>
                     </td>
+                    <td><code class="admin-code">{{ $service->slug }}</code></td>
+                    <td><span class="badge badge-light admin-category-badge">{{ ucfirst($service->category) }}</span></td>
                     <td>
-                        <span class="badge" style="background: #e0f2fe; color: #0369a1;">{{ ucfirst($service->category) }}</span>
-                    </td>
-                    <td>
-                        <i class="bi {{ $service->icon }} text-primary" style="color: {{ $service->icon_color }} !important; font-size: 1.2rem;"></i>
-                    </td>
-                    <td>
-                        @if($service->is_featured)
-                            <span class="badge badge-success">Yes</span>
+                        @if($service->is_active)
+                            <span class="badge badge-success admin-status-badge">Active</span>
                         @else
-                            <span class="badge badge-warning">No</span>
+                            <span class="badge badge-secondary admin-status-badge">Inactive</span>
+                        @endif
+                        @if($service->is_featured)
+                            <span class="badge badge-warning admin-status-badge admin-featured-badge ml-1">Featured</span>
                         @endif
                     </td>
-                    <td>{{ $service->created_at->format('M d, Y') }}</td>
-                    <td>
-                        <div class="d-flex gap-2">
-                            <a href="{{ route('admin.services.show', $service->id) }}" class="btn btn-sm btn-light border" title="View">
-                                <i class="bi bi-eye"></i>
+                    <td class="text-nowrap">{{ optional($service->created_at)->format('M d, Y') }}</td>
+                    <td class="text-right">
+                        <div class="btn-group btn-group-sm admin-row-actions" role="group" aria-label="Actions for {{ $service->name }}">
+                            <a href="{{ route('admin.services.show', $service->id) }}" class="btn btn-default" title="View service" aria-label="View {{ $service->name }}">
+                                <i class="fas fa-eye"></i>
                             </a>
-                            <a href="{{ route('admin.services.edit', $service->id) }}" class="btn btn-sm border" style="background: #fef3c7; color: #d97706; border-color: #fde68a !important;" title="Edit">
-                                <i class="bi bi-pencil"></i>
+                            <a href="{{ route('admin.services.edit', $service->id) }}" class="btn btn-default" title="Edit service" aria-label="Edit {{ $service->name }}">
+                                <i class="fas fa-pencil-alt"></i>
                             </a>
-                            <form action="{{ route('admin.services.destroy', $service->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this service?');">
+                            <form action="{{ route('admin.services.toggle', $service->id) }}" method="POST" class="d-inline admin-async-form" data-confirm="toggle-service" data-service-name="{{ $service->name }}" data-service-active="{{ $service->is_active ? '1' : '0' }}">
+                                @csrf
+                                @method('PUT')
+                                <button type="submit" class="btn btn-default {{ $service->is_active ? 'text-warning' : 'text-success' }}" title="{{ $service->is_active ? 'Deactivate service' : 'Activate service' }}" aria-label="{{ $service->is_active ? 'Deactivate' : 'Activate' }} {{ $service->name }}">
+                                    <i class="fas fa-{{ $service->is_active ? 'pause' : 'play' }}"></i>
+                                </button>
+                            </form>
+                            <form action="{{ route('admin.services.destroy', $service->id) }}" method="POST" class="d-inline admin-async-form" data-confirm="delete-service" data-confirm-title="Delete service?" data-confirm-text="This service will be permanently removed from the website." data-confirm-button="Delete service">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="btn btn-sm border" style="background: #fef2f2; color: #ef4444; border-color: #fecaca !important;" title="Delete">
-                                    <i class="bi bi-trash"></i>
+                                <button type="submit" class="btn btn-default text-danger" title="Delete service" aria-label="Delete {{ $service->name }}">
+                                    <i class="fas fa-trash"></i>
                                 </button>
                             </form>
                         </div>
                     </td>
                 </tr>
-                @endforeach
-            @else
+            @empty
                 <tr>
-                    <td colspan="6" class="text-center text-muted py-5">
-                        <i class="bi bi-inbox" style="font-size: 3rem; opacity: 0.5;"></i>
-                        <p class="mt-3 mb-0">No services found matching filters.</p>
-                        <a href="{{ route('admin.services.create') }}" class="btn btn-primary mt-3" style="background: var(--primary); border: none;">Add Your First Service</a>
+                    <td colspan="6">
+                        <div class="admin-empty-state">
+                            <i class="fas fa-briefcase" aria-hidden="true"></i>
+                            <h4>No services found</h4>
+                            <p>Try changing your filters, or add a service to get started.</p>
+                            <a href="{{ route('admin.services.create') }}" class="btn btn-primary btn-sm">Add New Service</a>
+                        </div>
                     </td>
                 </tr>
-            @endif
+            @endforelse
         </tbody>
     </table>
 </div>
-@if($services->hasPages())
-<div class="p-4 border-top" style="border-color: var(--border-color);">
-    {{ $services->links('pagination::bootstrap-4') }}
+
+<div class="card-footer clearfix">
+    <div class="float-left text-muted small pt-2 admin-table-range">
+        @if($services->total())
+            Showing {{ $services->firstItem() }}–{{ $services->lastItem() }} of {{ $services->total() }}
+        @else
+            Showing 0 services
+        @endif
+    </div>
+    @if($services->hasPages())
+        <div class="float-right">{{ $services->links('pagination::bootstrap-4') }}</div>
+    @endif
 </div>
-@endif

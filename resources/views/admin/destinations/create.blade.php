@@ -4,92 +4,99 @@
 @section('page_title', 'Add Destination')
 
 @section('content')
-<div class="page-header">
-    <h1>Add New Destination</h1>
-    <p>Create a destination for flight and visa applications.</p>
+<div class="admin-page-heading">
+    <p class="text-muted mb-0">Create a destination for flight and visa applications.</p>
+    <a href="{{ route('admin.destinations') }}" class="btn btn-default"><i class="fas fa-arrow-left mr-1"></i> Back to Destinations</a>
 </div>
 
-<div class="data-table">
-    <div class="p-4">
-        <form action="{{ route('admin.destinations.store') }}" method="POST">
+<div class="card admin-card">
+    <div class="card-body">
+        <form action="{{ route('admin.destinations.store') }}" method="POST" data-loading-form>
             @csrf
 
             <div class="row">
                 <div class="col-lg-8">
                     <div class="row">
                         <div class="col-md-6 mb-4">
-                            <label class="form-label fw-semibold">Destination Name</label>
-                            <input type="text" name="name" class="form-control" value="{{ old('name') }}" placeholder="e.g. Dubai" required>
+                            <label for="destinationName">Destination Name <span class="text-danger">*</span></label>
+                            <input id="destinationName" type="text" name="name" class="form-control @error('name') is-invalid @enderror" value="{{ old('name') }}" placeholder="e.g. Dubai" required>
+                            @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
                         <div class="col-md-6 mb-4">
-                            <label class="form-label fw-semibold">Country</label>
-                            <input type="text" name="country" class="form-control" value="{{ old('country') }}" placeholder="e.g. United Arab Emirates" required>
+                            <label for="destinationCountry">Country <span class="text-danger">*</span></label>
+                            <input id="destinationCountry" type="text" name="country" class="form-control @error('country') is-invalid @enderror" value="{{ old('country') }}" placeholder="e.g. United Arab Emirates" required>
+                            @error('country')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
                     </div>
 
                     <div class="mb-4">
-                        <label class="form-label fw-semibold">Region</label>
-                        <select name="region" class="form-select" required>
+                        <label for="destinationRegion">Region <span class="text-danger">*</span></label>
+                        <select id="destinationRegion" name="region" class="form-control @error('region') is-invalid @enderror" required>
                             <option value="">Select Region</option>
-                            <option value="Middle East">Middle East</option>
-                            <option value="Europe">Europe</option>
-                            <option value="Asia">Asia</option>
-                            <option value="North America">North America</option>
-                            <option value="Africa">Africa</option>
+                            @foreach($regions as $region)
+                                <option value="{{ $region }}" {{ old('region') === $region ? 'selected' : '' }}>{{ $region }}</option>
+                            @endforeach
                         </select>
+                        @error('region')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
 
                     <div class="mb-4">
-                        <label class="form-label fw-semibold">Description</label>
-                        <textarea name="description" class="form-control" rows="5" placeholder="Highlight why this is a great travel and business hub..." required>{{ old('description') }}</textarea>
+                        <label for="destinationDescription">Description <span class="text-danger">*</span></label>
+                        <textarea id="destinationDescription" name="description" class="form-control @error('description') is-invalid @enderror" rows="5" placeholder="Highlight why this is a great travel and business hub..." required>{{ old('description') }}</textarea>
+                        @error('description')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
 
                     <div class="row">
                         <div class="col-md-6 mb-4">
-                            <label class="form-label fw-semibold">Visa Type</label>
-                            <input type="text" name="visa_type" class="form-control" value="{{ old('visa_type') }}" placeholder="e.g. E-Visa / Visa Required">
+                        <label for="destinationVisaType">Visa Type</label>
+                        <input id="destinationVisaType" type="text" name="visa_type" class="form-control @error('visa_type') is-invalid @enderror" value="{{ old('visa_type') }}" placeholder="e.g. E-Visa / Visa Required">
+                        @error('visa_type')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
                         <div class="col-md-6 mb-4">
-                            <label class="form-label fw-semibold">Flight Duration</label>
-                            <input type="text" name="flight_duration" class="form-control" value="{{ old('flight_duration') }}" placeholder="e.g. 5 hours">
+                        <label for="destinationFlightDuration">Flight Duration</label>
+                        <input id="destinationFlightDuration" type="text" name="flight_duration" class="form-control @error('flight_duration') is-invalid @enderror" value="{{ old('flight_duration') }}" placeholder="e.g. 5 hours">
+                        @error('flight_duration')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
                     </div>
 
                     <div class="mb-4">
-                        <label class="form-label fw-semibold">Best Season to Visit</label>
-                        <input type="text" name="best_season" class="form-control" value="{{ old('best_season') }}" placeholder="e.g. November to March">
+                        <label for="destinationBestSeason">Best Season to Visit</label>
+                        <input id="destinationBestSeason" type="text" name="best_season" class="form-control @error('best_season') is-invalid @enderror" value="{{ old('best_season') }}" placeholder="e.g. November to March">
+                        @error('best_season')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
                 </div>
 
                 <div class="col-lg-4">
                     <div class="mb-4">
-                        <label class="form-label fw-semibold">Destination Image URL</label>
-                        <input type="url" name="image_url" class="form-control" value="{{ old('image_url') }}" placeholder="https://images.unsplash.com/...">
+                        <label for="destinationImageUrl">Destination Image URL</label>
+                        <input id="destinationImageUrl" type="url" name="image_url" class="form-control @error('image_url') is-invalid @enderror" value="{{ old('image_url') }}" placeholder="https://images.unsplash.com/...">
                         <small class="text-muted">Direct link to an Unsplash or similar image file</small>
+                        @error('image_url')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
 
                     <div class="mb-4">
-                        <div class="form-check form-switch mb-3">
-                            <input class="form-check-input" type="checkbox" name="visa_required" id="visa_required" style="width: 50px; height: 25px;" checked>
-                            <label class="form-check-label ms-2" for="visa_required">Visa Required</label>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" name="visa_required" id="visa_required" value="1" {{ old('visa_required', true) ? 'checked' : '' }}>
+                            <label class="form-check-label" for="visa_required">Visa Required</label>
                         </div>
-                        <div class="form-check form-switch mb-3">
-                            <input class="form-check-input" type="checkbox" name="is_popular" id="is_popular" style="width: 50px; height: 25px;">
-                            <label class="form-check-label ms-2" for="is_popular">Popular Destination</label>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" name="is_popular" id="is_popular" value="1" {{ old('is_popular') ? 'checked' : '' }}>
+                            <label class="form-check-label" for="is_popular">Popular Destination</label>
                         </div>
-                        <div class="form-check form-switch mb-3">
-                            <input class="form-check-input" type="checkbox" name="is_active" id="is_active" style="width: 50px; height: 25px;" checked>
-                            <label class="form-check-label ms-2" for="is_active">Active & Visible</label>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" name="is_active" id="is_active" value="1" {{ old('is_active', true) ? 'checked' : '' }}>
+                            <label class="form-check-label" for="is_active">Active & Visible</label>
                         </div>
                     </div>
 
                     <div class="mb-4">
-                        <label class="form-label fw-semibold">Sort Order</label>
-                        <input type="number" name="sort_order" class="form-control" value="{{ old('sort_order', 0) }}" required>
+                        <label for="destinationSortOrder">Sort order</label>
+                        <input id="destinationSortOrder" type="number" name="sort_order" class="form-control @error('sort_order') is-invalid @enderror" value="{{ old('sort_order', 0) }}" required>
+                        @error('sort_order')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
 
-                    <div class="d-flex gap-2 mt-4">
-                        <button type="submit" class="btn btn-primary flex-grow-1" style="background: var(--primary); border: none;">Create Destination</button>
+                    <div class="d-flex flex-wrap mt-4">
+                        <button type="submit" class="btn btn-primary flex-grow-1">Create Destination</button>
                         <a href="{{ route('admin.destinations') }}" class="btn btn-light">Cancel</a>
                     </div>
                 </div>

@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [App\Http\Controllers\PageController::class, 'side1Index'])->name('home');
 
-Auth::routes();
+Auth::routes(['register' => false]);
 
 Route::get('/dashboard', [App\Http\Controllers\HomeController::class, 'index'])->name('dashboard');
 
@@ -78,6 +78,9 @@ Route::post('/bookings/store', [App\Http\Controllers\BookingController::class, '
 // ─── Admin Dashboard ────────────────────────────────────
 Route::middleware(['auth'])->group(function () {
     Route::get('/admin/dashboard', [App\Http\Controllers\AdminController::class, 'dashboard'])->name('admin.dashboard');
+    Route::get('/admin/settings', [App\Http\Controllers\AdminController::class, 'accountSettings'])->name('admin.settings');
+    Route::put('/admin/settings/profile', [App\Http\Controllers\AdminController::class, 'accountSettingsUpdate'])->name('admin.settings.profile');
+    Route::put('/admin/settings/password', [App\Http\Controllers\AdminController::class, 'accountPasswordUpdate'])->name('admin.settings.password');
 
     // Services Management
     Route::get('/admin/services', [App\Http\Controllers\AdminController::class, 'servicesIndex'])->name('admin.services');
@@ -87,6 +90,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/admin/services/{id}/edit', [App\Http\Controllers\AdminController::class, 'servicesEdit'])->name('admin.services.edit');
     Route::put('/admin/services/{id}', [App\Http\Controllers\AdminController::class, 'servicesUpdate'])->name('admin.services.update');
     Route::delete('/admin/services/{id}', [App\Http\Controllers\AdminController::class, 'servicesDestroy'])->name('admin.services.destroy');
+    Route::put('/admin/services/{id}/toggle', [App\Http\Controllers\AdminController::class, 'servicesToggle'])->name('admin.services.toggle');
 
     // Inquiries Management
     Route::get('/admin/inquiries', [App\Http\Controllers\AdminController::class, 'inquiriesIndex'])->name('admin.inquiries');
@@ -95,6 +99,8 @@ Route::middleware(['auth'])->group(function () {
 
     // Users Management
     Route::get('/admin/users', [App\Http\Controllers\AdminController::class, 'usersIndex'])->name('admin.users');
+    Route::get('/admin/users/create', [App\Http\Controllers\AdminController::class, 'usersCreate'])->name('admin.users.create');
+    Route::post('/admin/users', [App\Http\Controllers\AdminController::class, 'usersStore'])->name('admin.users.store');
     Route::get('/admin/users/{id}', [App\Http\Controllers\AdminController::class, 'usersShow'])->name('admin.users.show');
     Route::delete('/admin/users/{id}', [App\Http\Controllers\AdminController::class, 'usersDestroy'])->name('admin.users.destroy');
 

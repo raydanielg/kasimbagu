@@ -1,12 +1,12 @@
-<div class="data-table">
-    <table class="table table-hover mb-0">
+<div class="table-responsive">
+    <table class="table table-hover admin-data-table mb-0">
         <thead>
             <tr>
-                <th>Title</th>
-                <th>Date</th>
-                <th>Location</th>
-                <th>Status</th>
-                <th>Actions</th>
+                <th scope="col">Title</th>
+                <th scope="col">Date</th>
+                <th scope="col">Location</th>
+                <th scope="col">Status</th>
+                <th scope="col" class="text-right">Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -21,36 +21,36 @@
                     <small class="text-secondary">{{ $event->event_time ?? '' }}</small>
                 </td>
                 <td>{{ $event->location }}</td>
-                <td>
+                <td class="event-status-cell">
                     @if($event->is_published)
-                        <span class="badge badge-success">Published</span>
+                        <span class="badge badge-success admin-published-badge">Published</span>
                     @else
-                        <span class="badge badge-warning">Draft</span>
+                        <span class="badge badge-warning admin-published-badge">Draft</span>
                     @endif
                 </td>
-                <td>
-                    <div class="btn-group btn-group-sm">
+                <td class="text-right">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="Actions for {{ $event->title }}">
                         <a href="{{ route('admin.events.show', $event->id) }}" class="btn btn-outline-secondary" title="View">
-                            <i class="bi bi-eye"></i>
+                            <i class="fas fa-eye"></i>
                         </a>
                         <a href="{{ route('admin.events.edit', $event->id) }}" class="btn btn-outline-primary" title="Edit">
-                            <i class="bi bi-pencil"></i>
+                            <i class="fas fa-pencil-alt"></i>
                         </a>
-                        <button onclick="togglePublish({{ $event->id }})" class="btn btn-outline-{{ $event->is_published ? 'warning' : 'success' }}" title="{{ $event->is_published ? 'Unpublish' : 'Publish' }}">
-                            <i class="bi bi-{{ $event->is_published ? 'eye-slash' : 'check-lg' }}"></i>
+                        <button type="button" data-publish-url="{{ route('admin.events.toggle', $event->id) }}" data-publish-label="{{ $event->is_published ? 'Unpublish' : 'Publish' }}" data-item-status data-is-published="{{ $event->is_published ? '1' : '0' }}" class="btn btn-outline-{{ $event->is_published ? 'warning' : 'success' }} admin-publish-toggle" title="{{ $event->is_published ? 'Unpublish' : 'Publish' }}" aria-label="{{ $event->is_published ? 'Unpublish' : 'Publish' }} {{ $event->title }}" data-item-type="event">
+                            <i class="fas fa-{{ $event->is_published ? 'eye-slash' : 'check' }}"></i>
                         </button>
-                        <form action="{{ route('admin.events.destroy', $event->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this event?');">
+                        <form action="{{ route('admin.events.destroy', $event->id) }}" method="POST" class="admin-async-form" data-confirm="delete-record" data-confirm-title="Delete event?" data-confirm-text="This event will be permanently removed." data-confirm-button="Delete event" data-record-label="event">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="btn btn-outline-danger" title="Delete">
-                                <i class="bi bi-trash"></i>
+                            <button type="submit" class="btn btn-outline-danger" title="Delete" aria-label="Delete {{ $event->title }}">
+                                <i class="fas fa-trash"></i>
                             </button>
                         </form>
                     </div>
                 </td>
             </tr>
             @empty
-            <tr>
+            <tr data-event-row="{{ $event->id }}">
                 <td colspan="5" class="text-center py-5">
                     <div class="text-secondary">
                         <i class="bi bi-calendar-x display-4 d-block mb-2"></i>
@@ -64,25 +64,7 @@
 </div>
 
 @if($events->hasPages())
-<div class="data-table-footer">
+<div class="card-footer clearfix">
     {{ $events->links('pagination::bootstrap-4') }}
 </div>
 @endif
-
-<script>
-function togglePublish(id) {
-    fetch(`{{ route('admin.events.toggle', ':id') }}`.replace(':id', id), {
-        method: 'PUT',
-        headers: {
-            'X-CSRF-TOKEN': '{{ csrf_token() }}',
-            'Content-Type': 'application/json'
-        }
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            location.reload();
-        }
-    });
-}
-</script>

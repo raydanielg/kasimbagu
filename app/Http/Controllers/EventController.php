@@ -52,13 +52,26 @@ class EventController extends Controller
             $query->where('is_published', $request->status === 'published');
         }
 
-        $events = $query->orderBy('event_date', 'desc')->orderBy('sort_order')->paginate(10);
+        $sort = $request->get('sort', 'newest');
+        switch ($sort) {
+            case 'title':
+                $query->orderBy('title');
+                break;
+            case 'oldest':
+                $query->orderBy('event_date')->orderBy('sort_order');
+                break;
+            default:
+                $query->orderBy('event_date')->orderBy('sort_order');
+                $sort = 'newest';
+        }
+
+        $events = $query->paginate(10)->appends($request->query());
 
         if ($request->ajax()) {
             return view('admin.events.partials.table', compact('events'))->render();
         }
 
-        return view('admin.events.index', compact('events'));
+        return view('admin.events.index', compact('events', 'sort'));
     }
 
     // Admin: Create form
@@ -83,6 +96,7 @@ class EventController extends Controller
         ]);
 
         $validated['slug'] = Str::slug($validated['title']);
+        $validated['slug'] = $this->uniqueSlug($validated['slug']);
         $validated['is_published'] = $request->has('is_published');
 
         if ($request->hasFile('image')) {
@@ -128,6 +142,7 @@ class EventController extends Controller
         ]);
 
         $validated['slug'] = Str::slug($validated['title']);
+        $validated['slug'] = $this->uniqueSlug($validated['slug'], $event->id);
         $validated['is_published'] = $request->has('is_published');
 
         if ($request->hasFile('image')) {
@@ -152,6 +167,11 @@ class EventController extends Controller
             Storage::disk('public')->delete($event->image);
         }
         $event->delete();
+
+        if (request()->expectsJson()) {
+            return response()->json(['success' => true, 'message' => 'Event deleted successfully.']);
+        }
+
         return redirect()->route('admin.events')->with('success', 'Event deleted successfully.');
     }
 
@@ -161,6 +181,26 @@ class EventController extends Controller
         $event = Event::findOrFail($id);
         $event->is_published = !$event->is_published;
         $event->save();
-        return response()->json(['success' => true, 'is_published' => $event->is_published]);
+        return response()->json([
+            'success' => true,
+            'message' => 'Event ' . ($event->is_published ? 'published' : 'unpublished') . ' successfully.',
+            'is_published' => $event->is_published,
+        ]);
+    }
+
+    private function uniqueSlug($baseSlug, $ignoreId = null)
+    {
+        $slug = $baseSlug;
+        $suffix = 2;
+
+        while (Event::where('slug', $slug)
+            ->when($ignoreId, function ($query) use ($ignoreId) {
+                $query->where('id', '!=', $ignoreId);
+            })
+            ->exists()) {
+            $slug = $baseSlug . '-' . $suffix++;
+        }
+
+        return $slug;
     }
 }

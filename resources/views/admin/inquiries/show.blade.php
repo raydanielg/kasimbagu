@@ -4,14 +4,11 @@
 @section('page_title', 'Inquiry Details')
 
 @section('content')
-<div class="page-header d-flex justify-content-between align-items-center">
-    <div>
-        <h1>Inquiry Details</h1>
-        <p>View customer inquiry information.</p>
-    </div>
+<div class="admin-page-heading">
+    <p class="text-muted mb-0">Review the submitted customer message and contact details.</p>
     <div class="d-flex gap-2">
-        <a href="mailto:{{ $inquiry->email }}" class="btn btn-primary" style="background: var(--primary); border: none;">
-            <i class="bi bi-envelope me-2"></i>Reply via Email
+        <a href="mailto:{{ $inquiry->email }}" class="btn btn-primary">
+            <i class="fas fa-envelope mr-1"></i>Reply via Email
         </a>
         <a href="{{ route('admin.inquiries') }}" class="btn btn-light border">
             <i class="bi bi-arrow-left me-2"></i>Back
@@ -19,13 +16,11 @@
     </div>
 </div>
 
-<div class="row g-4">
+<div class="row">
     <div class="col-lg-8">
-        <div class="data-table">
-            <div class="p-4 border-bottom" style="border-color: var(--border-color);">
-                <h5 class="mb-0 fw-bold text-dark">Customer Information</h5>
-            </div>
-            <div class="p-4">
+        <div class="card admin-card">
+            <div class="card-header"><h3 class="card-title">Customer Information</h3></div>
+            <div class="card-body">
                 <div class="row">
                     <div class="col-md-6 mb-4">
                         <label class="text-muted small fw-semibold">Full Name</label>
@@ -34,7 +29,7 @@
                     <div class="col-md-6 mb-4">
                         <label class="text-muted small fw-semibold">Email</label>
                         <div class="text-dark">
-                            <a href="mailto:{{ $inquiry->email }}" class="text-decoration-none fw-semibold" style="color: var(--primary);">{{ $inquiry->email }}</a>
+                            <a href="mailto:{{ $inquiry->email }}" class="text-decoration-none font-weight-bold">{{ $inquiry->email }}</a>
                         </div>
                     </div>
                     <div class="col-md-6 mb-4">
@@ -45,7 +40,7 @@
                         <label class="text-muted small fw-semibold">Service</label>
                         <div>
                             @if($inquiry->service)
-                                <span class="badge" style="background: #e0f2fe; color: #0369a1;">{{ $inquiry->service }}</span>
+                                <span class="badge badge-info">{{ $inquiry->service }}</span>
                             @else
                                 <span class="text-muted">N/A</span>
                             @endif
@@ -63,22 +58,18 @@
             </div>
         </div>
 
-        <div class="data-table mt-4">
-            <div class="p-4 border-bottom" style="border-color: var(--border-color);">
-                <h5 class="mb-0 fw-bold text-dark">Message</h5>
-            </div>
-            <div class="p-4">
+        <div class="card admin-card">
+            <div class="card-header"><h3 class="card-title">Message</h3></div>
+            <div class="card-body">
                 <div class="text-dark" style="white-space: pre-wrap; line-height: 1.8;">{{ $inquiry->message }}</div>
             </div>
         </div>
     </div>
 
     <div class="col-lg-4">
-        <div class="data-table">
-            <div class="p-4 border-bottom" style="border-color: var(--border-color);">
-                <h5 class="mb-0 fw-bold text-dark">Inquiry Details</h5>
-            </div>
-            <div class="p-4">
+        <div class="card admin-card">
+            <div class="card-header"><h3 class="card-title">Inquiry Details</h3></div>
+            <div class="card-body">
                 <div class="mb-4">
                     <label class="text-muted small fw-semibold">Inquiry ID</label>
                     <div class="text-dark fw-bold">#{{ $inquiry->id }}</div>
@@ -103,23 +94,21 @@
             </div>
         </div>
 
-        <div class="data-table mt-4">
-            <div class="p-4 border-bottom" style="border-color: var(--border-color);">
-                <h5 class="mb-0 fw-bold text-dark">Quick Actions</h5>
-            </div>
-            <div class="p-4">
+        <div class="card admin-card">
+            <div class="card-header"><h3 class="card-title">Actions</h3></div>
+            <div class="card-body">
                 <div class="d-flex flex-column gap-2">
-                    <a href="mailto:{{ $inquiry->email }}" class="btn btn-primary" style="background: var(--primary); border: none;">
-                        <i class="bi bi-envelope me-2"></i>Send Email
+                    <a href="mailto:{{ $inquiry->email }}" class="btn btn-primary">
+                        <i class="fas fa-envelope mr-1"></i>Send Email
                     </a>
-                    <a href="https://wa.me/255653291058" target="_blank" class="btn" style="background: rgba(37, 211, 102, 0.1); color: #047857; border: 1px solid rgba(37, 211, 102, 0.2);">
-                        <i class="bi bi-whatsapp me-2"></i>WhatsApp
+                    <a href="https://wa.me/255653291058" target="_blank" rel="noopener" class="btn btn-success">
+                        <i class="fab fa-whatsapp mr-1"></i>WhatsApp
                     </a>
-                    <form action="{{ route('admin.inquiries.destroy', $inquiry->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this inquiry?');">
+                    <form action="{{ route('admin.inquiries.destroy', $inquiry->id) }}" method="POST" class="admin-async-form" data-confirm="delete-record" data-confirm-title="Delete inquiry?" data-confirm-text="This customer inquiry will be permanently removed." data-confirm-button="Delete inquiry" data-record-label="inquiry">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="btn w-100 border" style="background: #fef2f2; color: #ef4444; border-color: #fecaca !important;">
-                            <i class="bi bi-trash me-2"></i>Delete Inquiry
+                        <button type="submit" class="btn btn-outline-danger btn-block">
+                            <i class="fas fa-trash mr-1"></i>Delete Inquiry
                         </button>
                     </form>
                 </div>

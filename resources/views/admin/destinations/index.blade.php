@@ -4,31 +4,26 @@
 @section('page_title', 'Travel Destinations')
 
 @section('content')
-<div class="page-header d-flex justify-content-between align-items-center">
-    <div>
-        <h1>Travel Destinations</h1>
-        <p>Manage destinations displayed on the travel and inquiry website.</p>
-    </div>
-    <a href="{{ route('admin.destinations.create') }}" class="btn btn-primary" style="background: var(--primary); border: none;">
-        <i class="bi bi-plus-lg me-2"></i>Add Destination
+<div class="admin-page-heading">
+    <p class="text-muted mb-0">Manage destinations displayed on the travel website.</p>
+    <a href="{{ route('admin.destinations.create') }}" class="btn btn-primary">
+        <i class="fas fa-plus mr-1"></i>Add Destination
     </a>
 </div>
 
-<div class="data-table">
-    <div class="p-4 border-bottom d-flex justify-content-between align-items-center" style="border-color: var(--border-color);">
-        <h5 class="mb-0 fw-bold text-dark">All Destinations</h5>
-    </div>
+<div class="card admin-card">
+    <div class="card-header"><h3 class="card-title">All Destinations</h3><span class="card-tools text-muted small">{{ $destinations->total() }} total</span></div>
     <div class="table-responsive">
-        <table class="table">
+        <table class="table table-hover admin-data-table mb-0">
             <thead>
                 <tr>
-                    <th>Destination</th>
-                    <th>Region</th>
-                    <th>Visa Status</th>
-                    <th>Flight Duration</th>
-                    <th>Popular</th>
-                    <th>Active</th>
-                    <th>Actions</th>
+                <th scope="col">Destination</th>
+                <th scope="col">Region</th>
+                <th scope="col">Visa Status</th>
+                <th scope="col">Flight Duration</th>
+                <th scope="col">Popular</th>
+                <th scope="col">Active</th>
+                <th scope="col" class="text-right">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -49,11 +44,11 @@
                             </div>
                         </td>
                         <td>
-                            <span class="badge" style="background: #e0f2fe; color: #0369a1;">{{ ucfirst($destination->region) }}</span>
+                            <span class="badge badge-info">{{ ucfirst($destination->region) }}</span>
                         </td>
                         <td>
                             @if($destination->visa_required)
-                                <span class="badge" style="background: #fef2f2; color: #ef4444; border: 1px solid #fecaca;">{{ $destination->visa_type ?? 'Visa Required' }}</span>
+                                <span class="badge badge-warning">{{ $destination->visa_type ?? 'Visa Required' }}</span>
                             @else
                                 <span class="badge badge-success">No Visa Required</span>
                             @endif
@@ -73,16 +68,16 @@
                                 <span class="badge badge-danger">Inactive</span>
                             @endif
                         </td>
-                        <td>
-                            <div class="d-flex gap-2">
-                                <a href="{{ route('admin.destinations.edit', $destination->id) }}" class="btn btn-sm border" style="background: #fef3c7; color: #d97706; border-color: #fde68a !important;">
-                                    <i class="bi bi-pencil"></i>
+                        <td class="text-right">
+                            <div class="btn-group btn-group-sm" role="group" aria-label="Actions for {{ $destination->name }}">
+                                <a href="{{ route('admin.destinations.edit', $destination->id) }}" class="btn btn-default" title="Edit destination">
+                                    <i class="fas fa-pencil-alt"></i>
                                 </a>
-                                <form action="{{ route('admin.destinations.destroy', $destination->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this destination?');">
+                                <form action="{{ route('admin.destinations.destroy', $destination->id) }}" method="POST" class="admin-async-form" data-confirm="delete-record" data-confirm-title="Delete destination?" data-confirm-text="This destination will be permanently removed." data-confirm-button="Delete destination" data-record-label="destination">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-sm border" style="background: #fef2f2; color: #ef4444; border-color: #fecaca !important;">
-                                        <i class="bi bi-trash"></i>
+                                    <button type="submit" class="btn btn-danger" title="Delete destination" aria-label="Delete {{ $destination->name }}">
+                                        <i class="fas fa-trash"></i>
                                     </button>
                                 </form>
                             </div>
@@ -92,9 +87,9 @@
                 @else
                     <tr>
                         <td colspan="7" class="text-center text-muted py-5">
-                            <i class="bi bi-pin-map" style="font-size: 3rem; opacity: 0.5;"></i>
-                            <p class="mt-3 mb-0">No destinations configured yet.</p>
-                            <a href="{{ route('admin.destinations.create') }}" class="btn btn-primary mt-3" style="background: var(--primary); border: none;">Add Your First Destination</a>
+                            <i class="fas fa-map-marker-alt text-muted mb-2"></i>
+                            <p class="mb-0">No destinations configured yet.</p>
+                            <a href="{{ route('admin.destinations.create') }}" class="btn btn-primary btn-sm mt-2">Add Destination</a>
                         </td>
                     </tr>
                 @endif
@@ -102,7 +97,7 @@
         </table>
     </div>
     @if($destinations->hasPages())
-    <div class="p-4 border-top" style="border-color: var(--border-color);">
+    <div class="card-footer clearfix">
         {{ $destinations->links('pagination::bootstrap-4') }}
     </div>
     @endif

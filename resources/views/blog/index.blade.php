@@ -1,122 +1,96 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog - Kasimbagu Consultancy</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --gold: #c9993a;
-            --dark: #0a1c38;
-        }
-        body {
-            font-family: 'Inter', sans-serif;
-            background: #f8f5ef;
-        }
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'EB Garamond', serif;
-        }
-        .navbar {
-            background: linear-gradient(135deg, #0a1c38 0%, #162c56 100%);
-        }
-        .blog-card {
-            background: white;
-            border-radius: 12px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            border: 1px solid #e8d9b8;
-        }
-        .blog-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-        .blog-card img {
-            height: 200px;
-            object-fit: cover;
-            width: 100%;
-        }
-        .category-badge {
-            background: rgba(201,153,58,0.1);
-            color: var(--gold);
-            border: 1px solid rgba(201,153,58,0.3);
-        }
-    </style>
-</head>
-<body>
-    <nav class="navbar navbar-expand-lg navbar-dark">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="/" style="font-family: 'EB Garamond', serif;">Kasimbagu</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/consultacy">Consultancy</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/travel">Travel</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="/blog">Blog</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
-                </ul>
+@extends('layouts.app')
+
+@section('title', 'Blog & Insights | Kasimbagu Consultancy Agency')
+@section('description', 'Practical insights, company updates, travel stories, and expert guidance from Kasimbagu Consultancy Agency.')
+@section('og_title', 'Blog & Insights | Kasimbagu Consultancy Agency')
+@section('og_description', 'Read practical business, legal, consultancy, and travel insights from Kasimbagu.')
+
+@section('content')
+<style>
+    .blog-index { background:#f5f7fb; }
+    .blog-hero {
+        background:
+            radial-gradient(ellipse at 78% 5%, rgba(245,158,11,.2), transparent 35%),
+            linear-gradient(125deg,#061c3b 0%,#073c78 58%,#075985 100%);
+        color:#fff;
+    }
+    .blog-card {
+        overflow:hidden; height:100%; background:#fff; border:1px solid #e5eaf1;
+        border-radius:18px; box-shadow:0 8px 26px rgba(15,37,67,.06);
+        transition:transform .25s ease, box-shadow .25s ease;
+    }
+    .blog-card:hover { transform:translateY(-5px); box-shadow:0 18px 42px rgba(15,37,67,.13); }
+    .blog-card-image { width:100%; height:230px; object-fit:cover; }
+    .blog-category {
+        color:#075985; background:#e0f2fe; border:1px solid #bae6fd;
+        font-size:.72rem; letter-spacing:.06em; text-transform:uppercase;
+    }
+    .blog-title { color:#10233f; line-height:1.25; }
+    .blog-read-more { color:#075985; }
+    .blog-read-more:hover { color:#b77906; }
+    .blog-pagination nav { display:flex; justify-content:center; }
+    @media(max-width:575.98px) {
+        .blog-hero { text-align:center; }
+        .blog-card-image { height:205px; }
+    }
+</style>
+
+<div class="blog-index">
+    <section class="blog-hero py-5">
+        <div class="container py-lg-4">
+            <div class="row align-items-end g-4">
+                <div class="col-lg-8">
+                    <span class="badge rounded-0 px-3 py-2 mb-3" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fde68a;letter-spacing:.1em;">KASIMBAGU JOURNAL</span>
+                    <h1 class="display-3 fw-bold mb-3">Ideas for better <span style="color:#fbbf24;">business and travel.</span></h1>
+                    <p class="lead mb-0" style="max-width:690px;color:#dbeafe;">Useful guidance, company updates, and stories from our consultancy and travel teams.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <div class="d-inline-flex align-items-center gap-2 rounded-3 px-3 py-2" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);">
+                        <i class="bi bi-journal-richtext" style="color:#fbbf24;"></i>
+                        <span class="small text-white">{{ $blogs->total() }} published {{ Str::plural('article', $blogs->total()) }}</span>
+                    </div>
+                </div>
             </div>
         </div>
-    </nav>
+    </section>
 
-    <div class="py-5">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h1 class="display-4 fw-bold" style="color: var(--dark);">Blog & Insights</h1>
-                <p class="text-secondary">Latest news, updates, and insights from Kasimbagu</p>
-            </div>
-
+    <section class="py-5">
+        <div class="container py-lg-3">
             <div class="row g-4">
                 @forelse($blogs as $blog)
                 <div class="col-lg-4 col-md-6">
-                    <div class="blog-card h-100">
-                        @if($blog->image)
-                        <img src="{{ $blog->image }}" alt="{{ $blog->title }}">
-                        @else
-                        <div style="height: 200px; background: linear-gradient(135deg, #0a1c38, #162c56); display: flex; align-items: center; justify-content: center;">
-                            <i class="bi bi-journal-text text-white" style="font-size: 3rem; opacity: 0.5;"></i>
-                        </div>
-                        @endif
+                    <article class="blog-card">
+                        <a href="{{ route('blog.show', $blog->slug) }}" class="d-block">
+                            <img src="{{ $blog->image_url ?? asset('images/blog-placeholder.svg') }}" alt="{{ $blog->title }}" class="blog-card-image" loading="lazy">
+                        </a>
                         <div class="p-4">
-                            <div class="mb-3">
-                                <span class="badge category-badge">{{ $blog->category }}</span>
-                                <small class="text-secondary ms-2">{{ $blog->published_at ? $blog->published_at->format('M d, Y') : '' }}</small>
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <span class="badge blog-category rounded-pill px-3 py-2">{{ $blog->category }}</span>
+                                <small class="text-secondary">{{ $blog->published_at ? $blog->published_at->format('M d, Y') : '' }}</small>
                             </div>
-                            <h5 class="fw-bold mb-2">{{ $blog->title }}</h5>
-                            <p class="text-secondary mb-3" style="font-size: 0.9rem;">{{ Str::limit($blog->excerpt, 100) }}</p>
-                            <a href="{{ route('blog.show', $blog->slug) }}" class="text-decoration-none fw-bold" style="color: var(--gold);">
-                                Read More <i class="bi bi-arrow-right ms-1"></i>
+                            <h2 class="h4 fw-bold blog-title mb-3">{{ $blog->title }}</h2>
+                            <p class="text-secondary mb-4" style="line-height:1.7;">{{ Str::limit($blog->excerpt, 145) }}</p>
+                            <a href="{{ route('blog.show', $blog->slug) }}" class="blog-read-more fw-bold text-decoration-none">
+                                Read article <i class="bi bi-arrow-right ms-1"></i>
                             </a>
                         </div>
-                    </div>
+                    </article>
                 </div>
                 @empty
-                <div class="col-12 text-center py-5">
-                    <i class="bi bi-journal-x display-1 text-secondary"></i>
-                    <p class="text-secondary mt-3">No blog posts available yet.</p>
+                <div class="col-12">
+                    <div class="text-center rounded-4 p-5 bg-white border">
+                        <i class="bi bi-journal-x text-secondary" style="font-size:3rem;"></i>
+                        <h2 class="h4 mt-3">No articles published yet</h2>
+                        <p class="text-secondary mb-0">Please check back soon for the latest insights from Kasimbagu.</p>
+                    </div>
                 </div>
                 @endforelse
             </div>
 
             @if($blogs->hasPages())
-            <div class="mt-5">
-                {{ $blogs->links('pagination::bootstrap-4') }}
-            </div>
+            <div class="blog-pagination mt-5">{{ $blogs->links('pagination::bootstrap-4') }}</div>
             @endif
         </div>
-    </div>
-
-    <footer class="py-4 text-center" style="background: var(--dark); color: white;">
-        <div class="container">
-            <p class="mb-0">&copy; {{ date('Y') }} Kasimbagu Consultancy. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+    </section>
+</div>
+@endsection

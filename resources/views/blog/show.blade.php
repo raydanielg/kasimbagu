@@ -1,183 +1,116 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $blog->title }} - Kasimbagu Consultancy</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --gold: #c9993a;
-            --dark: #0a1c38;
-        }
-        body {
-            font-family: 'Inter', sans-serif;
-            background: #f8f5ef;
-        }
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'EB Garamond', serif;
-        }
-        .navbar {
-            background: linear-gradient(135deg, #0a1c38 0%, #162c56 100%);
-        }
-        .blog-content {
-            line-height: 1.8;
-            font-size: 1.1rem;
-        }
-        .blog-content p {
-            margin-bottom: 1.5rem;
-        }
-        .category-badge {
-            background: rgba(201,153,58,0.1);
-            color: var(--gold);
-            border: 1px solid rgba(201,153,58,0.3);
-        }
-        .related-card {
-            background: white;
-            border-radius: 12px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            border: 1px solid #e8d9b8;
-        }
-        .related-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-    </style>
-</head>
-<body>
-    <nav class="navbar navbar-expand-lg navbar-dark">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="/" style="font-family: 'EB Garamond', serif;">Kasimbagu</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/consultacy">Consultancy</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/travel">Travel</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/blog">Blog</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
-                </ul>
+@extends('layouts.app')
+
+@section('title', $blog->title . ' | Kasimbagu Consultancy Agency')
+@section('description', Str::limit(strip_tags($blog->excerpt), 155))
+@section('og_title', $blog->title)
+@section('og_description', Str::limit(strip_tags($blog->excerpt), 155))
+@section('og_image', $blog->image_url ?? asset('images/blog-placeholder.svg'))
+
+@section('content')
+<style>
+    .blog-show { background:#f5f7fb; }
+    .blog-article-hero {
+        background:
+            radial-gradient(ellipse at 80% 0%,rgba(245,158,11,.18),transparent 35%),
+            linear-gradient(125deg,#061c3b 0%,#073c78 60%,#075985 100%);
+        color:#fff;
+    }
+    .blog-article-image { width:100%; max-height:510px; object-fit:cover; border-radius:20px; }
+    .blog-article-content {
+        color:#334155; font-size:1.08rem; line-height:1.9; overflow-wrap:anywhere;
+    }
+    .blog-article-content p { margin-bottom:1.4rem; }
+    .blog-article-content h2,.blog-article-content h3,.blog-article-content h4 {
+        color:#10233f; margin:2rem 0 1rem; font-weight:700;
+    }
+    .blog-article-content ul,.blog-article-content ol { margin-bottom:1.5rem; }
+    .blog-related-card {
+        display:block; height:100%; color:inherit; text-decoration:none; background:#fff;
+        border:1px solid #e5eaf1; border-radius:16px; overflow:hidden;
+        box-shadow:0 8px 24px rgba(15,37,67,.05); transition:transform .25s ease,box-shadow .25s ease;
+    }
+    .blog-related-card:hover { color:inherit; transform:translateY(-4px); box-shadow:0 16px 35px rgba(15,37,67,.12); }
+    .blog-related-image { height:150px; width:100%; object-fit:cover; }
+    .blog-related-placeholder {
+        height:150px; display:flex; align-items:center; justify-content:center;
+        color:#bfdbfe; background:linear-gradient(135deg,#0b2e59,#075985);
+    }
+    .blog-category {
+        color:#075985; background:#e0f2fe; border:1px solid #bae6fd;
+        font-size:.72rem; letter-spacing:.06em; text-transform:uppercase;
+    }
+</style>
+
+<div class="blog-show">
+    <section class="blog-article-hero py-5">
+        <div class="container py-lg-4">
+            <a href="{{ route('blog.index') }}" class="text-decoration-none small fw-semibold" style="color:#bfdbfe;">
+                <i class="bi bi-arrow-left me-2"></i>All insights
+            </a>
+            <div class="mt-4" style="max-width:900px;">
+                <span class="badge rounded-pill px-3 py-2 mb-3" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fde68a;">{{ $blog->category }}</span>
+                <h1 class="display-4 fw-bold mb-3">{{ $blog->title }}</h1>
+                <div class="d-flex flex-wrap gap-3 small" style="color:#dbeafe;">
+                    @if($blog->published_at)
+                    <span><i class="bi bi-calendar3 me-2" style="color:#fbbf24;"></i>{{ $blog->published_at->format('F d, Y') }}</span>
+                    @endif
+                    @if($blog->author)
+                    <span><i class="bi bi-person me-2" style="color:#fbbf24;"></i>{{ $blog->author }}</span>
+                    @endif
+                </div>
             </div>
         </div>
-    </nav>
+    </section>
 
-    <div class="py-5">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-8">
-                    @if($blog->image)
-                    <img src="{{ $blog->image }}" alt="{{ $blog->title }}" class="img-fluid rounded-4 mb-4" style="width: 100%; max-height: 500px; object-fit: cover;">
+    <section class="py-5">
+        <div class="container py-lg-3">
+            <div class="row g-5">
+                <article class="col-lg-8">
+                    <img src="{{ $blog->image_url ?? asset('images/blog-placeholder.svg') }}" alt="{{ $blog->title }}" class="blog-article-image mb-4">
+
+                    @if($blog->excerpt)
+                    <div class="p-4 p-md-5 rounded-4 mb-4" style="background:#eaf3fc;border-left:4px solid #075985;">
+                        <p class="mb-0 fs-5 text-secondary">{{ $blog->excerpt }}</p>
+                    </div>
                     @endif
-                    
-                    <div class="mb-4">
-                        <span class="badge category-badge">{{ $blog->category }}</span>
-                        <small class="text-secondary ms-3">
-                            <i class="bi bi-calendar me-1"></i> {{ $blog->published_at ? $blog->published_at->format('F d, Y') : '' }}
-                        </small>
-                        @if($blog->author)
-                        <small class="text-secondary ms-3">
-                            <i class="bi bi-person me-1"></i> {{ $blog->author }}
-                        </small>
-                        @endif
-                    </div>
 
-                    <h1 class="display-4 fw-bold mb-4" style="color: var(--dark);">{{ $blog->title }}</h1>
-
-                    <div class="p-4 bg-light rounded-4 mb-4">
-                        <p class="mb-0 text-secondary fst-italic">{{ $blog->excerpt }}</p>
-                    </div>
-
-                    <div class="blog-content">
-                        {!! nl2br($blog->content) !!}
-                    </div>
+                    <div class="blog-article-content">{!! nl2br(e($blog->content)) !!}</div>
 
                     <div class="mt-5 pt-4 border-top">
-                        <a href="{{ route('blog.index') }}" class="btn btn-outline-secondary">
-                            <i class="bi bi-arrow-left me-2"></i>Back to Blog
+                        <a href="{{ route('blog.index') }}" class="btn btn-outline-primary rounded-0 px-4">
+                            <i class="bi bi-arrow-left me-2"></i>Back to all insights
                         </a>
                     </div>
-                </div>
+                </article>
 
-                <div class="col-lg-4">
-                    <div class="mb-4">
-                        <h5 class="fw-bold mb-3">Newsletter</h5>
-                        <div class="p-4 bg-white rounded-4" style="border: 1px solid #e8d9b8;">
-                            <p class="text-secondary small mb-3">Subscribe to get the latest insights and updates.</p>
-                            <form id="newsletterForm" class="d-flex gap-2">
-                                <input type="email" id="newsletterEmail" class="form-control" placeholder="Your email" required>
-                                <button type="submit" class="btn btn-primary">Subscribe</button>
-                            </form>
-                            <div id="newsletterMessage" class="mt-2 small"></div>
-                        </div>
+                <aside class="col-lg-4">
+                    <div class="p-4 rounded-4 mb-4 text-white" style="background:linear-gradient(140deg,#073c78,#061c3b);">
+                        <span class="small text-uppercase fw-bold" style="letter-spacing:.1em;color:#fbbf24;">Need expert support?</span>
+                        <h2 class="h4 fw-bold mt-2">Put these insights into action.</h2>
+                        <p class="small mb-4" style="color:#dbeafe;line-height:1.7;">Talk to our team about consultancy, legal, business, or travel support.</p>
+                        <a href="{{ route('contact') }}?service={{ urlencode($blog->category . ' consultation') }}" class="btn btn-warning rounded-0 fw-bold w-100">Contact our team <i class="bi bi-arrow-right ms-2"></i></a>
                     </div>
 
                     @if($relatedBlogs->count() > 0)
-                    <div>
-                        <h5 class="fw-bold mb-3">Related Posts</h5>
-                        <div class="d-flex flex-column gap-3">
-                            @foreach($relatedBlogs as $related)
-                            <a href="{{ route('blog.show', $related->slug) }}" class="text-decoration-none related-card">
-                                @if($related->image)
-                                <img src="{{ $related->image }}" alt="{{ $related->title }}" style="height: 120px; width: 100%; object-fit: cover;">
-                                @else
-                                <div style="height: 120px; background: linear-gradient(135deg, #0a1c38, #162c56); display: flex; align-items: center; justify-content: center;">
-                                    <i class="bi bi-journal-text text-white" style="font-size: 2rem; opacity: 0.5;"></i>
-                                </div>
-                                @endif
+                    <h2 class="h5 fw-bold mb-3" style="color:#10233f;">Related insights</h2>
+                    <div class="row g-3">
+                        @foreach($relatedBlogs as $related)
+                        <div class="col-12">
+                            <a href="{{ route('blog.show', $related->slug) }}" class="blog-related-card">
+                                <img src="{{ $related->image_url ?? asset('images/blog-placeholder.svg') }}" alt="{{ $related->title }}" class="blog-related-image" loading="lazy">
                                 <div class="p-3">
-                                    <span class="badge category-badge small">{{ $related->category }}</span>
-                                    <h6 class="fw-bold mt-2 mb-1" style="color: var(--dark);">{{ $related->title }}</h6>
+                                    <span class="badge blog-category rounded-pill px-3 py-2">{{ $related->category }}</span>
+                                    <h3 class="h6 fw-bold mt-3 mb-2">{{ $related->title }}</h3>
                                     <small class="text-secondary">{{ $related->published_at ? $related->published_at->format('M d, Y') : '' }}</small>
                                 </div>
                             </a>
-                            @endforeach
                         </div>
+                        @endforeach
                     </div>
                     @endif
-                </div>
+                </aside>
             </div>
         </div>
-    </div>
-
-    <footer class="py-4 text-center" style="background: var(--dark); color: white;">
-        <div class="container">
-            <p class="mb-0">&copy; {{ date('Y') }} Kasimbagu Consultancy. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-    document.getElementById('newsletterForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        const email = document.getElementById('newsletterEmail').value;
-        const messageDiv = document.getElementById('newsletterMessage');
-        
-        fetch('/newsletter/subscribe', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': '{{ csrf_token() }}'
-            },
-            body: JSON.stringify({ email: email })
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                messageDiv.innerHTML = '<span class="text-success"><i class="bi bi-check-circle me-1"></i>Subscribed successfully!</span>';
-                document.getElementById('newsletterEmail').value = '';
-            } else {
-                messageDiv.innerHTML = '<span class="text-danger"><i class="bi bi-exclamation-circle me-1"></i>' + (data.message || 'Error subscribing') + '</span>';
-            }
-        })
-        .catch(error => {
-            messageDiv.innerHTML = '<span class="text-danger"><i class="bi bi-exclamation-circle me-1"></i>Error subscribing</span>';
-        });
-    });
-    </script>
-</body>
-</html>
+    </section>
+</div>
+@endsection

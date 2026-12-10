@@ -4,248 +4,291 @@
 @section('page_title', 'Dashboard')
 
 @section('content')
-<!-- Dynamic Database KPI Stats (Single Row) -->
-<div class="row g-3 mb-5">
-    <div class="col-xl-2 col-md-4 col-sm-6 animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
-        <div class="kpi-card kpi-card-1">
-            <div class="kpi-card-header">
-                <span class="kpi-card-label">Total Users</span>
-                <div class="kpi-card-icon"><i class="bi bi-people-fill"></i></div>
+<div class="admin-page-heading">
+    <p class="text-muted mb-0">A live overview of consultancy and travel activity.</p>
+    <span class="text-muted small"><i class="fas fa-sync-alt mr-1" aria-hidden="true"></i>Updated {{ now()->format('M d, Y - H:i') }}</span>
+</div>
+
+<div class="row" aria-label="Key performance indicators">
+    <div class="col-sm-6 col-xl-3 dashboard-kpi">
+        <div class="small-box bg-info admin-stat-box dashboard-kpi-box">
+            <div class="inner">
+                <h3>{{ number_format($stats['inquiries']) }}</h3>
+                <p>Total Inquiries</p>
             </div>
-            <div class="kpi-card-value">{{ App\Models\User::count() }}</div>
-            <div class="kpi-card-sub">Registered accounts</div>
+            <div class="icon"><i class="fas fa-envelope"></i></div>
+            <a href="{{ route('admin.inquiries') }}" class="small-box-footer"><strong>{{ number_format($stats['new_inquiries']) }}</strong> received this month <i class="fas fa-arrow-circle-right float-right mt-1"></i></a>
         </div>
     </div>
-    <div class="col-xl-2 col-md-4 col-sm-6 animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
-        <div class="kpi-card kpi-card-2">
-            <div class="kpi-card-header">
-                <span class="kpi-card-label">Inquiries</span>
-                <div class="kpi-card-icon"><i class="bi bi-envelope-open-fill"></i></div>
+
+    <div class="col-sm-6 col-xl-3 dashboard-kpi">
+        <div class="small-box bg-warning admin-stat-box dashboard-kpi-box">
+            <div class="inner">
+                <h3>{{ number_format($stats['pending_bookings']) }}</h3>
+                <p>Pending Bookings</p>
             </div>
-            <div class="kpi-card-value">{{ App\Models\Inquiry::count() }}</div>
-            <div class="kpi-card-sub">All time messages</div>
+            <div class="icon"><i class="fas fa-calendar-check"></i></div>
+            <a href="{{ route('admin.bookings') }}" class="small-box-footer">Review bookings <i class="fas fa-arrow-circle-right float-right mt-1"></i></a>
         </div>
     </div>
-    <div class="col-xl-2 col-md-4 col-sm-6 animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
-        <div class="kpi-card kpi-card-3">
-            <div class="kpi-card-header">
-                <span class="kpi-card-label">Bookings</span>
-                <div class="kpi-card-icon"><i class="bi bi-calendar2-check-fill"></i></div>
+
+    <div class="col-sm-6 col-xl-3 dashboard-kpi">
+        <div class="small-box bg-success admin-stat-box dashboard-kpi-box">
+            <div class="inner">
+                <h3>{{ number_format($stats['active_services']) }}</h3>
+                <p>Active Services</p>
             </div>
-            <div class="kpi-card-value">{{ App\Models\Booking::count() }}</div>
-            <div class="kpi-card-sub">Travel reservations</div>
+            <div class="icon"><i class="fas fa-briefcase"></i></div>
+            <a href="{{ route('admin.services') }}" class="small-box-footer">Manage services <i class="fas fa-arrow-circle-right float-right mt-1"></i></a>
         </div>
     </div>
-    <div class="col-xl-2 col-md-4 col-sm-6 animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
-        <div class="kpi-card kpi-card-4">
-            <div class="kpi-card-header">
-                <span class="kpi-card-label">Destinations</span>
-                <div class="kpi-card-icon"><i class="bi bi-pin-map-fill"></i></div>
+
+    <div class="col-sm-6 col-xl-3 dashboard-kpi">
+        <div class="small-box bg-danger admin-stat-box dashboard-kpi-box">
+            <div class="inner">
+                <h3>{{ number_format($stats['destinations']) }}</h3>
+                <p>Active Destinations</p>
             </div>
-            <div class="kpi-card-value">{{ App\Models\Destination::count() }}</div>
-            <div class="kpi-card-sub">Active locations</div>
-        </div>
-    </div>
-    <div class="col-xl-2 col-md-4 col-sm-6 animate__animated animate__fadeInUp" style="animation-delay: 0.5s;">
-        <div class="kpi-card kpi-card-5">
-            <div class="kpi-card-header">
-                <span class="kpi-card-label">Subscribers</span>
-                <div class="kpi-card-icon"><i class="bi bi-newspaper"></i></div>
-            </div>
-            <div class="kpi-card-value">{{ App\Models\Newsletter::count() }}</div>
-            <div class="kpi-card-sub">Newsletter list</div>
-        </div>
-    </div>
-    <div class="col-xl-2 col-md-4 col-sm-6 animate__animated animate__fadeInUp" style="animation-delay: 0.6s;">
-        <div class="kpi-card kpi-card-6">
-            <div class="kpi-card-header">
-                <span class="kpi-card-label">Services</span>
-                <div class="kpi-card-icon"><i class="bi bi-gear-fill"></i></div>
-            </div>
-            <div class="kpi-card-value">{{ App\Models\Service::count() }}</div>
-            <div class="kpi-card-sub">Active services</div>
+            <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+            <a href="{{ route('admin.destinations') }}" class="small-box-footer">Manage destinations <i class="fas fa-arrow-circle-right float-right mt-1"></i></a>
         </div>
     </div>
 </div>
 
-<!-- Charts Section -->
-<div class="row g-4 mb-5">
-    <div class="col-lg-8">
-        <div class="dashboard-panel-card">
-            <h5 class="dashboard-panel-title">Activity Trend (Last 14 Days)</h5>
-            <div style="height: 280px; position: relative;">
-                <canvas id="activityChart"></canvas>
+<div class="row">
+    <section class="col-lg-8">
+        <div class="card admin-card dashboard-chart-card">
+            <div class="card-header">
+                <div>
+                    <h3 class="card-title font-weight-semibold">Activity overview</h3>
+                    <div class="text-muted small mt-1">Inquiries and travel bookings over the last six months</div>
+                </div>
+                <div class="card-tools dashboard-chart-legend" aria-label="Chart legend">
+                    <span><i style="background:#176b52"></i>Inquiries</span>
+                    <span><i style="background:#e2ad48"></i>Bookings</span>
+                </div>
             </div>
-        </div>
-    </div>
-    <div class="col-lg-4">
-        <div class="dashboard-panel-card">
-            <h5 class="dashboard-panel-title">Distribution</h5>
-            <div style="height: 280px; position: relative; display: flex; align-items: center; justify-content: center;">
-                <canvas id="distributionChart"></canvas>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Data Table Section -->
-<div class="dashboard-table-container">
-    <div class="dashboard-table-header">
-        <h5 class="dashboard-table-title">Recent Inquiries</h5>
-        <a href="{{ route('admin.inquiries') }}" class="btn btn-sm btn-light border" style="font-size: 0.8rem; font-weight:600; color:var(--text-muted);">View All Inquiries</a>
-    </div>
-    <div class="table-responsive">
-        <table class="table dashboard-table">
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Service</th>
-                    <th>Date</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                @if($inquiries->count() > 0)
-                    @foreach($inquiries->take(5) as $inquiry)
-                    <tr>
-                        <td class="fw-semibold text-dark">{{ $inquiry->name }}</td>
-                        <td>{{ $inquiry->email }}</td>
-                        <td>
-                            <span class="badge" style="background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; font-weight: 600; font-size: 0.75rem;">
-                                {{ $inquiry->service ?? 'General' }}
-                            </span>
-                        </td>
-                        <td>{{ $inquiry->created_at->format('M d, Y') }}</td>
-                        <td>
-                            <a href="{{ route('admin.inquiries.show', $inquiry->id) }}" class="btn btn-sm btn-light border fw-semibold" style="font-size: 0.78rem;">View Details</a>
-                        </td>
-                    </tr>
+            <div class="card-body">
+                <canvas id="activityChart" role="img" aria-label="Monthly inquiries and booking activity chart">
+                    <p>Monthly activity data: @foreach($dashboardCharts['months'] as $index => $month) {{ $month }}: {{ $dashboardCharts['inquiries'][$index] }} inquiries and {{ $dashboardCharts['bookings'][$index] }} bookings; @endforeach</p>
+                </canvas>
+                <div class="sr-only" aria-hidden="true">
+                    @foreach($dashboardCharts['months'] as $index => $month)
+                        {{ $month }}: {{ $dashboardCharts['inquiries'][$index] }} inquiries and {{ $dashboardCharts['bookings'][$index] }} bookings.
                     @endforeach
-                @else
-                    <tr>
-                        <td colspan="5" class="text-center text-muted py-4">No inquiries yet.</td>
-                    </tr>
-                @endif
-            </tbody>
-        </table>
-    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="col-lg-4">
+        <div class="card admin-card dashboard-chart-card">
+            <div class="card-header">
+                <div>
+                    <h3 class="card-title font-weight-semibold">Booking status</h3>
+                    <div class="text-muted small mt-1">{{ number_format($stats['bookings']) }} total bookings</div>
+                </div>
+            </div>
+            <div class="card-body">
+                <canvas id="bookingStatusChart" role="img" aria-label="Breakdown of booking statuses">
+                    <p>Booking status totals: Pending {{ $dashboardCharts['booking_status'][0] }}, confirmed {{ $dashboardCharts['booking_status'][1] }}, cancelled {{ $dashboardCharts['booking_status'][2] }}.</p>
+                </canvas>
+                <div class="sr-only" aria-hidden="true">
+                    Pending: {{ $dashboardCharts['booking_status'][0] }}.
+                    Confirmed: {{ $dashboardCharts['booking_status'][1] }}.
+                    Cancelled: {{ $dashboardCharts['booking_status'][2] }}.
+                </div>
+            </div>
+        </div>
+    </section>
 </div>
 
-@php
-    if (session('admin_welcome')) {
-        session()->forget('admin_welcome');
-    }
-@endphp
+<div class="row">
+    <section class="col-lg-7">
+        <div class="card admin-card">
+            <div class="card-header">
+                <h3 class="card-title"><i class="fas fa-envelope mr-1"></i> Latest Inquiries</h3>
+                <div class="card-tools">
+                    <a href="{{ route('admin.inquiries') }}" class="btn btn-tool">View all</a>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Client</th>
+                                <th>Service</th>
+                                <th>Date</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($inquiries as $inquiry)
+                            <tr>
+                                <td>
+                                    <strong>{{ $inquiry->name }}</strong>
+                                    <div class="text-muted small">{{ $inquiry->email }}</div>
+                                </td>
+                                <td>{{ $inquiry->service ?: 'General' }}</td>
+                                <td>{{ $inquiry->created_at->format('M d, Y') }}</td>
+                                <td class="text-right">
+                                    <a href="{{ route('admin.inquiries.show', $inquiry->id) }}" class="btn btn-sm btn-default">Open</a>
+                                </td>
+                            </tr>
+                            @empty
+                            <tr><td colspan="4" class="text-center text-muted py-4">No inquiries yet.</td></tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="col-lg-5">
+        <div class="card admin-card">
+            <div class="card-header">
+                <h3 class="card-title"><i class="fas fa-calendar-check mr-1"></i> Pending Bookings</h3>
+                <div class="card-tools">
+                    <a href="{{ route('admin.bookings') }}" class="btn btn-tool">View all</a>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <ul class="products-list product-list-in-card pl-2 pr-2">
+                    @forelse($pendingBookings as $booking)
+                    <li class="item">
+                        <div class="product-img">
+                            <span class="img-size-50 d-flex align-items-center justify-content-center text-warning">
+                                <i class="fas fa-plane"></i>
+                            </span>
+                        </div>
+                        <div class="product-info">
+                            <a href="{{ route('admin.bookings') }}" class="product-title">
+                                {{ $booking->name }}
+                                <span class="badge badge-warning float-right">Pending</span>
+                            </a>
+                            <span class="product-description">
+                                {{ $booking->destination ?: 'Destination to be confirmed' }}
+                                @if($booking->created_at)
+                                    &middot; {{ $booking->created_at->format('M d, Y') }}
+                                @endif
+                            </span>
+                        </div>
+                    </li>
+                    @empty
+                    <li class="item text-center text-muted py-3">No pending bookings.</li>
+                    @endforelse
+                </ul>
+            </div>
+        </div>
+    </section>
+</div>
 @endsection
 
 @push('scripts')
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
 <script>
-    @if(session('admin_welcome'))
-    Swal.fire({
-        icon: 'success',
-        title: 'Welcome Admin!',
-        text: 'You have successfully logged in to the admin dashboard.',
-        timer: 3000,
-        timerProgressBar: true,
-        showConfirmButton: false
-    });
-    @endif
-
-    // Activity Trend Chart
-    const ctxActivity = document.getElementById('activityChart').getContext('2d');
-    
-    // Generate last 14 days labels
-    const labels = [];
-    for (let i = 13; i >= 0; i--) {
-        const d = new Date();
-        d.setDate(d.getDate() - i);
-        labels.push(d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+document.addEventListener('DOMContentLoaded', function () {
+    if (!window.Chart) {
+        window.AdminUI.showError('Dashboard charts could not be loaded. Please refresh the page.');
+        return;
     }
 
-    // Mock trend line matching the peak curve on the screenshot
-    const activityData = [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 8, 1, 9, 0];
+    const months = @json($dashboardCharts['months']);
+    const inquiryData = @json($dashboardCharts['inquiries']);
+    const bookingData = @json($dashboardCharts['bookings']);
+    const statusData = @json($dashboardCharts['booking_status']);
+    const gridColor = 'rgba(36, 51, 47, 0.08)';
+    const fontFamily = getComputedStyle(document.body).fontFamily;
 
-    new Chart(ctxActivity, {
-        type: 'line',
-        data: {
-            labels: labels,
-            datasets: [{
-                label: 'Inquiries',
-                data: activityData,
-                borderColor: '#3b82f6',
-                backgroundColor: 'rgba(59, 130, 246, 0.1)',
-                borderWidth: 2,
-                fill: true,
-                tension: 0.4,
-                pointRadius: 3,
-                pointBackgroundColor: '#3b82f6'
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: { display: false }
+    Chart.defaults.font.family = fontFamily;
+    Chart.defaults.color = '#6c7b76';
+    Chart.defaults.animation.duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 850;
+
+    const activityCanvas = document.getElementById('activityChart');
+    if (activityCanvas) {
+        new Chart(activityCanvas, {
+            type: 'line',
+            data: {
+                labels: months,
+                datasets: [
+                    {
+                        label: 'Inquiries',
+                        data: inquiryData,
+                        borderColor: '#176b52',
+                        backgroundColor: 'rgba(23, 107, 82, 0.09)',
+                        pointBackgroundColor: '#176b52',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        borderWidth: 2.5,
+                        fill: true,
+                        tension: 0.35
+                    },
+                    {
+                        label: 'Bookings',
+                        data: bookingData,
+                        borderColor: '#d59a2a',
+                        backgroundColor: 'rgba(213, 154, 42, 0.05)',
+                        pointBackgroundColor: '#d59a2a',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        borderWidth: 2,
+                        fill: false,
+                        tension: 0.35
+                    }
+                ]
             },
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    grid: { color: '#f1f5f9' },
-                    ticks: { color: '#94a3b8', font: { size: 10 } }
+            options: {
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { backgroundColor: '#24332f', padding: 10, usePointStyle: true }
                 },
-                x: {
-                    grid: { display: false },
-                    ticks: { color: '#94a3b8', font: { size: 10 } }
-                }
-            }
-        }
-    });
-
-    // Distribution Chart
-    const ctxDist = document.getElementById('distributionChart').getContext('2d');
-    const inquiryCount = {{ App\Models\Inquiry::count() }};
-    const newsletterCount = {{ App\Models\Newsletter::count() }};
-    const userCount = {{ App\Models\User::count() }};
-    const bookingCount = {{ App\Models\Booking::count() }};
-    const destinationCount = {{ App\Models\Destination::count() }};
-    const serviceCount = {{ App\Models\Service::count() }};
-
-    new Chart(ctxDist, {
-        type: 'doughnut',
-        data: {
-            labels: ['Inquiries', 'Subscribers', 'Users', 'Bookings', 'Destinations', 'Services'],
-            datasets: [{
-                data: [
-                    inquiryCount || 1, 
-                    newsletterCount || 1, 
-                    userCount || 1,
-                    bookingCount || 1,
-                    destinationCount || 1,
-                    serviceCount || 1
-                ],
-                backgroundColor: ['#3b82f6', '#db2777', '#fbbf24', '#4f46e5', '#059669', '#7c3aed'],
-                borderWidth: 0
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            cutout: '75%',
-            plugins: {
-                legend: {
-                    position: 'bottom',
-                    labels: {
-                        boxWidth: 12,
-                        padding: 15,
-                        font: { size: 11, family: 'Inter' },
-                        color: '#64748b'
+                scales: {
+                    x: { grid: { display: false }, border: { display: false } },
+                    y: {
+                        beginAtZero: true,
+                        ticks: { precision: 0, stepSize: 1 },
+                        grid: { color: gridColor, drawBorder: false },
+                        border: { display: false }
                     }
                 }
             }
-        }
-    });
+        });
+    }
+
+    const statusCanvas = document.getElementById('bookingStatusChart');
+    if (statusCanvas) {
+        new Chart(statusCanvas, {
+            type: 'doughnut',
+            data: {
+                labels: ['Pending', 'Confirmed', 'Cancelled'],
+                datasets: [{
+                    data: statusData,
+                    backgroundColor: ['#e2ad48', '#176b52', '#d96c65'],
+                    borderColor: '#fff',
+                    borderWidth: 4,
+                    hoverOffset: 5
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                cutout: '72%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { usePointStyle: true, pointStyle: 'circle', padding: 18, boxWidth: 8 }
+                    },
+                    tooltip: { backgroundColor: '#24332f', padding: 10 }
+                }
+            }
+        });
+    }
+});
 </script>
 @endpush

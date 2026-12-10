@@ -55,7 +55,6 @@
                     <li><a href="#"><i class="bi bi-chevron-right me-2 text-warning"></i>Privacy Policy</a></li>
                     <li><a href="#"><i class="bi bi-chevron-right me-2 text-warning"></i>Terms & Conditions</a></li>
                     <li><a href="{{ route('login') }}"><i class="bi bi-chevron-right me-2 text-warning"></i>Login</a></li>
-                    <li><a href="{{ route('register') }}"><i class="bi bi-chevron-right me-2 text-warning"></i>Register</a></li>
                 </ul>
             </div>
 

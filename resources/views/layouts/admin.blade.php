@@ -1,715 +1,630 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Admin Dashboard | Kasimbagu')</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>@yield('title', 'Admin | Kasimbagu')</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayScrollbars@1.13.3/css/OverlayScrollbars.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-bootstrap-4@5/bootstrap-4.min.css">
     <style>
         :root {
-            --sidebar-width: 260px;
-            --bg-dark: #f1f5f9;
-            --bg-card: #ffffff;
-            --sidebar-bg: #064e3b;
-            --border-color: #e2e8f0;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --primary: #c9993a;
-            --primary-light: rgba(201, 153, 58, 0.12);
-            --primary-dark: #a07825;
-            --accent-blue: #0ea5e9;
-            --accent-green: #22c55e;
-            --accent-red: #ef4444;
-        }
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-        }
-        /* Sidebar */
-        .sidebar {
-            width: var(--sidebar-width);
-            height: 100vh;
-            position: fixed;
-            left: 0;
-            top: 0;
-            background: linear-gradient(180deg, #064e3b 0%, #065f46 100%);
-            border-right: 1px solid rgba(255, 255, 255, 0.08);
-            z-index: 1000;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 4px 0 24px rgba(0, 0, 0, 0.2);
-        }
-        .sidebar-brand {
-            padding: 24px 20px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: rgba(0, 0, 0, 0.15);
-        }
-        .sidebar-brand img {
-            height: 32px;
-            width: auto;
-        }
-        .sidebar-brand h2 {
-            font-size: 1.15rem;
-            font-weight: 700;
-            margin: 0;
-            color: #ffffff;
-            line-height: 1.1;
-        }
-        .sidebar-brand span {
-            font-size: 0.68rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #fbbf24;
-            font-weight: 800;
-            display: block;
-        }
-        .sidebar-nav {
-            padding: 20px 14px;
-            flex-grow: 1;
-        }
-        .nav-section-title {
-            font-size: 0.65rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: rgba(167, 243, 208, 0.55);
-            margin: 20px 0 8px 16px;
-        }
-        .nav-item {
-            margin-bottom: 2px;
-            padding: 0 12px;
-        }
-        .nav-link {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 11px 14px;
-            color: rgba(255, 255, 255, 0.85);
-            text-decoration: none;
-            border-radius: 10px;
-            transition: all 0.2s ease;
-            font-weight: 500;
-            font-size: 0.88rem;
-        }
-        .nav-link:hover {
-            background: rgba(255, 255, 255, 0.08);
-            color: #ffffff;
-        }
-        .nav-link.active {
-            background: rgba(255, 255, 255, 0.1);
-            color: #ffffff;
-            font-weight: 600;
-            box-shadow: inset 3px 0 0 #fbbf24;
-        }
-        .nav-link i {
-            font-size: 1.1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fbbf24;
-            width: 1.5rem;
-        }
-        .sidebar-footer {
-            padding: 16px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .btn-signout {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
-            color: rgba(255, 255, 255, 0.85);
-            text-decoration: none;
-            border-radius: 10px;
-            font-weight: 500;
-            font-size: 0.88rem;
-            transition: all 0.2s ease;
-            background: rgba(0, 0, 0, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .btn-signout:hover {
-            background: rgba(255, 255, 255, 0.1);
-            color: #ffffff;
-            border-color: rgba(255, 255, 255, 0.15);
-        }
-        .btn-signout i {
-            color: #fbbf24;
-        }
-
-        /* Top Bar */
-        .topbar {
-            margin-left: var(--sidebar-width);
-            height: 70px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 32px;
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-color);
-        }
-        .topbar-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin: 0;
-        }
-        .topbar-actions {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-        .notification-btn {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-muted);
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        .notification-btn:hover {
-            background: rgba(201, 153, 58, 0.1);
-            color: var(--primary);
-            border-color: var(--primary);
-        }
-        .user-profile-dropdown {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 50px;
-            padding: 6px 16px 6px 8px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        .user-profile-dropdown:hover {
-            border-color: var(--primary);
-        }
-        .user-avatar {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: var(--primary-light);
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 0.85rem;
-        }
-        .user-info {
-            line-height: 1.2;
-        }
-        .user-name {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--text-main);
-        }
-        .user-role {
-            font-size: 0.72rem;
-            color: var(--text-muted);
-        }
-
-        /* Main Content */
-        .main-content {
-            margin-left: var(--sidebar-width);
-            padding: 0 32px 32px;
-            min-height: calc(100vh - 70px);
-        }
-
-        /* Support for other management pages (.data-table) */
-        .data-table {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(148, 163, 184, 0.15);
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
-        .data-table .table {
-            margin: 0;
-            color: var(--text-main);
-        }
-        .data-table .table th {
-            background: #f8fafc;
-            border-bottom: 1px solid var(--border-color);
-            padding: 16px 24px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--text-muted);
-        }
-        .data-table .table td {
-            padding: 16px 24px;
-            border-bottom: 1px solid var(--border-color);
-            vertical-align: middle;
-            font-size: 0.88rem;
-        }
-        .data-table .table tr:last-child td {
-            border-bottom: none;
-        }
-        .data-table .table tbody tr:hover {
-            background-color: rgba(201, 153, 58, 0.05);
-        }
-        .form-control, .form-select {
-            background-color: var(--bg-card) !important;
-            border: 1px solid var(--border-color) !important;
-            color: var(--text-main) !important;
-            border-radius: 10px;
-            padding: 12px 16px;
-            font-size: 0.88rem;
-            transition: all 0.3s ease;
-        }
-        .form-control:focus, .form-select:focus {
-            border-color: var(--primary) !important;
-            box-shadow: 0 0 0 3px rgba(201, 153, 58, 0.1) !important;
-        }
-        .form-control::placeholder {
-            color: var(--text-muted);
-        }
-        .btn-light {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            border-radius: 10px;
-            font-weight: 500;
-        }
-        .btn-light:hover {
-            background: rgba(201, 153, 58, 0.1);
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-        .page-header {
-            margin-bottom: 32px;
-        }
-        .page-header h1 {
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 6px;
-        }
-        .page-header p {
-            color: var(--text-muted);
-            font-size: 0.92rem;
-            margin: 0;
-        }
-
-        /* Elements from Screenshot */
-        .dashboard-stat-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            box-shadow: 0 4px 20px rgba(148, 163, 184, 0.15);
-            border-radius: 12px;
-            padding: 24px;
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            height: 100%;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .dashboard-stat-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 30px rgba(148, 163, 184, 0.22);
-            border-color: var(--primary);
-        }
-        .dashboard-stat-icon-wrapper {
-            width: 56px;
-            height: 56px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            flex-shrink: 0;
-            transition: all 0.3s ease;
-        }
-        .dashboard-stat-card:hover .dashboard-stat-icon-wrapper {
-            transform: scale(1.1) rotate(5deg);
-        }
-        .dashboard-stat-value {
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 4px;
-            line-height: 1.1;
-        }
-        .dashboard-stat-label {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            margin: 0;
-            font-weight: 500;
-        }
-
-        .dashboard-panel-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            box-shadow: 0 4px 20px rgba(148, 163, 184, 0.15);
-            border-radius: 12px;
-            padding: 24px;
-            height: 100%;
-            transition: all 0.3s ease;
-        }
-        .dashboard-panel-card:hover {
-            box-shadow: 0 8px 30px rgba(148, 163, 184, 0.2);
-            border-color: var(--primary);
-        }
-        .dashboard-panel-title {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 20px;
-        }
-
-        /* Table */
-        .dashboard-table-container {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(148, 163, 184, 0.15);
-            overflow: hidden;
-            margin-top: 24px;
-            transition: all 0.3s ease;
-        }
-        .dashboard-table-header {
-            padding: 20px 24px;
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: #f8fafc;
-        }
-        .dashboard-table-title {
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin: 0;
-        }
-        .dashboard-table {
-            width: 100%;
-            margin: 0;
-        }
-        .dashboard-table th {
-            background: #f8fafc;
-            border-bottom: 1px solid var(--border-color);
-            padding: 14px 24px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--text-muted);
-        }
-        .dashboard-table td {
-            padding: 16px 24px;
-            border-bottom: 1px solid var(--border-color);
-            vertical-align: middle;
-            font-size: 0.88rem;
-        }
-        .dashboard-table tr:last-child td {
-            border-bottom: none;
-        }
-        .dashboard-table tbody tr:hover {
-            background-color: rgba(201, 153, 58, 0.05);
-        }
-
-        /* Salamapay-style gradient KPI cards */
-        .kpi-card {
-            border-radius: 1rem;
-            padding: 1.25rem;
-            color: #ffffff;
-            position: relative;
-            overflow: hidden;
-            height: 100%;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .kpi-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.18);
-        }
-        .kpi-card::before {
-            content: '';
-            position: absolute;
-            top: -30px;
-            right: -30px;
-            width: 100px;
-            height: 100px;
-            background: rgba(255, 255, 255, 0.12);
-            border-radius: 50%;
-            pointer-events: none;
-        }
-        .kpi-card::after {
-            content: '';
-            position: absolute;
-            bottom: -20px;
-            right: 20px;
-            width: 60px;
-            height: 60px;
-            background: rgba(255, 255, 255, 0.06);
-            border-radius: 50%;
-            pointer-events: none;
-        }
-        .kpi-card-1 { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
-        .kpi-card-2 { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
-        .kpi-card-3 { background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%); }
-        .kpi-card-4 { background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); }
-        .kpi-card-5 { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%); }
-        .kpi-card-6 { background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); }
-        .kpi-card-header {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            margin-bottom: 0.75rem;
-            position: relative;
-            z-index: 1;
-        }
-        .kpi-card-label {
-            font-size: 0.75rem;
-            font-weight: 500;
-            color: rgba(255, 255, 255, 0.85);
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-        }
-        .kpi-card-icon {
-            width: 2rem;
-            height: 2rem;
-            color: rgba(255, 255, 255, 0.9);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .kpi-card-icon svg,
-        .kpi-card-icon i {
-            width: 1.25rem;
-            height: 1.25rem;
-            font-size: 1.25rem;
-        }
-        .kpi-card-value {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 0.25rem;
-            position: relative;
-            z-index: 1;
-        }
-        .kpi-card-sub {
-            font-size: 0.7rem;
-            font-weight: 500;
-            color: rgba(255, 255, 255, 0.75);
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Modern Sleek Badges styling */
-        .badge {
-            padding: 6px 14px !important;
-            font-weight: 600 !important;
-            font-size: 0.75rem !important;
-            border-radius: 8px !important;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            border: 1px solid transparent !important;
-        }
-        .badge-success {
-            background-color: rgba(34, 197, 94, 0.12) !important;
-            color: #15803d !important;
-            border-color: rgba(34, 197, 94, 0.25) !important;
-        }
-        .badge-warning {
-            background-color: rgba(245, 158, 11, 0.12) !important;
-            color: #b45309 !important;
-            border-color: rgba(245, 158, 11, 0.25) !important;
-        }
-        .badge-danger {
-            background-color: rgba(239, 68, 68, 0.12) !important;
-            color: #b91c1c !important;
-            border-color: rgba(239, 68, 68, 0.25) !important;
-        }
-        .badge-info {
-            background-color: rgba(14, 165, 233, 0.12) !important;
-            color: #0369a1 !important;
-            border-color: rgba(14, 165, 233, 0.25) !important;
-        }
-
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 5px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #064e3b;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #047857;
-            border-radius: 3px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #fbbf24;
-        }
-
-        @media (max-width: 991.98px) {
-            .sidebar {
-                transform: translateX(-100%);
-                transition: transform 0.3s ease;
-            }
-            .sidebar.active {
-                transform: translateX(0);
-            }
-            .topbar {
-                margin-left: 0;
-                padding: 0 16px;
-            }
-            .main-content {
-                margin-left: 0;
-                padding: 16px;
-            }
+            --admin-primary:#176b52; --admin-primary-dark:#125640; --admin-ink:#24332f;
+            --admin-muted:#6c7b76; --admin-border:#e2e9e6; --admin-canvas:#f4f7f6;
+            --admin-radius:.45rem; --admin-shadow:0 2px 8px rgba(30,54,45,.045);
+        }
+        body, .content-wrapper { color:var(--admin-ink); background:var(--admin-canvas); }
+        .brand-link { display:flex; align-items:center; gap:.65rem; min-height:57px; }
+        .brand-link img { width:30px; height:30px; object-fit:contain; }
+        .brand-link .brand-text { font-weight:600; }
+        .main-sidebar .nav-sidebar .nav-link p { font-size:.92rem; margin-bottom:0; }
+        .content-wrapper { min-height:calc(100vh - 57px) !important; }
+        .content-header { padding:1.15rem 0 .5rem; }
+        .content-header h1 { color:var(--admin-ink); font-size:1.45rem; font-weight:600; }
+        .content > .container-fluid { padding-bottom:1.5rem; }
+        .main-footer { padding:.75rem 1.25rem; }
+        .navbar-white { border-bottom:1px solid var(--admin-border); }
+        .admin-account-toggle { display:flex; align-items:center; gap:.65rem; padding:.35rem .55rem !important; border-radius:.4rem; color:var(--admin-ink) !important; }
+        .admin-account-toggle:hover, .admin-account-toggle[aria-expanded="true"] { background:#f3f7f5; }
+        .admin-account-avatar { width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; flex:0 0 34px; border-radius:50%; background:#e5f0eb; color:var(--admin-primary); font-size:.88rem; font-weight:700; }
+        .admin-account-copy { display:flex; flex-direction:column; align-items:flex-start; line-height:1.2; }
+        .admin-account-name { max-width:180px; overflow:hidden; color:var(--admin-ink); font-size:.82rem; font-weight:600; text-overflow:ellipsis; white-space:nowrap; }
+        .admin-account-role { margin-top:.18rem; color:var(--admin-muted); font-size:.68rem; }
+        .admin-account-menu { min-width:245px; padding:.45rem; border:1px solid var(--admin-border); border-radius:.5rem; box-shadow:0 10px 28px rgba(30,54,45,.13); }
+        .admin-account-menu .dropdown-header { padding:.75rem .8rem; white-space:normal; }
+        .admin-account-menu .dropdown-item { padding:.55rem .8rem; border-radius:.3rem; color:#45564f; font-size:.85rem; }
+        .admin-account-menu .dropdown-item i { width:1.2rem; margin-right:.45rem; color:#7c8b85; text-align:center; }
+        .admin-account-menu .dropdown-item:hover, .admin-account-menu .dropdown-item:focus { background:#f3f7f5; color:var(--admin-primary); }
+        .admin-account-menu .dropdown-item.text-danger i { color:inherit; }
+        .admin-settings-profile { display:flex; align-items:center; gap:.85rem; }
+        .admin-settings-avatar { width:52px; height:52px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; background:#e5f0eb; color:var(--admin-primary); font-size:1.1rem; font-weight:700; }
+        .admin-settings-details > div { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; padding:.8rem 0; border-bottom:1px solid #edf1ef; }
+        .admin-settings-details > div:first-child { padding-top:0; }
+        .admin-settings-details > div:last-child { padding-bottom:0; border-bottom:0; }
+        .admin-settings-details dt { margin:0; color:var(--admin-muted); font-size:.8rem; font-weight:500; }
+        .admin-settings-details dd { margin:0; color:var(--admin-ink); font-size:.82rem; font-weight:600; text-align:right; }
+        .admin-settings-note { display:flex; align-items:flex-start; gap:.75rem; padding:1rem; border:1px solid #dce9e2; border-radius:var(--admin-radius); background:#f7faf8; color:var(--admin-muted); font-size:.8rem; line-height:1.5; }
+        .admin-settings-note > i { margin-top:.15rem; color:var(--admin-primary); }
+        .admin-settings-note strong { display:block; margin-bottom:.25rem; color:var(--admin-ink); }
+        .admin-page-heading { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin:0 0 1.25rem; }
+        .admin-page-heading > p { max-width:60rem; }
+        .admin-page-heading .btn { flex-shrink:0; }
+        .admin-card, .data-table, .data-table-container, .dashboard-panel-card {
+            background:#fff; border:1px solid var(--admin-border); border-radius:var(--admin-radius);
+            box-shadow:var(--admin-shadow); overflow:hidden;
+        }
+        .card.admin-card { margin-bottom:1.25rem; }
+        .admin-card > .card-header, .admin-card > .card-footer { background:#fff; border-color:var(--admin-border); }
+        .admin-card > .card-header { padding:.9rem 1.1rem; }
+        .admin-card > .card-body { padding:1.1rem; }
+        .card > .card-header + .card-body { padding:1.1rem; }
+        .admin-page-heading .d-flex { flex-wrap:wrap; }
+        .admin-page-heading > .d-flex { gap:.5rem; }
+        .admin-page-heading a, .admin-page-heading button { max-width:100%; }
+        .data-table .table, .data-table-container .table { margin-bottom:0; }
+        .data-table .table thead th, .data-table-container .table thead th {
+            border-top:0; background:#f8faf9; color:#63716c; font-size:.75rem;
+            font-weight:600; text-transform:uppercase; letter-spacing:.035em;
+        }
+        .data-table .table td,.data-table .table th,.admin-data-table td,.admin-data-table th { vertical-align:middle; }
+        .admin-data-table thead th { white-space:nowrap; background:#f8faf9; color:#63716c; font-size:.75rem; text-transform:uppercase; letter-spacing:.035em; }
+        .admin-data-table tbody tr { min-height:3.5rem; }
+        .admin-row-title { color:var(--admin-ink); font-weight:600; }
+        .admin-row-title:hover { color:var(--admin-primary); }
+        .admin-code { color:#52635d; font-size:.78rem; white-space:nowrap; }
+        .admin-category-badge { border:1px solid var(--admin-border); color:#53645e; font-weight:500; }
+        .admin-status-badge { font-size:.74rem; font-weight:600; padding:.35em .55em; }
+        .admin-row-actions .btn { min-width:2rem; }
+        .admin-row-actions .spinner-border { width:.85rem; height:.85rem; border-width:.12em; }
+        .admin-filter-bar { border-bottom:1px solid var(--admin-border); }
+        .admin-filter-bar label { color:#45564f; font-size:.8rem; font-weight:600; margin-bottom:.35rem; }
+        .admin-filter-bar .form-control { min-width:0; }
+        .admin-search-control { max-width:360px; }
+        .admin-empty-state { padding:2.25rem 1rem; text-align:center; color:var(--admin-muted); }
+        .admin-empty-state > i { display:block; margin-bottom:.75rem; color:#a7b4af; font-size:1.7rem; }
+        .admin-empty-state h4 { color:var(--admin-ink); font-size:1rem; font-weight:600; margin-bottom:.35rem; }
+        .admin-empty-state p { margin-bottom:.85rem; }
+        .admin-stats-row { margin-bottom:.25rem; }
+        .admin-stat-box { min-height:112px; border:0; border-radius:var(--admin-radius); box-shadow:var(--admin-shadow); }
+        .admin-stat-box .inner { padding:1rem 1.1rem; }
+        .admin-stat-box .inner h3 { font-size:1.85rem; font-weight:600; }
+        .admin-stat-box .inner p { font-size:.88rem; margin-bottom:0; }
+        .admin-stat-box .icon { top:.75rem; right:.85rem; font-size:2.5rem; opacity:.2; }
+        .dashboard-kpi { min-height:132px; transition:transform .2s ease, box-shadow .2s ease; animation:dashboard-rise .45s ease both; }
+        .dashboard-kpi:nth-child(2) { animation-delay:.06s; }
+        .dashboard-kpi:nth-child(3) { animation-delay:.12s; }
+        .dashboard-kpi:nth-child(4) { animation-delay:.18s; }
+        .dashboard-kpi:hover { transform:translateY(-3px); box-shadow:0 8px 20px rgba(30,54,45,.09); }
+        .dashboard-kpi .small-box { overflow:hidden; }
+        .dashboard-kpi .small-box-footer { padding:.55rem 1rem; text-align:left; background:rgba(0,0,0,.08); color:rgba(255,255,255,.94); font-size:.78rem; }
+        .dashboard-kpi .small-box-footer:hover { background:rgba(0,0,0,.14); color:#fff; }
+        .dashboard-kpi .icon { opacity:.22; transition:transform .25s ease, opacity .25s ease; }
+        .dashboard-kpi:hover .icon { opacity:.3; transform:scale(1.08); }
+        .dashboard-chart-card { min-height:340px; }
+        .dashboard-chart-card .card-body { height:280px; }
+        .dashboard-chart-card canvas { width:100% !important; height:100% !important; }
+        .dashboard-chart-legend { display:flex; flex-wrap:wrap; gap:1rem; color:var(--admin-muted); font-size:.78rem; }
+        .dashboard-chart-legend span { display:inline-flex; align-items:center; gap:.4rem; }
+        .dashboard-chart-legend i { width:.55rem; height:.55rem; border-radius:50%; display:inline-block; }
+        @keyframes dashboard-rise { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+        .admin-color-input { height:2.4rem; padding:.25rem; }
+        .admin-record-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; }
+        .admin-record-actions form { margin:0; }
+        .admin-record-actions .btn { white-space:nowrap; }
+        .admin-option-list { border:1px solid var(--admin-border); border-radius:.35rem; padding:.85rem; }
+        .admin-image-upload { padding:.9rem; border:1px dashed #b9c9c2; border-radius:var(--admin-radius); background:#fafcfb; }
+        .admin-image-upload .form-control-file { max-width:100%; }
+        .admin-image-preview img { display:block; width:100%; max-height:240px; object-fit:cover; border:1px solid var(--admin-border); background:#fff; }
+        .form-group label { color:#45564f; font-size:.86rem; font-weight:600; }
+        .form-control { border-color:#d6dfdb; }
+        .form-control:focus { border-color:#77a995; box-shadow:0 0 0 .15rem rgba(23,107,82,.12); }
+        .btn { border-radius:.3rem; transition:background-color .15s ease, border-color .15s ease, box-shadow .15s ease; }
+        .btn-primary { background-color:var(--admin-primary); border-color:var(--admin-primary); }
+        .btn-primary:hover, .btn-primary:focus { background-color:var(--admin-primary-dark); border-color:var(--admin-primary-dark); }
+        .btn:focus, a:focus, input:focus, select:focus, textarea:focus { outline-offset:2px; }
+        .pagination { margin-bottom:0; }
+        .data-table-header { padding:1rem; border-bottom:1px solid var(--admin-border); background:#fff; }
+        .data-table-footer { padding:1rem; border-top:1px solid var(--admin-border); }
+        .admin-loading { min-height:160px; opacity:.58; pointer-events:none; }
+        .admin-loading { position:relative; }
+        .admin-async-form.is-loading { opacity:.65; pointer-events:none; }
+        .admin-async-form.is-loading .btn { min-width:2rem; }
+        .admin-loading:after {
+            content:""; position:absolute; z-index:2; top:1rem; right:1rem; width:1.5rem; height:1.5rem;
+            border:2px solid #d6e2dd; border-top-color:var(--admin-primary); border-radius:50%;
+            animation:admin-spin .7s linear infinite;
+        }
+        @keyframes admin-spin { to { transform:rotate(360deg); } }
+        .table-loading-overlay {
+            position:absolute; inset:0; z-index:3; display:flex; align-items:center; justify-content:center;
+            background:rgba(255,255,255,.74); color:var(--admin-primary); font-size:.85rem; font-weight:600;
+        }
+        .table-loading-overlay .spinner-border { margin-right:.5rem; }
+        .admin-toast { border-radius:.4rem; box-shadow:0 8px 24px rgba(30,54,45,.16); }
+        .swal2-popup { border-radius:.55rem !important; }
+        .swal2-styled.swal2-confirm { background-color:var(--admin-primary) !important; }
+        .swal2-styled.swal2-cancel { background:#e9eeeb !important; color:#35433e !important; }
+        .swal2-timer-progress-bar { background:var(--admin-primary) !important; }
+        @media(max-width:767.98px) {
+            .content-header h1 { font-size:1.25rem; }
+            .admin-page-heading { align-items:flex-start; flex-direction:column; }
+            .admin-page-heading .btn { align-self:stretch; }
+            .admin-page-heading .admin-search-control { width:100%; max-width:none; }
+            .admin-filter-bar .form-group { margin-bottom:.75rem !important; }
+            .admin-stats-row .col-sm-6 { margin-bottom:.5rem; }
+            .admin-card > .card-body { padding:.85rem; }
+            .dashboard-chart-card { min-height:300px; }
+            .dashboard-chart-card .card-body { height:240px; }
+            .main-footer { padding:.75rem 1rem; }
+            .admin-data-table { min-width:720px; }
+            .admin-table-range { float:none !important; padding:0 0 .75rem !important; }
+            .admin-table-range + .float-right { float:none !important; }
+            .card-footer .pagination { flex-wrap:wrap; }
+        }
+        @media(prefers-reduced-motion:reduce) {
+            *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
         }
     </style>
 </head>
-<body>
-    <!-- Sidebar -->
-    <aside class="sidebar" id="sidebar">
-        <div class="sidebar-brand">
-            <div style="width:36px;height:36px;background:var(--primary-light);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                <i class="bi bi-shield-fill-check" style="color:var(--primary);font-size:1.25rem;"></i>
-            </div>
-            <div>
-                <h2>Kasimbagu</h2>
-                <span>ADMIN PANEL</span>
-            </div>
-        </div>
-        <nav class="sidebar-nav">
-            <div class="nav-section-title">MAIN</div>
-            <div class="nav-item">
-                <a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->is('admin/dashboard') ? 'active' : '' }}">
-                    <i class="bi bi-grid-1x2-fill"></i>
-                    <span>Dashboard</span>
+<body class="hold-transition sidebar-mini layout-fixed">
+<div class="wrapper">
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" data-widget="pushmenu" href="#" role="button" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
                 </a>
-            </div>
+            </li>
+            <li class="nav-item d-none d-sm-inline-block">
+                <a href="{{ route('admin.dashboard') }}" class="nav-link">Dashboard</a>
+            </li>
+        </ul>
 
-            <div class="nav-section-title">MANAGEMENT</div>
-            <div class="nav-item">
-                <a href="{{ route('admin.services') }}" class="nav-link {{ request()->is('admin/services*') ? 'active' : '' }}">
-                    <i class="bi bi-gear-fill"></i>
-                    <span>Services</span>
+        <ul class="navbar-nav ml-auto align-items-center">
+            @php
+                $adminUser = auth()->user();
+                $adminName = trim(($adminUser->first_name ?? '') . ' ' . ($adminUser->last_name ?? ''));
+                $adminName = $adminName !== '' ? $adminName : $adminUser->email;
+                $adminInitials = collect(preg_split('/\s+/', $adminName))->filter()->take(2)->map(function ($part) {
+                    return mb_strtoupper(mb_substr($part, 0, 1));
+                })->implode('');
+            @endphp
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle admin-account-toggle" href="#" id="adminAccountMenu" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-label="Account menu for {{ $adminName }}">
+                    <span class="admin-account-avatar" aria-hidden="true">{{ $adminInitials }}</span>
+                    <span class="admin-account-copy d-none d-sm-flex">
+                        <span class="admin-account-name">{{ $adminName }}</span>
+                        <span class="admin-account-role">{{ ucfirst($adminUser->role ?? 'admin') }}</span>
+                    </span>
                 </a>
-            </div>
-            <div class="nav-item">
-                <a href="{{ route('admin.inquiries') }}" class="nav-link {{ request()->is('admin/inquiries*') ? 'active' : '' }}">
-                    <i class="bi bi-envelope-fill"></i>
-                    <span>Inquiries</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="{{ route('admin.bookings') }}" class="nav-link {{ request()->is('admin/bookings*') ? 'active' : '' }}">
-                    <i class="bi bi-calendar2-check-fill"></i>
-                    <span>Travel Bookings</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="{{ route('admin.destinations') }}" class="nav-link {{ request()->is('admin/destinations*') ? 'active' : '' }}">
-                    <i class="bi bi-pin-map-fill"></i>
-                    <span>Travel Destinations</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="{{ route('admin.users') }}" class="nav-link {{ request()->is('admin/users*') ? 'active' : '' }}">
-                    <i class="bi bi-people-fill"></i>
-                    <span>Users</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="{{ route('admin.newsletters') }}" class="nav-link {{ request()->is('admin/newsletters*') ? 'active' : '' }}">
-                    <i class="bi bi-newspaper"></i>
-                    <span>Newsletters</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="{{ route('admin.blogs') }}" class="nav-link {{ request()->is('admin/blogs*') ? 'active' : '' }}">
-                    <i class="bi bi-journal-text"></i>
-                    <span>Blogs</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="{{ route('admin.events') }}" class="nav-link {{ request()->is('admin/events*') ? 'active' : '' }}">
-                    <i class="bi bi-calendar-event"></i>
-                    <span>Events</span>
-                </a>
-            </div>
+                <div class="dropdown-menu dropdown-menu-right admin-account-menu" aria-labelledby="adminAccountMenu">
+                    <h6 class="dropdown-header">
+                        <span class="d-block font-weight-bold text-dark">{{ $adminName }}</span>
+                        <span class="d-block text-muted small mt-1">{{ $adminUser->email }}</span>
+                    </h6>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="{{ route('admin.settings') }}">
+                        <i class="fas fa-user-circle" aria-hidden="true"></i>My profile
+                    </a>
+                    <a class="dropdown-item" href="{{ route('admin.settings') }}">
+                        <i class="fas fa-sliders-h" aria-hidden="true"></i>Settings
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item text-danger" href="{{ route('logout') }}"
+                       onclick="event.preventDefault(); document.getElementById('admin-logout-form').submit();">
+                        <i class="fas fa-sign-out-alt" aria-hidden="true"></i>Sign out
+                    </a>
+                </div>
+            </li>
+        </ul>
+    </nav>
 
-            <div class="nav-section-title">SYSTEM</div>
-            <div class="nav-item">
-                <a href="{{ url('/') }}" class="nav-link" target="_blank">
-                    <i class="bi bi-globe"></i>
-                    <span>View Website</span>
-                </a>
-            </div>
-        </nav>
-        <div class="sidebar-footer">
-            <a href="{{ route('logout') }}" class="btn-signout" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                <i class="bi bi-box-arrow-right"></i>
-                <span>Sign Out</span>
-            </a>
+    <aside class="main-sidebar sidebar-dark-primary elevation-4">
+        <a href="{{ route('admin.dashboard') }}" class="brand-link">
+            <img src="{{ asset('logo_kasimbagu_agency-removebg-preview.png') }}" alt="Kasimbagu">
+            <span class="brand-text font-weight-light">Kasimbagu Admin</span>
+        </a>
+
+        <div class="sidebar">
+            <nav class="mt-2">
+                <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+                    <li class="nav-header">MAIN</li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->is('admin/dashboard') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-tachometer-alt"></i><p>Dashboard</p>
+                        </a>
+                    </li>
+                    <li class="nav-header">CONTENT & OPERATIONS</li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.services') }}" class="nav-link {{ request()->is('admin/services*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-briefcase"></i><p>Services</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.inquiries') }}" class="nav-link {{ request()->is('admin/inquiries*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-envelope"></i><p>Inquiries</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.bookings') }}" class="nav-link {{ request()->is('admin/bookings*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-calendar-check"></i><p>Travel Bookings</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.destinations') }}" class="nav-link {{ request()->is('admin/destinations*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-map-marked-alt"></i><p>Destinations</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.blogs') }}" class="nav-link {{ request()->is('admin/blogs*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-newspaper"></i><p>Blogs</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.events') }}" class="nav-link {{ request()->is('admin/events*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-calendar-alt"></i><p>Events</p>
+                        </a>
+                    </li>
+                    <li class="nav-header">PEOPLE</li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.users') }}" class="nav-link {{ request()->is('admin/users*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-users"></i><p>Users</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.newsletters') }}" class="nav-link {{ request()->is('admin/newsletters*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-mail-bulk"></i><p>Newsletters</p>
+                        </a>
+                    </li>
+                    <li class="nav-header">WEBSITE</li>
+                    <li class="nav-item">
+                        <a href="{{ url('/') }}" target="_blank" rel="noopener" class="nav-link">
+                            <i class="nav-icon fas fa-external-link-alt"></i><p>View Website</p>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
         </div>
     </aside>
 
-    <!-- Top Bar -->
-    <header class="topbar">
-        <div class="d-flex align-items-center gap-3">
-            <button class="btn btn-light d-lg-none" id="sidebarToggle">
-                <i class="bi bi-list"></i>
-            </button>
-            <h1 class="topbar-title">@yield('page_title', 'Dashboard')</h1>
-        </div>
-        <div class="topbar-actions">
-            <div class="notification-btn">
-                <i class="bi bi-bell"></i>
-            </div>
-            <div class="user-profile-dropdown">
-                <div class="user-avatar">
-                    {{ substr(auth()->user()->first_name, 0, 1) }}
+    <div class="content-wrapper">
+        <div class="content-header">
+            <div class="container-fluid">
+                <div class="row mb-2 align-items-center">
+                    <div class="col-12"><h1 class="m-0">@yield('page_title', 'Dashboard')</h1></div>
                 </div>
-                <div class="user-info">
-                    <div class="user-name">{{ auth()->user()->first_name }} {{ auth()->user()->last_name }}</div>
-                    <div class="user-role">Administrator</div>
-                </div>
-                <i class="bi bi-chevron-down text-muted ms-1" style="font-size:0.75rem;"></i>
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Home</a></li>
+                    @hasSection('breadcrumb_parent')
+                        <li class="breadcrumb-item"><a href="{{ route('admin.services') }}">@yield('breadcrumb_parent')</a></li>
+                    @endif
+                    <li class="breadcrumb-item active">@yield('page_title', 'Dashboard')</li>
+                </ol>
             </div>
         </div>
-    </header>
 
-    <!-- Main Content -->
-    <main class="main-content animate__animated animate__fadeIn animate__faster">
-        @yield('content')
-    </main>
+        <section class="content">
+            <div class="container-fluid">
+                @yield('content')
+            </div>
+        </section>
+    </div>
 
-    <!-- Logout Form -->
-    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
-        @csrf
-    </form>
+    <footer class="main-footer">
+        <strong>&copy; {{ date('Y') }} Kasimbagu Consultancy Agency.</strong>
+        <div class="float-right d-none d-sm-inline-block"><b>Admin</b> dashboard</div>
+    </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        document.getElementById('sidebarToggle')?.addEventListener('click', function() {
-            document.getElementById('sidebar')?.classList.toggle('active');
+    <form id="admin-logout-form" action="{{ route('logout') }}" method="POST" class="d-none">@csrf</form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/overlayScrollbars@1.13.3/js/jquery.overlayScrollbars.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+(function () {
+    const Toast = Swal.mixin({
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 3500,
+        timerProgressBar: true,
+        customClass: { popup: 'admin-toast' }
+    });
+
+    window.AdminUI = {
+        showSuccess: function (message) { return Toast.fire({ icon: 'success', title: message }); },
+        showError: function (message) { return Toast.fire({ icon: 'error', title: message }); },
+        showWarning: function (message) { return Toast.fire({ icon: 'warning', title: message }); },
+        showInfo: function (message) { return Toast.fire({ icon: 'info', title: message }); },
+        confirmAction: function (options) {
+            return Swal.fire({
+                icon: options.icon || 'warning',
+                title: options.title || 'Are you sure?',
+                text: options.text || 'This action cannot be undone.',
+                showCancelButton: true,
+                confirmButtonText: options.confirmButtonText || 'Confirm',
+                cancelButtonText: options.cancelButtonText || 'Cancel',
+                reverseButtons: true,
+                focusCancel: true
+            });
+        },
+        showLoading: function (message) {
+            return Swal.fire({
+                title: message || 'Please wait',
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                didOpen: function () { Swal.showLoading(); }
+            });
+        },
+        dismissLoading: function () { return Swal.close(); }
+    };
+
+    @if(session('success')) AdminUI.showSuccess(@json(session('success'))); @endif
+    @if(session('error')) AdminUI.showError(@json(session('error'))); @endif
+    @if($errors->any()) AdminUI.showError(@json($errors->first())); @endif
+
+    function showDeleteEmptyState(container, form) {
+        const tbody = container && container.querySelector('tbody');
+        if (!tbody) return;
+        const colspan = container.querySelector('thead tr')?.children.length || 1;
+        const label = form.dataset.confirmTitle
+            ? form.dataset.confirmTitle.replace(/^delete\s+/i, '').replace(/\?$/, '').toLowerCase()
+            : 'records';
+        const emptyLabel = form.dataset.recordLabel || label;
+        tbody.innerHTML = '<tr><td colspan="' + colspan + '"><div class="admin-empty-state"><i class="fas fa-inbox" aria-hidden="true"></i><h4>No ' + emptyLabel + ' records found</h4><p>There are no records to display.</p></div></td></tr>';
+    }
+
+    document.addEventListener('submit', function (event) {
+        const form = event.target.closest('form[data-loading-form]');
+        if (!form) return;
+        const button = form.querySelector('[type="submit"]');
+        if (button && form.checkValidity()) {
+            button.disabled = true;
+            button.dataset.originalHtml = button.innerHTML;
+            button.innerHTML = '<span class="spinner-border spinner-border-sm mr-1" role="status" aria-hidden="true"></span> Saving...';
+        }
+    });
+
+    document.addEventListener('submit', function (event) {
+        const form = event.target.closest('form.admin-async-form');
+        if (!form || form.dataset.submitting === 'true') return;
+        event.preventDefault();
+
+        if (form.dataset.confirm && form.dataset.confirmed !== 'true') {
+            const action = form.dataset.confirm;
+            const deleting = action === 'delete-service' || action === 'delete-record';
+            const activating = form.dataset.serviceActive !== '1';
+            const label = form.dataset.confirmTitle
+                ? form.dataset.confirmTitle.replace(/\?$/, '').toLowerCase()
+                : (deleting ? 'Delete service' : 'Confirm action');
+            AdminUI.confirmAction({
+                title: form.dataset.confirmTitle || label + '?',
+                text: form.dataset.confirmText || 'This action cannot be undone.',
+                confirmButtonText: form.dataset.confirmButton || (deleting ? 'Delete service' : (activating ? 'Activate' : 'Deactivate'))
+            }).then(function (result) {
+                if (!result.isConfirmed) return;
+                form.dataset.confirmed = 'true';
+                form.requestSubmit();
+            });
+            return;
+        }
+
+        form.dataset.submitting = 'true';
+        form.classList.add('is-loading');
+        const button = form.querySelector('[type="submit"]');
+        const originalButtonHtml = button ? button.innerHTML : '';
+        if (button) {
+            button.dataset.originalHtml = originalButtonHtml;
+            button.disabled = true;
+            button.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span><span class="sr-only">Saving...</span>';
+        }
+
+        fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'application/json'
+            }
+        })
+        .then(function (response) {
+            return response.json().catch(function () { return {}; }).then(function (data) {
+                if (!response.ok) throw new Error(data.message || 'Unable to complete this action.');
+                return data;
+            });
+        })
+        .then(function (data) {
+            if (!data.success) throw new Error(data.message || 'Unable to complete this action.');
+
+            if (form.dataset.confirm === 'delete-service' || form.dataset.confirm === 'delete-record') {
+                const row = form.closest('tr');
+                const container = form.closest('#servicesTableContainer, #blogsTableContainer, #eventsTableContainer, .card');
+                if (row) row.remove();
+                AdminUI.showSuccess(data.message || 'Record deleted successfully.');
+                if (container && (container.querySelectorAll('tbody tr').length === 0 || (container.querySelectorAll('tbody tr').length === 1 && container.querySelector('tbody tr td[colspan]')))) showDeleteEmptyState(container, form);
+                const isEmpty = container && container.querySelector('tbody tr td[colspan]');
+                if (isEmpty) container.querySelector('tbody tr td').colSpan = container.querySelector('thead tr')?.children.length || 1;
+                if (form.dataset.confirm === 'delete-service' && container && isEmpty) {
+                    setTimeout(function () { window.location.reload(); }, 450);
+                }
+                return;
+            }
+
+            const row = form.closest('tr');
+            if (form.hasAttribute('data-toggle-subscriber')) {
+                const statusCell = row && row.querySelector('td:nth-child(2)');
+                if (statusCell) statusCell.innerHTML = data.is_active
+                    ? '<span class="badge badge-success">Active</span>'
+                    : '<span class="badge badge-secondary">Inactive</span>';
+                if (button) {
+                    button.disabled = false;
+                    button.innerHTML = originalButtonHtml;
+                    button.classList.toggle('btn-warning', !data.is_active);
+                    button.classList.toggle('btn-success', data.is_active);
+                    button.title = data.is_active ? 'Deactivate' : 'Activate';
+                    form.dataset.serviceActive = data.is_active ? '1' : '0';
+                    form.dataset.confirmTitle = data.is_active ? 'Deactivate subscriber?' : 'Activate subscriber?';
+                    form.dataset.confirmButton = data.is_active ? 'Deactivate' : 'Activate';
+                    form.dataset.confirmed = 'false';
+                }
+                AdminUI.showSuccess(data.message || 'Subscriber status updated.');
+                return;
+            }
+
+            if (row && button && form.dataset.confirm === 'toggle-service') {
+                const active = data.is_active;
+                const statusCell = row.querySelector('td:nth-child(4)');
+                if (statusCell) {
+                    const featured = statusCell.querySelector('.admin-featured-badge');
+                    statusCell.innerHTML = '<span class="badge ' + (active ? 'badge-success' : 'badge-secondary') + ' admin-status-badge">' + (active ? 'Active' : 'Inactive') + '</span>';
+                    if (featured) statusCell.appendChild(featured);
+                }
+                button.classList.toggle('text-warning', active);
+                button.classList.toggle('text-success', !active);
+                button.title = active ? 'Deactivate service' : 'Activate service';
+                button.innerHTML = '<i class="fas fa-' + (active ? 'pause' : 'play') + '"></i>';
+                button.disabled = false;
+                form.dataset.serviceActive = active ? '1' : '0';
+                form.dataset.confirmed = 'false';
+            }
+            AdminUI.showSuccess(data.message || 'Changes saved.');
+        })
+        .catch(function (error) {
+            AdminUI.showError(error.message || 'Something went wrong. Please try again.');
+            form.dataset.submitting = 'false';
+            form.classList.remove('is-loading');
+            if (button) {
+                button.disabled = false;
+                button.innerHTML = originalButtonHtml || 'Save';
+            }
         });
-    </script>
-    @stack('scripts')
+    });
+
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('.admin-publish-toggle');
+        if (!button || button.disabled) return;
+        const published = button.hasAttribute('data-item-status')
+            ? button.dataset.isPublished === '1'
+            : button.classList.contains('btn-outline-warning');
+        const itemType = button.dataset.itemType || 'item';
+        AdminUI.confirmAction({
+            title: (published ? 'Unpublish this ' : 'Publish this ') + itemType + '?',
+            text: published ? 'It will no longer be shown on the public website.' : 'It will become visible on the public website.',
+            confirmButtonText: published ? 'Unpublish' : 'Publish'
+        }).then(function (result) {
+            if (!result.isConfirmed) return;
+            const original = button.innerHTML;
+            button.disabled = true;
+            button.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span><span class="sr-only">Updating...</span>';
+            fetch(button.dataset.publishUrl, {
+                method: 'PUT',
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json'
+                }
+            })
+            .then(function (response) {
+                return response.json().catch(function () { return {}; }).then(function (data) {
+                    if (!response.ok) throw new Error(data.message || 'Unable to update publication status.');
+                    return data;
+                });
+            })
+            .then(function (data) {
+                if (!data.success) throw new Error(data.message || 'Unable to update publication status.');
+                const statusBadge = button.closest('tr')?.querySelector('.admin-published-badge')
+                    || document.querySelector('.blog-status-cell .admin-published-badge, .event-status-cell .admin-published-badge');
+                if (statusBadge) {
+                    statusBadge.textContent = data.is_published ? 'Published' : 'Draft';
+                    statusBadge.classList.toggle('badge-success', data.is_published);
+                    statusBadge.classList.toggle('badge-warning', !data.is_published);
+                }
+                button.classList.toggle('btn-outline-warning', data.is_published);
+                button.classList.toggle('btn-outline-success', !data.is_published);
+                button.title = data.is_published ? 'Unpublish' : 'Publish';
+                button.setAttribute('aria-label', (data.is_published ? 'Unpublish ' : 'Publish ') + itemType);
+                button.innerHTML = button.hasAttribute('data-item-status')
+                    ? '<i class="fas fa-' + (data.is_published ? 'eye-slash' : 'check') + '"></i>'
+                    : '<i class="bi bi-' + (data.is_published ? 'eye-slash' : 'check-lg') + '"></i>';
+                if (button.hasAttribute('data-item-status')) button.dataset.isPublished = data.is_published ? '1' : '0';
+                button.disabled = false;
+                AdminUI.showSuccess(data.message || 'Publication status updated.');
+            })
+            .catch(function (error) {
+                button.disabled = false;
+                button.innerHTML = original;
+                AdminUI.showError(error.message || 'Unable to update publication status.');
+            });
+        });
+    });
+
+    document.addEventListener('change', function (event) {
+        const select = event.target.closest('.admin-booking-status-form select[name="status"]');
+        if (!select) return;
+        const form = select.form;
+        const previousStatus = select.dataset.currentStatus;
+        if (select.value === previousStatus) return;
+        const labels = { pending: 'Pending', confirmed: 'Confirmed', cancelled: 'Cancelled' };
+        AdminUI.confirmAction({
+            title: 'Update booking status?',
+            text: 'Change this booking from ' + (labels[previousStatus] || previousStatus) + ' to ' + (labels[select.value] || select.value) + '?',
+            confirmButtonText: 'Update status'
+        }).then(function (result) {
+            if (!result.isConfirmed) {
+                select.value = previousStatus;
+                return;
+            }
+            const row = select.closest('tr');
+            const originalStatus = previousStatus;
+            select.disabled = true;
+            fetch(form.dataset.statusUrl, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json'
+                }
+            })
+            .then(function (response) {
+                return response.json().catch(function () { return {}; }).then(function (data) {
+                    if (!response.ok) throw new Error(data.message || 'Unable to update booking status.');
+                    return data;
+                });
+            })
+            .then(function (data) {
+                if (!data.success) throw new Error(data.message || 'Unable to update booking status.');
+                select.dataset.currentStatus = data.status;
+                const statusCell = row && row.querySelector('.booking-status-cell');
+                if (statusCell) {
+                    const badges = {
+                        pending: 'badge-warning',
+                        confirmed: 'badge-success',
+                        cancelled: 'badge-danger'
+                    };
+                    statusCell.innerHTML = '<span class="badge ' + badges[data.status] + '">' + (labels[data.status] || data.status) + '</span>';
+                }
+                AdminUI.showSuccess(data.message || 'Booking status updated.');
+            })
+            .catch(function (error) {
+                select.value = originalStatus;
+                AdminUI.showError(error.message || 'Unable to update booking status.');
+            })
+            .finally(function () {
+                select.disabled = false;
+            });
+        });
+    });
+})();
+</script>
+@stack('scripts')
 </body>
 </html>

@@ -1,42 +1,100 @@
 @extends('layouts.admin')
 
 @section('title', 'Services Management | Kasimbagu Admin')
-@section('page_title', 'Services')
+@section('page_title', 'Services Management')
 
 @section('content')
-<div class="page-header d-flex justify-content-between align-items-center">
-    <div>
-        <h1>Services</h1>
-        <p>Manage all services offered by Kasimbagu.</p>
-    </div>
-    <a href="{{ route('admin.services.create') }}" class="btn btn-primary" style="background: var(--primary); border: none;">
-        <i class="bi bi-plus-lg me-2"></i>Add New Service
+<div class="admin-page-heading">
+    <p class="text-muted mb-0">Manage the services displayed across your website.</p>
+    <a href="{{ route('admin.services.create') }}" class="btn btn-primary">
+        <i class="fas fa-plus mr-1"></i> Add New Service
     </a>
 </div>
 
-<div class="data-table">
-    <div class="p-4 border-bottom d-flex flex-wrap gap-3 justify-content-between align-items-center" style="border-color: var(--border-color);">
-        <h5 class="mb-0 fw-bold text-dark"><i class="bi bi-gear-fill me-2 text-primary"></i>All Services</h5>
-        <div class="d-flex flex-wrap gap-2 align-items-center">
-            <input type="text" id="searchFilter" class="form-control form-control-sm" placeholder="Search services..." style="width: 200px;">
-            <select id="categoryFilter" class="form-select form-select-sm" style="width: 160px;">
-                <option value="">All Categories</option>
-                <option value="legal">Legal</option>
-                <option value="research">Research</option>
-                <option value="company management">Company Management</option>
-            </select>
-            <select id="featuredFilter" class="form-select form-select-sm" style="width: 140px;">
-                <option value="">All Featured</option>
-                <option value="yes">Featured</option>
-                <option value="no">Not Featured</option>
-            </select>
-            <button id="resetFilters" class="btn btn-sm btn-light border py-2 px-3" title="Reset Filters">
-                <i class="bi bi-arrow-counterclockwise"></i>
-            </button>
+<div class="row admin-stats-row" aria-label="Service overview">
+    <div class="col-sm-6 col-xl-3">
+        <div class="small-box bg-white admin-stat-box">
+            <div class="inner"><h3>{{ number_format($serviceStats['total']) }}</h3><p>Total Services</p></div>
+            <div class="icon text-primary"><i class="fas fa-briefcase"></i></div>
         </div>
     </div>
-    
-    <div id="servicesTableContainer">
+    <div class="col-sm-6 col-xl-3">
+        <div class="small-box bg-white admin-stat-box">
+            <div class="inner"><h3>{{ number_format($serviceStats['active']) }}</h3><p>Active Services</p></div>
+            <div class="icon text-success"><i class="fas fa-check-circle"></i></div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="small-box bg-white admin-stat-box">
+            <div class="inner"><h3>{{ number_format($serviceStats['inactive']) }}</h3><p>Inactive Services</p></div>
+            <div class="icon text-secondary"><i class="fas fa-pause-circle"></i></div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="small-box bg-white admin-stat-box">
+            <div class="inner"><h3>{{ number_format($serviceStats['featured']) }}</h3><p>Featured Services</p></div>
+            <div class="icon text-warning"><i class="fas fa-star"></i></div>
+        </div>
+    </div>
+</div>
+
+<div class="card admin-card">
+    <div class="card-header">
+        <h3 class="card-title">All Services</h3>
+        <div class="card-tools text-muted small"><span id="servicesTotalCount">{{ $services->total() }} total</span></div>
+    </div>
+
+    <div class="card-body admin-filter-bar">
+        <form id="serviceFilters" method="GET" action="{{ route('admin.services') }}" class="row align-items-end">
+            <div class="col-xl-4 col-lg-6 col-md-12 form-group mb-2">
+                <label for="serviceSearch">Search</label>
+                <div class="input-group">
+                    <div class="input-group-prepend"><span class="input-group-text"><i class="fas fa-search"></i></span></div>
+                    <input id="serviceSearch" type="search" name="search" class="form-control" placeholder="Name, code or description" value="{{ request('search') }}">
+                </div>
+            </div>
+            <div class="col-xl-2 col-lg-3 col-md-6 form-group mb-2">
+                <label for="serviceCategory">Category</label>
+                <select id="serviceCategory" name="category" class="form-control">
+                    <option value="">All categories</option>
+                    @foreach($categories as $category)
+                        <option value="{{ $category }}" {{ request('category') === $category ? 'selected' : '' }}>{{ $category === 'TRA' ? 'TRA' : ucfirst($category) }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="col-xl-2 col-lg-3 col-md-6 form-group mb-2">
+                <label for="serviceStatus">Status</label>
+                <select id="serviceStatus" name="status" class="form-control">
+                    <option value="">All statuses</option>
+                    <option value="active" {{ request('status') === 'active' ? 'selected' : '' }}>Active</option>
+                    <option value="inactive" {{ request('status') === 'inactive' ? 'selected' : '' }}>Inactive</option>
+                </select>
+            </div>
+            <div class="col-xl-2 col-lg-3 col-md-6 form-group mb-2">
+                <label for="serviceFeatured">Featured</label>
+                <select id="serviceFeatured" name="is_featured" class="form-control">
+                    <option value="">All</option>
+                    <option value="yes" {{ request('is_featured') === 'yes' ? 'selected' : '' }}>Featured</option>
+                    <option value="no" {{ request('is_featured') === 'no' ? 'selected' : '' }}>Not featured</option>
+                </select>
+            </div>
+            <div class="col-xl-2 col-lg-3 col-md-6 form-group mb-2">
+                <label for="serviceSort">Sort by</label>
+                <select id="serviceSort" name="sort" class="form-control">
+                    <option value="newest" {{ $sort === 'newest' ? 'selected' : '' }}>Newest</option>
+                    <option value="oldest" {{ $sort === 'oldest' ? 'selected' : '' }}>Oldest</option>
+                    <option value="name" {{ $sort === 'name' ? 'selected' : '' }}>Name</option>
+                    <option value="category" {{ $sort === 'category' ? 'selected' : '' }}>Category</option>
+                </select>
+            </div>
+            <div class="col-12 d-flex justify-content-end mt-2">
+                <a id="clearServiceFilters" href="{{ route('admin.services') }}" class="btn btn-default btn-sm mr-2">Clear filters</a>
+                <button type="submit" class="btn btn-primary btn-sm">Apply filters</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="servicesTableContainer" class="position-relative" aria-live="polite">
         @include('admin.services.partials.table')
     </div>
 </div>
@@ -44,75 +102,88 @@
 
 @push('scripts')
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const searchInput = document.getElementById('searchFilter');
-        const categorySelect = document.getElementById('categoryFilter');
-        const featuredSelect = document.getElementById('featuredFilter');
-        const resetButton = document.getElementById('resetFilters');
-        const container = document.getElementById('servicesTableContainer');
+document.addEventListener('DOMContentLoaded', function () {
+    const filters = document.getElementById('serviceFilters');
+    const container = document.getElementById('servicesTableContainer');
+    const search = document.getElementById('serviceSearch');
+    const clearFilters = document.getElementById('clearServiceFilters');
+    let debounce;
+    let controller;
 
-        let timeout = null;
-
-        function fetchServices(page = 1) {
-            container.style.opacity = '0.5';
-            
-            const params = new URLSearchParams({
-                page: page,
-                search: searchInput.value,
-                category: categorySelect.value,
-                is_featured: featuredSelect.value
+    function bindPagination() {
+        container.querySelectorAll('.pagination a').forEach(function (link) {
+            link.addEventListener('click', function (event) {
+                event.preventDefault();
+                loadServices(this.href);
             });
-
-            fetch(`{{ route('admin.services') }}?${params.toString()}`, {
-                headers: {
-                    'X-Requested-With': 'XMLHttpRequest'
-                }
-            })
-            .then(res => {
-                if (!res.ok) throw new Error('Failed to fetch services');
-                return res.text();
-            })
-            .then(html => {
-                container.innerHTML = html;
-                container.style.opacity = '1';
-                bindPagination();
-            })
-            .catch(err => {
-                console.error(err);
-                container.style.opacity = '1';
-            });
-        }
-
-        function bindPagination() {
-            container.querySelectorAll('.pagination a').forEach(link => {
-                link.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const url = new URL(this.href);
-                    const page = url.searchParams.get('page') || 1;
-                    fetchServices(page);
-                });
-            });
-        }
-
-        searchInput.addEventListener('keyup', function() {
-            clearTimeout(timeout);
-            timeout = setTimeout(() => {
-                fetchServices(1);
-            }, 300);
         });
+    }
 
-        categorySelect.addEventListener('change', () => fetchServices(1));
-        featuredSelect.addEventListener('change', () => fetchServices(1));
+    function loadServices(url) {
+        if (controller) controller.abort();
+        controller = new AbortController();
+        container.classList.add('admin-loading');
+        container.setAttribute('aria-busy', 'true');
 
-        resetButton.addEventListener('click', function() {
-            searchInput.value = '';
-            categorySelect.value = '';
-            featuredSelect.value = '';
-            fetchServices(1);
+        fetch(url, {
+            headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'text/html' },
+            signal: controller.signal
+        })
+        .then(function (response) {
+            if (!response.ok) throw new Error('Unable to load services.');
+            return response.text();
+        })
+        .then(function (html) {
+            container.innerHTML = html;
+            bindPagination();
+            history.replaceState({}, '', url);
+            const count = document.getElementById('servicesTotalCount');
+            const range = container.querySelector('.admin-table-range');
+            if (count) {
+                const countText = range ? range.textContent.trim() : 'Showing 0 services';
+                const totalMatch = countText.match(/\bof\s+([\d,]+)/i);
+                count.textContent = totalMatch ? totalMatch[1] + ' total' : countText;
+            }
+        })
+        .catch(function (error) {
+            if (error.name !== 'AbortError') {
+                window.AdminUI.showError('Services could not be loaded. Please try again.');
+            }
+        })
+        .finally(function () {
+            container.classList.remove('admin-loading');
+            container.removeAttribute('aria-busy');
         });
+    }
 
-        // Initial bind for page-load pagination links
-        bindPagination();
+    function submitFilters() {
+        const url = new URL(filters.action, window.location.origin);
+        new FormData(filters).forEach(function (value, key) {
+            if (value !== '') url.searchParams.set(key, value);
+        });
+        url.searchParams.delete('page');
+        const nextUrl = url.toString();
+        loadServices(nextUrl);
+    }
+
+    filters.addEventListener('submit', function (event) {
+        event.preventDefault();
+        submitFilters();
     });
+    filters.querySelectorAll('select').forEach(function (select) {
+        select.addEventListener('change', submitFilters);
+    });
+    clearFilters.addEventListener('click', function (event) {
+        event.preventDefault();
+        filters.reset();
+        loadServices(clearFilters.href);
+    });
+    search.addEventListener('input', function () {
+        clearTimeout(debounce);
+        debounce = setTimeout(submitFilters, 350);
+    });
+
+    bindPagination();
+});
 </script>
 @endpush

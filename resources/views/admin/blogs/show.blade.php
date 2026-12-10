@@ -1,14 +1,11 @@
 @extends('layouts.admin')
 
 @section('title', 'View Blog Post')
+@section('page_title', 'Blog Details')
 
 @section('content')
-<div class="page-header mb-4">
-    <div class="d-flex justify-content-between align-items-center">
-        <div>
-            <h1 class="h3 mb-1">View Blog Post</h1>
-            <p class="text-secondary mb-0">{{ $blog->title }}</p>
-        </div>
+<div class="admin-page-heading">
+    <p class="text-muted mb-0">{{ $blog->title }}</p>
         <div class="btn-group">
             <a href="{{ route('admin.blogs.edit', $blog->id) }}" class="btn btn-outline-primary">
                 <i class="bi bi-pencil me-2"></i>Edit
@@ -20,12 +17,13 @@
     </div>
 </div>
 
-<div class="dashboard-panel-card">
-    <div class="row g-4">
+<div class="card admin-card">
+    <div class="card-body">
+    <div class="row">
         <div class="col-md-8">
-            @if($blog->image)
+            @if($blog->image_url)
             <div class="mb-4">
-                <img src="{{ $blog->image }}" alt="{{ $blog->title }}" class="img-fluid rounded-3" style="max-height: 400px; width: 100%; object-fit: cover;">
+                <img src="{{ $blog->image_url }}" alt="{{ $blog->title }}" class="img-fluid rounded-3" style="max-height: 400px; width: 100%; object-fit: cover;">
             </div>
             @endif
             <h2 class="h4 mb-3">{{ $blog->title }}</h2>
@@ -54,7 +52,8 @@
             </div>
         </div>
         <div class="col-md-4">
-            <div class="dashboard-stat-card p-4">
+            <div class="card card-outline card-secondary">
+                <div class="card-body">
                 <h5 class="fw-bold mb-3">Blog Details</h5>
                 <div class="mb-3">
                     <label class="text-secondary small">Slug</label>
@@ -68,13 +67,13 @@
                     <label class="text-secondary small">Author</label>
                     <div class="fw-medium">{{ $blog->author ?? '-' }}</div>
                 </div>
-                <div class="mb-3">
+                <div class="mb-3 blog-status-cell">
                     <label class="text-secondary small">Status</label>
                     <div>
                         @if($blog->is_published)
-                            <span class="badge badge-success">Published</span>
+                            <span class="badge badge-success admin-published-badge">Published</span>
                         @else
-                            <span class="badge badge-warning">Draft</span>
+                            <span class="badge badge-warning admin-published-badge">Draft</span>
                         @endif
                     </div>
                 </div>
@@ -99,32 +98,17 @@
                     <a href="{{ route('blog.show', $blog->slug) }}" target="_blank" class="btn btn-outline-primary flex-grow-1">
                         <i class="bi bi-box-arrow-up-right me-2"></i>View Live
                     </a>
-                    <button onclick="togglePublish({{ $blog->id }})" class="btn btn-outline-{{ $blog->is_published ? 'warning' : 'success' }}">
+                    <button type="button" data-publish-url="{{ route('admin.blogs.toggle', $blog->id) }}" data-item-type="blog post" data-item-status data-is-published="{{ $blog->is_published ? '1' : '0' }}" class="btn btn-outline-{{ $blog->is_published ? 'warning' : 'success' }} admin-publish-toggle" aria-label="{{ $blog->is_published ? 'Unpublish' : 'Publish' }} blog post">
                         <i class="bi bi-{{ $blog->is_published ? 'eye-slash' : 'check-lg' }}"></i>
                     </button>
                 </div>
+                </div>
             </div>
         </div>
+    </div>
     </div>
 </div>
 @endsection
 
 @push('scripts')
-<script>
-function togglePublish(id) {
-    fetch(`{{ route('admin.blogs.toggle', ':id') }}`.replace(':id', id), {
-        method: 'PUT',
-        headers: {
-            'X-CSRF-TOKEN': '{{ csrf_token() }}',
-            'Content-Type': 'application/json'
-        }
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            location.reload();
-        }
-    });
-}
-</script>
 @endpush

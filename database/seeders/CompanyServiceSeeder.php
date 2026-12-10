@@ -97,6 +97,28 @@ class CompanyServiceSeeder extends Seeder
                 'is_active' => true,
                 'sort_order' => 4,
             ],
+            [
+                'name' => 'Inventory Management & Stock Verification Consultancy',
+                'slug' => 'inventory-management-stock-verification-consultancy',
+                'category' => 'registration',
+                'icon' => 'bi-boxes',
+                'icon_color' => '#60a5fa',
+                'short_description' => 'Professional stock verification, asset audits, and inventory management solutions that improve accuracy, reduce losses, and strengthen decision-making.',
+                'full_description' => 'We help businesses maintain accurate inventory records through professional stock verification, asset audits, and inventory management solutions. Our work supports stronger internal controls, improved accountability, and greater operational efficiency. Services follow a structured process: assess and plan around your inventory systems, conduct physical counts and asset verification, reconcile records, and deliver clear reports with practical recommendations to improve inventory control and accuracy. Client information and documents shared during the engagement are treated as strictly confidential.',
+                'image_url' => null,
+                'features' => [
+                    'Physical stock taking and warehouse consultancy',
+                    'Asset verification and stock investigation',
+                    'Inventory reconciliation and audit support',
+                    'Barcode and inventory system setup',
+                    'Assessment, verification, reconciliation, and reporting',
+                    'Confidential client information handling',
+                ],
+                'cta_text' => 'Request Inventory Consultancy',
+                'is_featured' => true,
+                'is_active' => true,
+                'sort_order' => 5,
+            ],
         ];
 
         foreach ($companyServices as $service) {

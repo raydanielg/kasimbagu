@@ -4,15 +4,12 @@
 @section('page_title', 'User Details')
 
 @section('content')
-<div class="page-header d-flex justify-content-between align-items-center">
-    <div>
-        <h1>User Details</h1>
-        <p>View user information.</p>
-    </div>
+<div class="admin-page-heading">
+    <p class="text-muted mb-0">Review account details and access role.</p>
     <div class="d-flex gap-2">
         @if($user->role !== 'admin')
-        <a href="mailto:{{ $user->email }}" class="btn btn-primary" style="background: var(--primary); border: none;">
-            <i class="bi bi-envelope me-2"></i>Contact User
+        <a href="mailto:{{ $user->email }}" class="btn btn-primary">
+            <i class="fas fa-envelope mr-1"></i>Contact User
         </a>
         @endif
         <a href="{{ route('admin.users') }}" class="btn btn-light border">
@@ -21,13 +18,11 @@
     </div>
 </div>
 
-<div class="row g-4">
+<div class="row">
     <div class="col-lg-8">
-        <div class="data-table">
-            <div class="p-4 border-bottom" style="border-color: var(--border-color);">
-                <h5 class="mb-0 fw-bold text-dark">User Information</h5>
-            </div>
-            <div class="p-4">
+        <div class="card admin-card">
+            <div class="card-header"><h3 class="card-title">User Information</h3></div>
+            <div class="card-body">
                 <div class="row">
                     <div class="col-md-6 mb-4">
                         <label class="text-muted small fw-semibold">First Name</label>
@@ -40,14 +35,14 @@
                     <div class="col-md-6 mb-4">
                         <label class="text-muted small fw-semibold">Email</label>
                         <div class="text-dark">
-                            <a href="mailto:{{ $user->email }}" class="text-decoration-none fw-semibold" style="color: var(--primary);">{{ $user->email }}</a>
+                            <a href="mailto:{{ $user->email }}" class="text-decoration-none font-weight-bold">{{ $user->email }}</a>
                         </div>
                     </div>
                     <div class="col-md-6 mb-4">
                         <label class="text-muted small fw-semibold">Role</label>
                         <div class="mt-1">
                             @if($user->role === 'admin')
-                                <span class="badge" style="background: #fef2f2; color: #ef4444; border: 1px solid #fecaca;">Admin</span>
+                                <span class="badge badge-danger">Admin</span>
                             @else
                                 <span class="badge badge-success">User</span>
                             @endif
@@ -59,11 +54,9 @@
     </div>
 
     <div class="col-lg-4">
-        <div class="data-table">
-            <div class="p-4 border-bottom" style="border-color: var(--border-color);">
-                <h5 class="mb-0 fw-bold text-dark">Account Details</h5>
-            </div>
-            <div class="p-4">
+        <div class="card admin-card">
+            <div class="card-header"><h3 class="card-title">Account Details</h3></div>
+            <div class="card-body">
                 <div class="mb-4">
                     <label class="text-muted small fw-semibold">User ID</label>
                     <div class="text-dark fw-bold">#{{ $user->id }}</div>
@@ -94,20 +87,18 @@
         </div>
 
         @if($user->role !== 'admin')
-        <div class="data-table mt-4">
-            <div class="p-4 border-bottom" style="border-color: var(--border-color);">
-                <h5 class="mb-0 fw-bold text-dark">Actions</h5>
-            </div>
-            <div class="p-4">
+        <div class="card admin-card">
+            <div class="card-header"><h3 class="card-title">Actions</h3></div>
+            <div class="card-body">
                 <div class="d-flex flex-column gap-2">
-                    <a href="mailto:{{ $user->email }}" class="btn btn-primary" style="background: var(--primary); border: none;">
-                        <i class="bi bi-envelope me-2"></i>Send Email
+                    <a href="mailto:{{ $user->email }}" class="btn btn-primary">
+                        <i class="fas fa-envelope mr-1"></i>Send Email
                     </a>
-                    <form action="{{ route('admin.users.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this user? This action cannot be undone.');">
+                    <form action="{{ route('admin.users.destroy', $user->id) }}" method="POST" class="admin-async-form" data-confirm="delete-record" data-confirm-title="Delete user?" data-confirm-text="This account will be permanently removed." data-confirm-button="Delete user" data-record-label="user">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="btn w-100 border" style="background: #fef2f2; color: #ef4444; border-color: #fecaca !important;">
-                            <i class="bi bi-trash me-2"></i>Delete User
+                        <button type="submit" class="btn btn-outline-danger btn-block">
+                            <i class="fas fa-trash mr-1"></i>Delete User
                         </button>
                     </form>
                 </div>

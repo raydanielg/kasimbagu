@@ -1,18 +1,18 @@
-<div class="data-table">
-    <table class="table table-hover mb-0">
+<div class="table-responsive">
+    <table class="table table-hover admin-data-table mb-0">
         <thead>
             <tr>
-                <th>Title</th>
-                <th>Category</th>
-                <th>Author</th>
-                <th>Status</th>
-                <th>Published</th>
-                <th>Actions</th>
+                <th scope="col">Title</th>
+                <th scope="col">Category</th>
+                <th scope="col">Author</th>
+                <th scope="col">Status</th>
+                <th scope="col">Published</th>
+                <th scope="col" class="text-right">Actions</th>
             </tr>
         </thead>
         <tbody>
             @forelse($blogs as $blog)
-            <tr>
+            <tr data-blog-row="{{ $blog->id }}">
                 <td>
                     <div class="fw-bold">{{ $blog->title }}</div>
                     <div class="text-secondary small">{{ Str::limit($blog->excerpt, 50) }}</div>
@@ -21,32 +21,32 @@
                     <span class="badge badge-info">{{ $blog->category }}</span>
                 </td>
                 <td>{{ $blog->author ?? '-' }}</td>
-                <td>
+                <td class="blog-status-cell">
                     @if($blog->is_published)
-                        <span class="badge badge-success">Published</span>
+                        <span class="badge badge-success admin-published-badge">Published</span>
                     @else
-                        <span class="badge badge-warning">Draft</span>
+                        <span class="badge badge-warning admin-published-badge">Draft</span>
                     @endif
                 </td>
                 <td>
                     <small class="text-secondary">{{ $blog->published_at ? $blog->published_at->format('M d, Y') : '-' }}</small>
                 </td>
-                <td>
-                    <div class="btn-group btn-group-sm">
+                <td class="text-right">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="Actions for {{ $blog->title }}">
                         <a href="{{ route('admin.blogs.show', $blog->id) }}" class="btn btn-outline-secondary" title="View">
-                            <i class="bi bi-eye"></i>
+                            <i class="fas fa-eye"></i>
                         </a>
                         <a href="{{ route('admin.blogs.edit', $blog->id) }}" class="btn btn-outline-primary" title="Edit">
-                            <i class="bi bi-pencil"></i>
+                            <i class="fas fa-pencil-alt"></i>
                         </a>
-                        <button onclick="togglePublish({{ $blog->id }})" class="btn btn-outline-{{ $blog->is_published ? 'warning' : 'success' }}" title="{{ $blog->is_published ? 'Unpublish' : 'Publish' }}">
-                            <i class="bi bi-{{ $blog->is_published ? 'eye-slash' : 'check-lg' }}"></i>
+                        <button type="button" data-publish-url="{{ route('admin.blogs.toggle', $blog->id) }}" data-publish-label="{{ $blog->is_published ? 'Unpublish' : 'Publish' }}" data-item-status data-is-published="{{ $blog->is_published ? '1' : '0' }}" class="btn btn-outline-{{ $blog->is_published ? 'warning' : 'success' }} admin-publish-toggle" title="{{ $blog->is_published ? 'Unpublish' : 'Publish' }}" aria-label="{{ $blog->is_published ? 'Unpublish' : 'Publish' }} {{ $blog->title }}" data-item-type="blog post">
+                            <i class="fas fa-{{ $blog->is_published ? 'eye-slash' : 'check' }}"></i>
                         </button>
-                        <form action="{{ route('admin.blogs.destroy', $blog->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this blog post?');">
+                        <form action="{{ route('admin.blogs.destroy', $blog->id) }}" method="POST" class="admin-async-form" data-confirm="delete-record" data-confirm-title="Delete blog post?" data-confirm-text="This blog post will be permanently removed." data-confirm-button="Delete post" data-record-label="blog post">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="btn btn-outline-danger" title="Delete">
-                                <i class="bi bi-trash"></i>
+                            <button type="submit" class="btn btn-outline-danger" title="Delete" aria-label="Delete {{ $blog->title }}">
+                                <i class="fas fa-trash"></i>
                             </button>
                         </form>
                     </div>
@@ -67,25 +67,7 @@
 </div>
 
 @if($blogs->hasPages())
-<div class="data-table-footer">
+<div class="card-footer clearfix">
     {{ $blogs->links('pagination::bootstrap-4') }}
 </div>
 @endif
-
-<script>
-function togglePublish(id) {
-    fetch(`{{ route('admin.blogs.toggle', ':id') }}`.replace(':id', id), {
-        method: 'PUT',
-        headers: {
-            'X-CSRF-TOKEN': '{{ csrf_token() }}',
-            'Content-Type': 'application/json'
-        }
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            location.reload();
-        }
-    });
-}
-</script>

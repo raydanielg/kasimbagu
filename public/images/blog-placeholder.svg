@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Kasimbagu journal</title>
+  <desc id="desc">A neutral placeholder image for blog articles without a featured image.</desc>
+  <rect width="1200" height="700" fill="#edf3f0"/>
+  <path d="M0 510c190-120 335-56 520-150s350-118 680-6v346H0z" fill="#dce9e2"/>
+  <circle cx="910" cy="185" r="90" fill="#d1e1d8"/>
+  <g fill="none" stroke="#176b52" stroke-linecap="round" stroke-linejoin="round" stroke-width="15" opacity=".72">
+    <path d="M470 230h260a36 36 0 0 1 36 36v235H434V266a36 36 0 0 1 36-36z"/>
+    <path d="M480 300h214M480 360h214M480 420h158"/>
+    <path d="M390 248h-34a36 36 0 0 0-36 36v235h116"/>
+  </g>
+</svg>

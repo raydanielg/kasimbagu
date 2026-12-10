@@ -4,27 +4,24 @@
 @section('page_title', 'Users')
 
 @section('content')
-<div class="page-header">
-    <h1>Users</h1>
-    <p>Manage all registered users.</p>
+<div class="admin-page-heading">
+    <p class="text-muted mb-0">Manage registered accounts and access roles.</p>
+    <a href="{{ route('admin.users.create') }}" class="btn btn-primary">
+        <i class="fas fa-user-plus mr-1" aria-hidden="true"></i>Add User
+    </a>
 </div>
 
-<div class="data-table">
-    <div class="p-4 border-bottom d-flex justify-content-between align-items-center" style="border-color: var(--border-color);">
-        <h5 class="mb-0 fw-bold text-dark">All Users</h5>
-        <div class="d-flex gap-2">
-            <input type="text" class="form-control form-control-sm" placeholder="Search users..." style="width: 250px;">
-        </div>
-    </div>
+<div class="card admin-card">
+    <div class="card-header"><h3 class="card-title">All Users</h3><span class="card-tools text-muted small">{{ $users->total() }} total</span></div>
     <div class="table-responsive">
-        <table class="table">
+        <table class="table table-hover admin-data-table mb-0">
             <thead>
                 <tr>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Role</th>
-                    <th>Joined</th>
-                    <th>Actions</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Role</th>
+                    <th scope="col">Joined</th>
+                    <th scope="col" class="text-right">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -37,23 +34,23 @@
                         <td>{{ $user->email }}</td>
                         <td>
                             @if($user->role === 'admin')
-                                <span class="badge" style="background: #fef2f2; color: #ef4444; border: 1px solid #fecaca;">Admin</span>
+                                <span class="badge badge-danger">Admin</span>
                             @else
                                 <span class="badge badge-success">User</span>
                             @endif
                         </td>
                         <td>{{ $user->created_at->format('M d, Y') }}</td>
-                        <td>
-                            <div class="d-flex gap-2">
-                                <a href="{{ route('admin.users.show', $user->id) }}" class="btn btn-sm btn-light border">
-                                    <i class="bi bi-eye"></i>
+                        <td class="text-right">
+                            <div class="btn-group btn-group-sm" role="group" aria-label="Actions for {{ $user->email }}">
+                                <a href="{{ route('admin.users.show', $user->id) }}" class="btn btn-default" title="View user">
+                                    <i class="fas fa-eye"></i>
                                 </a>
                                 @if($user->role !== 'admin')
-                                <form action="{{ route('admin.users.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this user?');">
+                                <form action="{{ route('admin.users.destroy', $user->id) }}" method="POST" class="admin-async-form" data-confirm="delete-record" data-confirm-title="Delete user?" data-confirm-text="This user account will be permanently removed." data-confirm-button="Delete user" data-record-label="user">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-sm border" style="background: #fef2f2; color: #ef4444; border-color: #fecaca !important;">
-                                        <i class="bi bi-trash"></i>
+                                    <button type="submit" class="btn btn-danger" title="Delete user" aria-label="Delete {{ $user->first_name }} {{ $user->last_name }}">
+                                        <i class="fas fa-trash"></i>
                                     </button>
                                 </form>
                                 @endif
@@ -64,8 +61,8 @@
                 @else
                     <tr>
                         <td colspan="5" class="text-center text-muted py-5">
-                            <i class="bi bi-people" style="font-size: 3rem; opacity: 0.5;"></i>
-                            <p class="mt-3 mb-0">No users found.</p>
+                            <i class="fas fa-users text-muted mb-2"></i>
+                            <p class="mb-0">No users found.</p>
                         </td>
                     </tr>
                 @endif
@@ -73,7 +70,7 @@
         </table>
     </div>
     @if($users->hasPages())
-    <div class="p-4 border-top" style="border-color: var(--border-color);">
+    <div class="card-footer clearfix">
         {{ $users->links('pagination::bootstrap-4') }}
     </div>
     @endif

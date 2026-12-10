@@ -133,6 +133,54 @@
 </style>
 
 {{-- ══════════════════════════════════════════
+     TRAVEL SERVICES
+══════════════════════════════════════════ --}}
+<section id="travel-services" class="py-5 position-relative overflow-hidden" style="background:linear-gradient(155deg,#0a1c38 0%,#162c56 100%);">
+    <div style="position:absolute;top:-50px;right:-50px;width:400px;height:400px;background:radial-gradient(circle,rgba(56,189,248,0.14),transparent);border-radius:50%;filter:blur(60px);pointer-events:none;"></div>
+    <div class="container py-4 position-relative" style="z-index:1;">
+        <div class="text-center mb-5">
+            <span class="badge rounded-0 px-3 py-2 mb-3" style="background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#7dd3fc;font-size:0.73rem;letter-spacing:1px;font-weight:700;"><i class="bi bi-airplane-engined me-2"></i>TRAVEL SERVICES</span>
+            <h2 class="display-5 fw-bold text-white mt-2">We Love Helping Our <span style="color:#38bdf8;">Customers</span></h2>
+            <p class="text-white mt-3 mx-auto" style="opacity:0.8;font-size:1.05rem;line-height:1.7;max-width:560px;">The services we provide for your travel needs</p>
+        </div>
+        <div class="row g-4">
+            @php
+            $travelServices = [
+                ['icon' => 'bi-airplane', 'title' => 'Airline Ticketing', 'description' => 'Fortune Travel is a registered IATA member since 1997. We offer air tickets for all major airlines around the world, both international and domestic.', 'link' => 'Contact Us'],
+                ['icon' => 'bi-suitcase', 'title' => 'Tour Packages', 'description' => 'From safaris in Tanzania and relaxing Zanzibar beaches to international locations, we perfectly plan everything for you.', 'link' => 'Write to us'],
+                ['icon' => 'bi-stars', 'title' => 'Pilgrimage Packages', 'description' => 'Give us the opportunity to facilitate your spiritual journeys to holy places around the world.', 'link' => 'Learn More'],
+                ['icon' => 'bi-passport', 'title' => 'Visa Services', 'description' => 'We assist and facilitate the process of obtaining visas for Dubai, Tanzania, Thailand, Turkey, India, Egypt and many more.', 'link' => 'Contact Us'],
+            ];
+            @endphp
+            @foreach($travelServices as $service)
+            <div class="col-lg-3 col-md-6">
+                <div class="p-4 rounded-4 h-100" style="background:rgba(255,255,255,0.05);border:1px solid rgba(56,189,248,0.2);transition:all 0.3s ease;">
+                    <div style="width:56px;height:56px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+                        <i class="bi {{ $service['icon'] }}" style="font-size:1.5rem;color:#38bdf8;"></i>
+                    </div>
+                    <h3 class="h5 fw-bold text-white mb-3">{{ $service['title'] }}</h3>
+                    <p class="text-white mb-4" style="opacity:0.75;font-size:0.9rem;line-height:1.7;">{{ $service['description'] }}</p>
+                    <a href="#contact" class="fw-bold text-decoration-none small" style="color:#38bdf8;">{{ $service['link'] }} <i class="bi bi-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+            @endforeach
+        </div>
+        <div class="text-center mt-5">
+            <div class="d-inline-flex flex-wrap align-items-center justify-content-center gap-3 p-4 rounded-4" style="background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);">
+                <div class="text-start">
+                    <div class="fw-bold text-white" style="font-size:1.1rem;">Kasimbagu Travel Services</div>
+                    <div class="text-white" style="opacity:0.7;font-size:0.9rem;">Your trusted travel partner</div>
+                </div>
+                <div class="d-flex flex-column gap-2 ms-md-3 text-start" style="font-size:0.88rem;">
+                    <a href="tel:+255690075672" class="text-decoration-none text-white d-flex gap-2"><i class="bi bi-telephone-fill" style="color:#38bdf8;"></i>+255 690 075 672</a>
+                    <a href="mailto:info@kasimbagu.com" class="text-decoration-none text-white d-flex gap-2"><i class="bi bi-envelope-fill" style="color:#38bdf8;"></i>info@kasimbagu.com</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- ══════════════════════════════════════════
      TANZANIA DESTINATIONS
 ══════════════════════════════════════════ --}}
 <section class="py-5 overflow-hidden" id="tanzania-destinations" style="background:#020c1d;">
@@ -484,8 +532,7 @@
             <div class="col-lg-4 col-md-6">
                 <div class="rounded-4 overflow-hidden shadow-sm" style="background:white;border:1px solid #e0f2fe;transition:all 0.3s;">
                     <div style="overflow:hidden;">
-                        @if($blog->image)
-                        <img src="{{ $blog->image }}" alt="{{ $blog->title }}" style="height: 200px; width: 100%; object-fit: cover;">
+                        <img src="{{ $blog->image_url ?? asset('images/blog-placeholder.svg') }}" alt="{{ $blog->title }}" style="height: 200px; width: 100%; object-fit: cover;">
                         @else
                         <div style="height: 200px; background: linear-gradient(135deg, #0284c7, #38bdf8); display: flex; align-items: center; justify-content: center;">
                             <i class="bi bi-airplane text-white" style="font-size: 3rem; opacity: 0.5;"></i>

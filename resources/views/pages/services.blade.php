@@ -62,7 +62,7 @@
             'travel'       => ['Travel & Visa', 'bi-airplane-fill', '#3b82f6', 'Flight bookings, visa processing, hotel reservations, and airport transfers across 50+ destinations.'],
             'legal'        => ['Legal Services', 'bi-bank2', '#ef4444', 'Expert legal representation, contract drafting, immigration law, and dispute resolution.'],
             'research'     => ['Research & Consultancy', 'bi-journal-text', '#d97706', 'Research writing, proposal development, feasibility studies, and business plans.'],
-            'registration' => ['Company Registration', 'bi-building-add', '#004a99', 'BRELA, NGO/CSO, CRB, microfinance, and tax compliance registration services.'],
+                'registration' => ['Company & Inventory Consultancy', 'bi-building-add', '#004a99', 'BRELA, NGO/CSO, CRB, microfinance, tax compliance, inventory management, and stock verification services.'],
             'ict'          => ['ICT Solutions', 'bi-cpu-fill', '#06b6d4', 'Website development, software systems, networking, and technology consultancy.'],
         ];
     @endphp
