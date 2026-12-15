@@ -533,11 +533,6 @@
                 <div class="rounded-4 overflow-hidden shadow-sm" style="background:white;border:1px solid #e0f2fe;transition:all 0.3s;">
                     <div style="overflow:hidden;">
                         <img src="{{ $blog->image_url ?? asset('images/blog-placeholder.svg') }}" alt="{{ $blog->title }}" style="height: 200px; width: 100%; object-fit: cover;">
-                        @else
-                        <div style="height: 200px; background: linear-gradient(135deg, #0284c7, #38bdf8); display: flex; align-items: center; justify-content: center;">
-                            <i class="bi bi-airplane text-white" style="font-size: 3rem; opacity: 0.5;"></i>
-                        </div>
-                        @endif
                     </div>
                     <div class="p-4">
                         <div class="d-flex align-items-center gap-2 mb-3">
