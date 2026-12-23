@@ -90,7 +90,7 @@ class BlogSeeder extends Seeder
                 'title' => 'Climbing Mount Kilimanjaro: A Complete Guide',
                 'slug' => 'climbing-mount-kilimanjaro-complete-guide',
                 'category' => 'Adventure',
-                'image' => 'https://images.unsplash.com/photo-1609766857071-0e0b3a9f4c19?w=600&q=80',
+                'image' => 'https://images.unsplash.com/photo-1589197331516-4d84b72ebde3?w=600&q=80',
                 'excerpt' => 'Everything you need to know about climbing Africa\'s highest peak. From choosing the right route to essential packing tips, prepare for your Kilimanjaro adventure.',
                 'content' => 'Mount Kilimanjaro stands as Africa\'s highest peak and the world\'s tallest free-standing mountain. At 5,895 meters above sea level, it offers climbers a journey through five distinct climate zones...',
                 'author' => 'Kasimbagu Travel Experts',

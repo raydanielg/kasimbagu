@@ -98,7 +98,7 @@
                 <div class="col-lg-4 col-md-6" onclick="openBookingModal('{{ $d->name }}', 'visa')">
                     <div class="k2-dest-card rounded-3 overflow-hidden position-relative shadow-sm" style="height:260px;">
                         @if($d->image_url)
-                            <img src="{{ $d->image_url }}" alt="{{ $d->name }}" class="w-100 h-100 k2-dest-img" style="object-fit:cover;transition:transform 0.5s ease;">
+                            <img src="{{ $d->image_url }}" onerror="this.onerror=null;this.src='{{ asset('images/blog-placeholder.svg') }}';" alt="{{ $d->name }}" class="w-100 h-100 k2-dest-img" style="object-fit:cover;transition:transform 0.5s ease;">
                         @else
                             <div class="w-100 h-100 d-flex align-items-center justify-content-center bg-dark text-white"><i class="bi bi-image" style="font-size: 2rem;"></i></div>
                         @endif
@@ -201,7 +201,7 @@
                 <div class="col-lg-4 col-md-6" onclick="openBookingModal('{{ $d->name }}', 'safari')">
                     <div class="k2-dest-card rounded-3 overflow-hidden position-relative shadow-sm" style="height:260px;">
                         @if($d->image_url)
-                            <img src="{{ $d->image_url }}" alt="{{ $d->name }}" class="w-100 h-100 k2-dest-img" style="object-fit:cover;transition:transform 0.5s ease;">
+                            <img src="{{ $d->image_url }}" onerror="this.onerror=null;this.src='{{ asset('images/blog-placeholder.svg') }}';" alt="{{ $d->name }}" class="w-100 h-100 k2-dest-img" style="object-fit:cover;transition:transform 0.5s ease;">
                         @else
                             <div class="w-100 h-100 d-flex align-items-center justify-content-center bg-dark text-white"><i class="bi bi-image" style="font-size: 2rem;"></i></div>
                         @endif
@@ -532,7 +532,7 @@
             <div class="col-lg-4 col-md-6">
                 <div class="rounded-3 overflow-hidden shadow-sm" style="background:white;border:1px solid #e0f2fe;transition:all 0.3s;">
                     <div style="overflow:hidden;">
-                        <img src="{{ $blog->image_url ?? asset('images/blog-placeholder.svg') }}" alt="{{ $blog->title }}" style="height: 200px; width: 100%; object-fit: cover;">
+                        <img src="{{ $blog->image_url ?? asset('images/blog-placeholder.svg') }}" onerror="this.onerror=null;this.src='{{ asset('images/blog-placeholder.svg') }}';" alt="{{ $blog->title }}" style="height: 200px; width: 100%; object-fit: cover;">
                     </div>
                     <div class="p-4">
                         <div class="d-flex align-items-center gap-2 mb-3">

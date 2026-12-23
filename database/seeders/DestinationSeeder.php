@@ -166,7 +166,7 @@ class DestinationSeeder extends Seeder
                 'country' => 'Tanzania',
                 'region' => 'Northern',
                 'description' => 'Africa\'s highest peak and the world\'s tallest free-standing mountain. A challenging but rewarding climb through diverse ecosystems.',
-                'image_url' => 'https://images.unsplash.com/photo-1609766857071-0e0b3a9f4c19?w=800&q=80',
+                'image_url' => 'https://images.unsplash.com/photo-1589197331516-4d84b72ebde3?w=800&q=80',
                 'visa_required' => false,
                 'visa_type' => null,
                 'flight_duration' => '1 hour from Arusha',
