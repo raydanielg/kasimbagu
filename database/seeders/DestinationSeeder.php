@@ -224,6 +224,22 @@ class DestinationSeeder extends Seeder
                 'is_active' => true,
                 'sort_order' => 13,
             ],
+            [
+                'name' => 'Arusha National Park',
+                'slug' => 'arusha-national-park',
+                'country' => 'Tanzania',
+                'region' => 'Northern',
+                'description' => 'Home to Mount Meru, Momella Lakes, and diverse wildlife including giraffes and colobus monkeys. Perfect for walking safaris and day trips.',
+                'image_url' => 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=800&q=80',
+                'visa_required' => false,
+                'visa_type' => null,
+                'flight_duration' => '45 minutes from Arusha',
+                'best_season' => 'June - October',
+                'highlights' => ['Mount Meru', 'Momella Lakes', 'Giraffes', 'Walking Safaris'],
+                'is_popular' => false,
+                'is_active' => true,
+                'sort_order' => 14,
+            ],
         ];
 
         foreach ($destinations as $destination) {
