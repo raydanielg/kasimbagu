@@ -47,7 +47,7 @@
         <div class="row g-4">
             @foreach($popular as $d)
             <div class="col-lg-3 col-md-4 col-6">
-                <div class="kasb-dest-card rounded-4 overflow-hidden position-relative" style="height:280px;">
+                <div class="kasb-dest-card rounded-3 overflow-hidden position-relative" style="height:280px;">
                     <img src="{{ $d->image_url }}" alt="{{ $d->name }}" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s;">
                     <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(3,8,20,0.95) 0%,rgba(3,8,20,0.3) 55%,transparent 100%);"></div>
                     <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;">
@@ -60,9 +60,9 @@
                             </div>
                             <div>
                                 @if($d->visa_required)
-                                <span style="background:rgba(239,68,68,0.2);border:1px solid rgba(239,68,68,0.3);color:#fca5a5;padding:3px 8px;border-radius:20px;font-size:0.68rem;font-weight:700;">Visa Req.</span>
+                                <span style="background:rgba(239,68,68,0.2);border:1px solid rgba(239,68,68,0.3);color:#fca5a5;padding:3px 8px;border-radius:8px;font-size:0.68rem;font-weight:700;">Visa Req.</span>
                                 @else
-                                <span style="background:rgba(16,185,129,0.2);border:1px solid rgba(16,185,129,0.3);color:#34d399;padding:3px 8px;border-radius:20px;font-size:0.68rem;font-weight:700;">Visa-free</span>
+                                <span style="background:rgba(16,185,129,0.2);border:1px solid rgba(16,185,129,0.3);color:#34d399;padding:3px 8px;border-radius:8px;font-size:0.68rem;font-weight:700;">Visa-free</span>
                                 @endif
                             </div>
                         </div>
@@ -89,24 +89,24 @@
         <div class="row g-4">
             @forelse($destinations as $d)
             <div class="col-lg-4 col-md-6">
-                <div class="kasb-dest-detail-card h-100 rounded-4 overflow-hidden" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);transition:all 0.3s;">
+                <div class="kasb-dest-detail-card h-100 rounded-3 overflow-hidden" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);transition:all 0.3s;">
                     {{-- Image --}}
                     <div style="height:200px;overflow:hidden;position:relative;">
                         <img src="{{ $d->image_url }}" alt="{{ $d->name }}" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s;">
                         <div style="position:absolute;top:12px;right:12px;">
                             @if($d->visa_required)
-                            <span style="background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);border:1px solid rgba(239,68,68,0.4);color:#fca5a5;padding:3px 10px;border-radius:20px;font-size:0.7rem;font-weight:700;">
+                            <span style="background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);border:1px solid rgba(239,68,68,0.4);color:#fca5a5;padding:3px 10px;border-radius:8px;font-size:0.7rem;font-weight:700;">
                                 <i class="bi bi-passport me-1"></i>Visa Required
                             </span>
                             @else
-                            <span style="background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);border:1px solid rgba(16,185,129,0.4);color:#34d399;padding:3px 10px;border-radius:20px;font-size:0.7rem;font-weight:700;">
+                            <span style="background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);border:1px solid rgba(16,185,129,0.4);color:#34d399;padding:3px 10px;border-radius:8px;font-size:0.7rem;font-weight:700;">
                                 <i class="bi bi-check-circle me-1"></i>Visa-free
                             </span>
                             @endif
                         </div>
                         @if($d->is_popular)
                         <div style="position:absolute;top:12px;left:12px;">
-                            <span style="background:rgba(245,158,11,0.9);color:#000;padding:3px 10px;border-radius:20px;font-size:0.68rem;font-weight:800;">🔥 Popular</span>
+                            <span style="background:rgba(245,158,11,0.9);color:#000;padding:3px 10px;border-radius:8px;font-size:0.68rem;font-weight:800;">🔥 Popular</span>
                         </div>
                         @endif
                     </div>
@@ -145,7 +145,7 @@
                         @if($d->highlights)
                         <div class="d-flex flex-wrap gap-1 mb-4">
                             @foreach(array_slice($d->highlights, 0, 3) as $h)
-                            <span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);color:#94a3b8;padding:2px 10px;border-radius:20px;font-size:0.72rem;">{{ $h }}</span>
+                            <span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);color:#94a3b8;padding:2px 10px;border-radius:8px;font-size:0.72rem;">{{ $h }}</span>
                             @endforeach
                         </div>
                         @endif

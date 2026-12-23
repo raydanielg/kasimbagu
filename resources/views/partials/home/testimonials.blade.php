@@ -68,5 +68,5 @@
 
 <style>
     .testimonials-slider .swiper-pagination-bullet { width: 10px; height: 10px; background: #004a99; opacity: 0.3; }
-    .testimonials-slider .swiper-pagination-bullet-active { width: 25px; border-radius: 20px; background: #004a99; opacity: 1; }
+    .testimonials-slider .swiper-pagination-bullet-active { width: 25px; border-radius:8px; background: #004a99; opacity: 1; }
 </style>

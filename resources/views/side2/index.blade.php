@@ -12,7 +12,7 @@
     .k2-hero-content { position:relative; z-index:2; }
     .k2-hero-badge { background:rgba(56,189,248,0.18); border:1px solid rgba(56,189,248,0.4); color:#7dd3fc; padding:6px 18px; border-radius:50px; display:inline-block; font-size:0.78rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:20px; }
     .k2-hero .swiper-pagination-bullet { width:12px; height:12px; background:#fff; opacity:0.4; }
-    .k2-hero .swiper-pagination-bullet-active { width:32px; border-radius:20px; background:#38bdf8; opacity:1; }
+    .k2-hero .swiper-pagination-bullet-active { width:32px; border-radius:8px; background:#38bdf8; opacity:1; }
     .k2-hero-arrow { position:absolute; top:50%; transform:translateY(-50%); z-index:10; width:46px; height:46px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; backdrop-filter:blur(4px); transition:all 0.3s; }
     .k2-hero-arrow:hover { background:rgba(56,189,248,0.5); }
     .k2-hero-prev { left:20px; } .k2-hero-next { right:20px; }
@@ -96,7 +96,7 @@
             @if(isset($destinations) && $destinations->count() > 0)
                 @foreach($destinations->where('visa_required', true) as $d)
                 <div class="col-lg-4 col-md-6" onclick="openBookingModal('{{ $d->name }}', 'visa')">
-                    <div class="k2-dest-card rounded-4 overflow-hidden position-relative shadow-sm" style="height:260px;">
+                    <div class="k2-dest-card rounded-3 overflow-hidden position-relative shadow-sm" style="height:260px;">
                         @if($d->image_url)
                             <img src="{{ $d->image_url }}" alt="{{ $d->name }}" class="w-100 h-100 k2-dest-img" style="object-fit:cover;transition:transform 0.5s ease;">
                         @else
@@ -154,8 +154,8 @@
             @endphp
             @foreach($travelServices as $service)
             <div class="col-lg-3 col-md-6">
-                <div class="p-4 rounded-4 h-100" style="background:rgba(255,255,255,0.05);border:1px solid rgba(56,189,248,0.2);transition:all 0.3s ease;">
-                    <div style="width:56px;height:56px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+                <div class="p-4 rounded-3 h-100" style="background:rgba(255,255,255,0.05);border:1px solid rgba(56,189,248,0.2);transition:all 0.3s ease;">
+                    <div style="width:56px;height:56px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
                         <i class="bi {{ $service['icon'] }}" style="font-size:1.5rem;color:#38bdf8;"></i>
                     </div>
                     <h3 class="h5 fw-bold text-white mb-3">{{ $service['title'] }}</h3>
@@ -166,7 +166,7 @@
             @endforeach
         </div>
         <div class="text-center mt-5">
-            <div class="d-inline-flex flex-wrap align-items-center justify-content-center gap-3 p-4 rounded-4" style="background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);">
+            <div class="d-inline-flex flex-wrap align-items-center justify-content-center gap-3 p-4 rounded-3" style="background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);">
                 <div class="text-start">
                     <div class="fw-bold text-white" style="font-size:1.1rem;">Kasimbagu Travel Services</div>
                     <div class="text-white" style="opacity:0.7;font-size:0.9rem;">Your trusted travel partner</div>
@@ -199,7 +199,7 @@
             @if(isset($destinations) && $destinations->count() > 0)
                 @foreach($destinations->where('visa_required', false) as $d)
                 <div class="col-lg-4 col-md-6" onclick="openBookingModal('{{ $d->name }}', 'safari')">
-                    <div class="k2-dest-card rounded-4 overflow-hidden position-relative shadow-sm" style="height:260px;">
+                    <div class="k2-dest-card rounded-3 overflow-hidden position-relative shadow-sm" style="height:260px;">
                         @if($d->image_url)
                             <img src="{{ $d->image_url }}" alt="{{ $d->name }}" class="w-100 h-100 k2-dest-img" style="object-fit:cover;transition:transform 0.5s ease;">
                         @else
@@ -287,8 +287,8 @@
             @endphp
             @foreach($specialServices as $i => $s)
             <div class="col-lg-3 col-md-6">
-                <div class="p-4 rounded-4 h-100" style="background:{{ $s['bg'] }};border:1px solid transparent;transition:all 0.3s;">
-                    <div style="width:52px;height:52px;background:{{ $s['color'] }};border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;box-shadow:0 4px 15px rgba(0,0,0,0.15);">
+                <div class="p-4 rounded-3 h-100" style="background:{{ $s['bg'] }};border:1px solid transparent;transition:all 0.3s;">
+                    <div style="width:52px;height:52px;background:{{ $s['color'] }};border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;box-shadow:0 4px 15px rgba(0,0,0,0.15);">
                         <i class="bi {{ $s['icon'] }} text-white" style="font-size:1.25rem;"></i>
                     </div>
                     <h5 class="fw-bold mb-2" style="color:#1a202c;">{{ $s['title'] }}</h5>
@@ -306,7 +306,7 @@
     </div>
 </section>
 <style>
-    #specialized-services .rounded-4:hover { transform: translateY(-7px); border-color: rgba(2,132,199,0.25) !important; box-shadow: 0 20px 50px rgba(0,0,0,0.08); }
+    #specialized-services .rounded-3:hover { transform: translateY(-7px); border-color: rgba(2,132,199,0.25) !important; box-shadow: 0 20px 50px rgba(0,0,0,0.08); }
 </style>
 
 {{-- ══════════════════════════════════════════
@@ -356,7 +356,7 @@
             @endphp
             @foreach($clients as $c)
             <div class="col-lg-4 col-md-6">
-                <div class="p-4 rounded-4 h-100 text-center" style="background:white;border:1px solid #e0f2fe;transition:all 0.3s;">
+                <div class="p-4 rounded-3 h-100 text-center" style="background:white;border:1px solid #e0f2fe;transition:all 0.3s;">
                     <div style="width:64px;height:64px;background:{{ $c['color'] }};border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;box-shadow:0 4px 15px rgba(0,0,0,0.1);">
                         <i class="bi {{ $c['icon'] }} text-white" style="font-size:1.5rem;"></i>
                     </div>
@@ -369,7 +369,7 @@
     </div>
 </section>
 <style>
-    #kasimbagu .rounded-4:hover { transform: translateY(-5px); border-color: rgba(2,132,199,0.3) !important; box-shadow: 0 15px 40px rgba(0,0,0,0.08); }
+    #kasimbagu .rounded-3:hover { transform: translateY(-5px); border-color: rgba(2,132,199,0.3) !important; box-shadow: 0 15px 40px rgba(0,0,0,0.08); }
 </style>
 
 {{-- ══════════════════════════════════════════
@@ -394,8 +394,8 @@
             @endphp
             @foreach($svcs as $i => $sv)
             <div class="col-lg-4 col-md-6 {{ $i===4 ? 'col-lg-8' : '' }}">
-                <div class="p-4 rounded-4 h-100 k2-svc-card" style="background:{{ $sv['bg'] }};border:1px solid transparent;">
-                    <div style="width:52px;height:52px;background:{{ $sv['color'] }};border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;box-shadow:0 4px 15px rgba(0,0,0,0.15);">
+                <div class="p-4 rounded-3 h-100 k2-svc-card" style="background:{{ $sv['bg'] }};border:1px solid transparent;">
+                    <div style="width:52px;height:52px;background:{{ $sv['color'] }};border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;box-shadow:0 4px 15px rgba(0,0,0,0.15);">
                         <i class="bi {{ $sv['icon'] }} text-white" style="font-size:1.25rem;"></i>
                     </div>
                     <h5 class="fw-bold mb-2" style="color:#1a202c;">{{ $sv['title'] }}</h5>
@@ -441,7 +441,7 @@
                     @foreach($whys as $w)
                     <div class="col-sm-6">
                         <div class="d-flex gap-3 p-3 rounded-3 k2-why-mini">
-                            <div style="width:42px;height:42px;background:rgba(255,255,255,0.06);border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem;color:{{ $w['color'] }};">
+                            <div style="width:42px;height:42px;background:rgba(255,255,255,0.06);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem;color:{{ $w['color'] }};">
                                 <i class="bi {{ $w['icon'] }}"></i>
                             </div>
                             <div>
@@ -482,7 +482,7 @@
                 @endphp
                 @foreach($testimonials as $t)
                 <div class="swiper-slide">
-                    <div class="p-4 p-md-5 rounded-4 shadow-sm mx-2" style="background:white;border:1px solid #e0f2fe;">
+                    <div class="p-4 p-md-5 rounded-3 shadow-sm mx-2" style="background:white;border:1px solid #e0f2fe;">
                         <div class="mb-4" style="color:#38bdf8;font-size:3rem;line-height:1;">&ldquo;</div>
                         <p class="mb-4" style="font-size:1.05rem;line-height:1.8;color:#334155;">{{ $t['quote'] }}</p>
                         <div class="d-flex align-items-center gap-3">
@@ -530,7 +530,7 @@
             @endphp
             @forelse($travelBlogs as $blog)
             <div class="col-lg-4 col-md-6">
-                <div class="rounded-4 overflow-hidden shadow-sm" style="background:white;border:1px solid #e0f2fe;transition:all 0.3s;">
+                <div class="rounded-3 overflow-hidden shadow-sm" style="background:white;border:1px solid #e0f2fe;transition:all 0.3s;">
                     <div style="overflow:hidden;">
                         <img src="{{ $blog->image_url ?? asset('images/blog-placeholder.svg') }}" alt="{{ $blog->title }}" style="height: 200px; width: 100%; object-fit: cover;">
                     </div>
@@ -566,21 +566,21 @@
                 <p class="text-secondary lead mb-5">Tell us your destination, dates, and requirements. We'll get back to you with a full quote within a few hours.</p>
                 <div class="d-flex flex-column gap-3">
                     <div class="d-flex align-items-center gap-3">
-                        <div style="width:46px;height:46px;background:#0284c7;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-envelope-fill text-white"></i></div>
+                        <div style="width:46px;height:46px;background:#0284c7;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-envelope-fill text-white"></i></div>
                         <div>
                             <div class="small fw-bold text-uppercase" style="color:#94a3b8;letter-spacing:1px;">Email</div>
                             <a href="mailto:info@kasimbagu.com" class="text-dark fw-semibold text-decoration-none">info@kasimbagu.com</a>
                         </div>
                     </div>
                     <div class="d-flex align-items-center gap-3">
-                        <div style="width:46px;height:46px;background:#25d366;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-whatsapp text-white"></i></div>
+                        <div style="width:46px;height:46px;background:#25d366;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-whatsapp text-white"></i></div>
                         <div>
                             <div class="small fw-bold text-uppercase" style="color:#94a3b8;letter-spacing:1px;">WhatsApp</div>
                             <a href="https://wa.me/255653291058" class="text-dark fw-semibold text-decoration-none">+255 653 291 058</a>
                         </div>
                     </div>
                     <div class="d-flex align-items-center gap-3">
-                        <div style="width:46px;height:46px;background:#f59e0b;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-geo-alt-fill text-white"></i></div>
+                        <div style="width:46px;height:46px;background:#f59e0b;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-geo-alt-fill text-white"></i></div>
                         <div>
                             <div class="small fw-bold text-uppercase" style="color:#94a3b8;letter-spacing:1px;">Office</div>
                             <span class="text-dark fw-semibold">Dar es Salaam, Tanzania</span>
@@ -589,7 +589,7 @@
                 </div>
             </div>
             <div class="col-lg-7">
-                <div class="p-4 p-md-5 rounded-4 shadow-sm" style="border:1px solid #e0f2fe;">
+                <div class="p-4 p-md-5 rounded-3 shadow-sm" style="border:1px solid #e0f2fe;">
                     <form id="bottomBookingForm" action="{{ route('bookings.store') }}" method="POST">
                         @csrf
                         <div class="row g-3">
@@ -643,10 +643,10 @@
      ══════════════════════════════════════════ --}}
 <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+        <div class="modal-content border-0 rounded-3 shadow-lg overflow-hidden">
             <div class="modal-header text-white border-0 py-3" style="background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);">
                 <div class="d-flex align-items-center gap-3">
-                    <div style="width:38px;height:38px;background:rgba(255,255,255,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+                    <div style="width:38px;height:38px;background:rgba(255,255,255,0.2);border-radius:6px;display:flex;align-items:center;justify-content:center;">
                         <i class="bi bi-airplane" style="font-size: 1.25rem;"></i>
                     </div>
                     <div>

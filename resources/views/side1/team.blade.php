@@ -34,7 +34,7 @@
 
     .tcard {
         background: #fff;
-        border-radius: 18px;
+        border-radius:8px;
         overflow: hidden;
         box-shadow: 0 4px 20px rgba(9,22,40,0.08);
         border: 1px solid rgba(201,153,58,0.1);
@@ -142,7 +142,7 @@
     .team-values { padding: 90px 0; background: #fff; }
     .value-card {
         text-align: center; padding: 38px 22px;
-        border-radius: 18px; background: #f8f6f1;
+        border-radius:8px; background: #f8f6f1;
         border: 1px solid rgba(201,153,58,0.1);
         transition: box-shadow 0.3s, transform 0.3s;
     }
@@ -150,7 +150,7 @@
     .value-icon {
         width: 56px; height: 56px;
         background: linear-gradient(135deg, rgba(201,153,58,0.13), rgba(201,153,58,0.05));
-        border: 1px solid rgba(201,153,58,0.25); border-radius: 14px;
+        border: 1px solid rgba(201,153,58,0.25); border-radius:8px;
         display: inline-flex; align-items: center; justify-content: center;
         margin-bottom: 18px; font-size: 1.4rem; color: var(--gold);
     }

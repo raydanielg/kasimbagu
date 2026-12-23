@@ -35,8 +35,8 @@
                         ['bi-whatsapp','#25d366','WhatsApp','+255 653 291 058','https://wa.me/255653291058','Chat on WhatsApp'],
                         ['bi-envelope-fill','#f59e0b','Email Us','info@kasimbagu.com','mailto:info@kasimbagu.com','Send Email'],
                     ] as [$icon,$color,$label,$val,$href,$cta])
-                    <div class="rounded-4 p-4 d-flex align-items-center gap-4" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);">
-                        <div style="width:54px;height:54px;background:{{ $color }}22;border:1px solid {{ $color }}44;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <div class="rounded-3 p-4 d-flex align-items-center gap-4" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);">
+                        <div style="width:54px;height:54px;background:{{ $color }}22;border:1px solid {{ $color }}44;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                             <i class="bi {{ $icon }}" style="color:{{ $color }};font-size:1.3rem;"></i>
                         </div>
                         <div class="flex-grow-1">
@@ -54,11 +54,11 @@
                 <h4 class="text-white fw-bold mb-3" style="font-size:1.1rem;">Our Offices</h4>
                 <div class="d-flex flex-column gap-3">
 
-                    <div class="rounded-4 p-4" style="background:rgba(0,74,153,0.08);border:1px solid rgba(0,74,153,0.25);">
+                    <div class="rounded-3 p-4" style="background:rgba(0,74,153,0.08);border:1px solid rgba(0,74,153,0.25);">
                         <div class="d-flex align-items-center gap-2 mb-3">
                             <i class="bi bi-geo-alt-fill" style="color:#60a5fa;"></i>
                             <span class="text-white fw-bold" style="font-size:0.95rem;">Dar es Salaam</span>
-                            <span style="background:rgba(0,74,153,0.2);border:1px solid rgba(0,74,153,0.4);color:#60a5fa;padding:2px 8px;border-radius:20px;font-size:0.65rem;font-weight:700;margin-left:4px;">HEAD OFFICE</span>
+                            <span style="background:rgba(0,74,153,0.2);border:1px solid rgba(0,74,153,0.4);color:#60a5fa;padding:2px 8px;border-radius:8px;font-size:0.65rem;font-weight:700;margin-left:4px;">HEAD OFFICE</span>
                         </div>
                         <div class="d-flex flex-column gap-2">
                             <div style="color:#94a3b8;font-size:0.85rem;display:flex;align-items:center;gap:8px;">
@@ -73,11 +73,11 @@
                         </div>
                     </div>
 
-                    <div class="rounded-4 p-4" style="background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.2);">
+                    <div class="rounded-3 p-4" style="background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.2);">
                         <div class="d-flex align-items-center gap-2 mb-3">
                             <i class="bi bi-geo-alt-fill" style="color:#34d399;"></i>
                             <span class="text-white fw-bold" style="font-size:0.95rem;">Moshi, Kilimanjaro</span>
-                            <span style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);color:#34d399;padding:2px 8px;border-radius:20px;font-size:0.65rem;font-weight:700;margin-left:4px;">BRANCH</span>
+                            <span style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);color:#34d399;padding:2px 8px;border-radius:8px;font-size:0.65rem;font-weight:700;margin-left:4px;">BRANCH</span>
                         </div>
                         <div class="d-flex flex-column gap-2">
                             <div style="color:#94a3b8;font-size:0.85rem;display:flex;align-items:center;gap:8px;">
@@ -98,7 +98,7 @@
                     <div style="color:#64748b;font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">Follow Us</div>
                     <div class="d-flex gap-2">
                         @foreach([['bi-facebook','#1877f2','https://facebook.com/kasimbagu'],['bi-linkedin','#0a66c2','https://linkedin.com/company/kasimbagu'],['bi-twitter-x','#e2e8f0','https://twitter.com/kasimbagu'],['bi-instagram','#e1306c','https://instagram.com/kasimbagu']] as [$ic,$col,$link])
-                        <a href="{{ $link }}" target="_blank" style="width:40px;height:40px;background:{{ $col }}18;border:1px solid {{ $col }}44;border-radius:10px;display:flex;align-items:center;justify-content:center;color:{{ $col }};text-decoration:none;font-size:1rem;transition:all 0.2s;">
+                        <a href="{{ $link }}" target="_blank" style="width:40px;height:40px;background:{{ $col }}18;border:1px solid {{ $col }}44;border-radius:6px;display:flex;align-items:center;justify-content:center;color:{{ $col }};text-decoration:none;font-size:1rem;transition:all 0.2s;">
                             <i class="bi {{ $ic }}"></i>
                         </a>
                         @endforeach
@@ -109,7 +109,7 @@
 
             {{-- ── RIGHT: CONTACT FORM ── --}}
             <div class="col-lg-7">
-                <div class="rounded-4 p-4 p-lg-5" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(10px);">
+                <div class="rounded-3 p-4 p-lg-5" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(10px);">
 
                     <div class="mb-4">
                         <h3 class="text-white fw-bold mb-1" style="font-size:1.5rem;">Send Us a Message</h3>

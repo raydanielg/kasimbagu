@@ -17,7 +17,7 @@
 
                 <!-- Business Consultancy -->
                 <div class="swiper-slide h-auto">
-                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden kasb-pkg-card">
+                    <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden kasb-pkg-card">
                         <div class="kasb-pkg-img position-relative">
                             <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=600&q=80" class="card-img-top" alt="Business Consultancy" style="height:300px;object-fit:cover;">
                             <div class="kasb-pkg-overlay d-flex flex-column justify-content-end p-4">
@@ -34,7 +34,7 @@
 
                 <!-- ICT Solutions -->
                 <div class="swiper-slide h-auto">
-                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden kasb-pkg-card">
+                    <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden kasb-pkg-card">
                         <div class="kasb-pkg-img position-relative">
                             <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&q=80" class="card-img-top" alt="ICT Solutions" style="height:300px;object-fit:cover;">
                             <div class="kasb-pkg-overlay d-flex flex-column justify-content-end p-4">
@@ -51,7 +51,7 @@
 
                 <!-- Flight Ticketing -->
                 <div class="swiper-slide h-auto">
-                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden kasb-pkg-card">
+                    <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden kasb-pkg-card">
                         <div class="kasb-pkg-img position-relative">
                             <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&q=80" class="card-img-top" alt="Flight Ticketing" style="height:300px;object-fit:cover;">
                             <div class="kasb-pkg-overlay d-flex flex-column justify-content-end p-4">
@@ -68,7 +68,7 @@
 
                 <!-- Visa Assistance -->
                 <div class="swiper-slide h-auto">
-                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden kasb-pkg-card">
+                    <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden kasb-pkg-card">
                         <div class="kasb-pkg-img position-relative">
                             <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=80" class="card-img-top" alt="Visa Assistance" style="height:300px;object-fit:cover;">
                             <div class="kasb-pkg-overlay d-flex flex-column justify-content-end p-4">
@@ -106,5 +106,5 @@
     .kasb-pkg-card:hover { transform: translateY(-10px); }
     .kasb-pkg-card:hover img { transform: scale(1.08); transition: transform 0.8s ease; }
     .packages-slider .swiper-pagination-bullet { width: 10px; height: 10px; background: #004a99; opacity: 0.3; }
-    .packages-slider .swiper-pagination-bullet-active { width: 25px; border-radius: 20px; background: #004a99; opacity: 1; }
+    .packages-slider .swiper-pagination-bullet-active { width: 25px; border-radius:8px; background: #004a99; opacity: 1; }
 </style>

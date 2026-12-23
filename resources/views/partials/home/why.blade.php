@@ -15,8 +15,8 @@
                 ['bi-headset','#8b5cf6','Support','WhatsApp, call & email. We are with you from inquiry to destination.']
             ] as $item)
             <div class="col-lg-3 col-md-6">
-                <div class="kasb-why-card h-100 p-4 text-center" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:16px;transition:all 0.3s;">
-                    <div style="width:56px;height:56px;background:{{ $item[1] }}22;border:1px solid {{ $item[1] }}44;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+                <div class="kasb-why-card h-100 p-4 text-center" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px;transition:all 0.3s;">
+                    <div style="width:56px;height:56px;background:{{ $item[1] }}22;border:1px solid {{ $item[1] }}44;border-radius:8px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
                         <i class="bi {{ $item[0] }}" style="color:{{ $item[1] }};font-size:1.4rem;"></i>
                     </div>
                     <h4 class="text-white fw-bold mb-2" style="font-size:1.1rem;">{{ $item[2] }}</h4>

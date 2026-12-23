@@ -74,7 +74,7 @@
     <div id="cat-{{ $cat }}" class="mb-5 pb-3">
         {{-- Category header --}}
         <div class="d-flex align-items-center gap-3 mb-4 pb-3" style="border-bottom:1px solid rgba(255,255,255,0.08);">
-            <div style="width:44px;height:44px;border-radius:12px;background:{{ $catColor }}22;border:1px solid {{ $catColor }}44;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <div style="width:44px;height:44px;border-radius:6px;background:{{ $catColor }}22;border:1px solid {{ $catColor }}44;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                 <i class="bi {{ $catIcon }}" style="color:{{ $catColor }};font-size:1.2rem;"></i>
             </div>
             <div>
@@ -88,7 +88,7 @@
             @foreach($catServices as $service)
             <div class="col-lg-4 col-md-6 col-6">
                 <div class="h-100 rounded-3 p-4 kasb-service-card" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);transition:all 0.4s cubic-bezier(0.4,0,0.2,1);">
-                    <div style="width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,{{ $service->icon_color }}22,{{ $service->icon_color }}44);border:1px solid {{ $service->icon_color }}55;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+                    <div style="width:56px;height:56px;border-radius:8px;background:linear-gradient(135deg,{{ $service->icon_color }}22,{{ $service->icon_color }}44);border:1px solid {{ $service->icon_color }}55;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
                         <i class="bi {{ $service->icon }}" style="color:{{ $service->icon_color }};font-size:1.5rem;"></i>
                     </div>
                     <h3 class="text-white fw-bold mb-2" style="font-size:1.1rem;">{{ $service->name }}</h3>
@@ -133,7 +133,7 @@
                         ['24/7 Support','Always available to assist with your needs']
                     ] as $item)
                     <div class="d-flex gap-3">
-                        <div style="width:40px;height:40px;background:rgba(59,130,246,0.15);border:1px solid rgba(59,130,246,0.3);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <div style="width:40px;height:40px;background:rgba(59,130,246,0.15);border:1px solid rgba(59,130,246,0.3);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                             <i class="bi bi-check-lg" style="color:#3b82f6;font-size:1rem;"></i>
                         </div>
                         <div>

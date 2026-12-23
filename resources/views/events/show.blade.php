@@ -26,7 +26,7 @@
             background: var(--gold);
             color: white;
             padding: 20px;
-            border-radius: 12px;
+            border-radius:6px;
             text-align: center;
             min-width: 100px;
         }
@@ -41,7 +41,7 @@
         }
         .related-card {
             background: white;
-            border-radius: 12px;
+            border-radius:6px;
             overflow: hidden;
             transition: all 0.3s ease;
             border: 1px solid #e8d9b8;
@@ -77,7 +77,7 @@
             <div class="row">
                 <div class="col-lg-8">
                     @if($event->image)
-                    <img src="{{ $event->image_url }}" alt="{{ $event->title }}" class="img-fluid rounded-4 mb-4" style="width: 100%; max-height: 500px; object-fit: cover;">
+                    <img src="{{ $event->image_url }}" alt="{{ $event->title }}" class="img-fluid rounded-3 mb-4" style="width: 100%; max-height: 500px; object-fit: cover;">
                     @endif
                     
                     <div class="d-flex gap-4 mb-4">
@@ -106,7 +106,7 @@
                     </div>
                     @endif
 
-                    <div class="p-4 bg-white rounded-4 mb-4" style="border: 1px solid #e8d9b8;">
+                    <div class="p-4 bg-white rounded-3 mb-4" style="border: 1px solid #e8d9b8;">
                         <h5 class="fw-bold mb-3">About This Event</h5>
                         <div style="line-height: 1.8;">{!! nl2br($event->description) !!}</div>
                     </div>
@@ -120,7 +120,7 @@
 
                 <div class="col-lg-4">
                     <div class="mb-4">
-                        <div class="p-4 bg-white rounded-4" style="border: 1px solid #e8d9b8;">
+                        <div class="p-4 bg-white rounded-3" style="border: 1px solid #e8d9b8;">
                             <h5 class="fw-bold mb-3">Event Details</h5>
                             <div class="mb-3">
                                 <small class="text-secondary">Date</small>

@@ -28,8 +28,8 @@
                 ['icon'=>'bi-cart-fill','color'=>'#ea580c','title'=>'Retail & Wholesale Traders','desc'=>'From small shops to large distributors, many traders struggle with business licensing and tax setup. We can help you formalize operations and grow sustainably.']
             ] as $client)
             <div class="col-lg-4 col-md-6">
-                <div class="h-100 rounded-4 p-4 kasb-client-card" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);transition:all 0.3s;">
-                    <div style="width:52px;height:52px;background:{{ $client['color'] }}22;border:1px solid {{ $client['color'] }}44;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+                <div class="h-100 rounded-3 p-4 kasb-client-card" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);transition:all 0.3s;">
+                    <div style="width:52px;height:52px;background:{{ $client['color'] }}22;border:1px solid {{ $client['color'] }}44;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
                         <i class="bi {{ $client['icon'] }}" style="color:{{ $client['color'] }};font-size:1.4rem;"></i>
                     </div>
                     <h5 class="text-white fw-bold mb-3" style="font-size:1.05rem;">{{ $client['title'] }}</h5>

@@ -88,7 +88,7 @@
         #k1Nav.scrolled { background: rgba(3,9,22,1); box-shadow: 0 4px 40px rgba(0,0,0,0.6); }
         #k1Nav .nav-link { color: rgba(255,255,255,0.78) !important; font-weight: 500; font-size: 0.88rem; padding: 8px 12px; transition: color 0.2s; letter-spacing: 0.3px; }
         #k1Nav .nav-link:hover { color: var(--gold) !important; }
-        #k1Nav .dropdown-menu { background: var(--navy-mid); border: 1px solid rgba(201,153,58,0.15); border-radius: 12px; padding: 10px; min-width: 240px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        #k1Nav .dropdown-menu { background: var(--navy-mid); border: 1px solid rgba(201,153,58,0.15); border-radius:6px; padding: 10px; min-width: 240px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
         #k1Nav .dropdown-item { color: rgba(255,255,255,0.75); font-size: 0.87rem; padding: 9px 14px; border-radius: 8px; transition: all 0.2s; display: flex; align-items: center; gap: 10px; }
         #k1Nav .dropdown-item:hover { background: rgba(201,153,58,0.12); color: var(--gold); }
         #k1Nav .dropdown-item i { font-size: 1rem; width: 22px; }
@@ -135,7 +135,7 @@
 <nav class="navbar navbar-expand-lg sticky-top" id="k1Nav">
     <div class="container">
         <a class="navbar-brand py-1" href="{{ route('consultacy') }}">
-            <div style="background:#fff;border-radius:10px;padding:4px 14px;display:inline-flex;align-items:center;box-shadow:0 3px 18px rgba(0,0,0,0.35);">
+            <div style="background:#fff;border-radius:6px;padding:4px 14px;display:inline-flex;align-items:center;box-shadow:0 3px 18px rgba(0,0,0,0.35);">
                 <img src="{{ asset('logo_kasimbagu_agency-removebg-preview.png') }}" alt="Kasimbagu Consultancy Agency" style="height:38px;width:auto;">
             </div>
         </a>
@@ -178,7 +178,7 @@
 <!-- Mobile Offcanvas -->
 <div class="offcanvas offcanvas-start" tabindex="-1" id="k1Offcanvas" style="background:var(--navy);max-width:290px;">
     <div class="offcanvas-header py-4" style="border-bottom:1px solid rgba(201,153,58,0.15);">
-        <div style="background:#fff;border-radius:9px;padding:5px 13px;display:inline-flex;align-items:center;">
+        <div style="background:#fff;border-radius:6px;padding:5px 13px;display:inline-flex;align-items:center;">
             <img src="{{ asset('logo_kasimbagu_agency-removebg-preview.png') }}" alt="Kasimbagu" style="height:32px;width:auto;">
         </div>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
@@ -217,7 +217,7 @@
         <div class="row gy-4">
             <div class="col-lg-4 col-md-6">
                 <div class="mb-4">
-                    <div style="background:#fff;border-radius:10px;padding:6px 16px;display:inline-flex;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,0.25);">
+                    <div style="background:#fff;border-radius:6px;padding:6px 16px;display:inline-flex;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,0.25);">
                         <img src="{{ asset('logo_kasimbagu_agency-removebg-preview.png') }}" alt="Kasimbagu" style="height:44px;width:auto;">
                     </div>
                 </div>

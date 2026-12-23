@@ -64,7 +64,7 @@
                     <a class="btn btn-outline-primary px-4 rounded-0 fw-bold dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <i class="bi bi-person-circle me-1"></i> {{ Auth::user()->first_name ?? Auth::user()->name }}
                     </a>
-                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-3 mt-2" style="min-width:220px;">
+                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-3 p-3 mt-2" style="min-width:220px;">
                         <li><h6 class="dropdown-header text-uppercase small fw-bold text-muted mb-2 letter-spacing-1">My Account</h6></li>
                         <li><a class="dropdown-item rounded-3 p-2 mb-1" href="{{ url('/home') }}"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a></li>
                         <li><div class="dropdown-divider"></div></li>
@@ -243,7 +243,7 @@
         position: absolute;
         height: 3px; width: 100%;
         background: #004a99;
-        border-radius: 9px;
+        border-radius:6px;
         transition: .25s ease-in-out;
     }
     .kasb-hamburger span:nth-child(1) { top: 0px; }
@@ -259,7 +259,7 @@
         margin-bottom: 4px;
         background: white;
         border: none;
-        border-radius: 12px;
+        border-radius:6px;
         color: #1e293b;
         text-decoration: none;
         font-weight: 600;

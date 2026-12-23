@@ -51,7 +51,7 @@
             </div>
             <div class="col-lg-6">
                 <div class="position-relative">
-                    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=700&q=80" alt="Kasimbagu Team" class="rounded-4 w-100" style="height:420px;object-fit:cover;box-shadow:0 20px 60px rgba(0,0,0,0.5);">
+                    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=700&q=80" alt="Kasimbagu Team" class="rounded-3 w-100" style="height:420px;object-fit:cover;box-shadow:0 20px 60px rgba(0,0,0,0.5);">
                     <div class="position-absolute bottom-0 start-0 m-4 rounded-3 p-3" style="background:rgba(3,8,20,0.85);backdrop-filter:blur(8px);border:1px solid rgba(245,158,11,0.25);">
                         <div style="color:#fbbf24;font-size:1.3rem;font-weight:800;line-height:1;">Ora et Labora</div>
                         <div style="color:#64748b;font-size:0.78rem;margin-top:2px;">Pray and Work — Our Motto</div>
@@ -68,8 +68,8 @@
         <div class="row g-4 py-3">
             {{-- Vision --}}
             <div class="col-lg-4">
-                <div class="h-100 rounded-4 p-4" style="background:rgba(29,78,216,0.07);border:1px solid rgba(29,78,216,0.2);">
-                    <div style="width:54px;height:54px;background:rgba(29,78,216,0.15);border:1px solid rgba(29,78,216,0.3);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+                <div class="h-100 rounded-3 p-4" style="background:rgba(29,78,216,0.07);border:1px solid rgba(29,78,216,0.2);">
+                    <div style="width:54px;height:54px;background:rgba(29,78,216,0.15);border:1px solid rgba(29,78,216,0.3);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
                         <i class="bi bi-eye-fill" style="color:#60a5fa;font-size:1.4rem;"></i>
                     </div>
                     <h4 class="text-white fw-bold mb-3">Our Vision</h4>
@@ -78,8 +78,8 @@
             </div>
             {{-- Mission --}}
             <div class="col-lg-4">
-                <div class="h-100 rounded-4 p-4" style="background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.2);">
-                    <div style="width:54px;height:54px;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.3);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+                <div class="h-100 rounded-3 p-4" style="background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.2);">
+                    <div style="width:54px;height:54px;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.3);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
                         <i class="bi bi-bullseye" style="color:#fbbf24;font-size:1.4rem;"></i>
                     </div>
                     <h4 class="text-white fw-bold mb-3">Our Mission</h4>
@@ -88,8 +88,8 @@
             </div>
             {{-- Values --}}
             <div class="col-lg-4">
-                <div class="h-100 rounded-4 p-4" style="background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.2);">
-                    <div style="width:54px;height:54px;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+                <div class="h-100 rounded-3 p-4" style="background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.2);">
+                    <div style="width:54px;height:54px;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
                         <i class="bi bi-patch-check-fill" style="color:#34d399;font-size:1.4rem;"></i>
                     </div>
                     <h4 class="text-white fw-bold mb-3">Core Values</h4>
@@ -120,13 +120,13 @@
         <div class="row g-4">
             @foreach($team as $member)
             <div class="col-lg-4 col-md-6">
-                <div class="kasb-team-card h-100 rounded-4 overflow-hidden" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);transition:all 0.3s;">
+                <div class="kasb-team-card h-100 rounded-3 overflow-hidden" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);transition:all 0.3s;">
                     <div style="position:relative;height:220px;overflow:hidden;">
                         <img src="{{ $member->photo_url }}" alt="{{ $member->name }}" style="width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 0.5s;">
                         <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(3,8,20,0.85) 0%,transparent 60%);"></div>
                         @if($member->department)
                         <div style="position:absolute;top:12px;right:12px;">
-                            <span style="background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);color:#a78bfa;border:1px solid rgba(124,58,237,0.3);padding:3px 10px;border-radius:20px;font-size:0.68rem;font-weight:700;">{{ $member->department }}</span>
+                            <span style="background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);color:#a78bfa;border:1px solid rgba(124,58,237,0.3);padding:3px 10px;border-radius:8px;font-size:0.68rem;font-weight:700;">{{ $member->department }}</span>
                         </div>
                         @endif
                     </div>
@@ -165,9 +165,9 @@
         <div class="row g-4 justify-content-center">
             @foreach([['Dar es Salaam','Head Office','bi-building-fill','#004a99','Dar es Salaam, Tanzania','info@kasimbagu.com','+255 690 075 672','Mon–Fri: 8am–5pm · Sat: 9am–1pm'],['Moshi, Kilimanjaro','Branch Office','bi-geo-alt-fill','#10b981','Moshi, Kilimanjaro, Tanzania','moshi@kasimbagu.com','+255 653 291 058','Mon–Fri: 8am–5pm · Sat: 9am–12pm']] as [$city,$type,$icon,$color,$addr,$email,$phone,$hours])
             <div class="col-lg-5">
-                <div class="rounded-4 p-4 p-lg-5" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">
+                <div class="rounded-3 p-4 p-lg-5" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">
                     <div class="d-flex align-items-center gap-3 mb-4">
-                        <div style="width:52px;height:52px;background:{{ $color }}22;border:1px solid {{ $color }}44;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <div style="width:52px;height:52px;background:{{ $color }}22;border:1px solid {{ $color }}44;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                             <i class="bi {{ $icon }}" style="color:{{ $color }};font-size:1.3rem;"></i>
                         </div>
                         <div>

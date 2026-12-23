@@ -15,7 +15,7 @@
             linear-gradient(125deg,#061c3b 0%,#073c78 60%,#075985 100%);
         color:#fff;
     }
-    .blog-article-image { width:100%; max-height:510px; object-fit:cover; border-radius:20px; }
+    .blog-article-image { width:100%; max-height:510px; object-fit:cover; border-radius:8px; }
     .blog-article-content {
         color:#334155; font-size:1.08rem; line-height:1.9; overflow-wrap:anywhere;
     }
@@ -26,7 +26,7 @@
     .blog-article-content ul,.blog-article-content ol { margin-bottom:1.5rem; }
     .blog-related-card {
         display:block; height:100%; color:inherit; text-decoration:none; background:#fff;
-        border:1px solid #e5eaf1; border-radius:16px; overflow:hidden;
+        border:1px solid #e5eaf1; border-radius:8px; overflow:hidden;
         box-shadow:0 8px 24px rgba(15,37,67,.05); transition:transform .25s ease,box-shadow .25s ease;
     }
     .blog-related-card:hover { color:inherit; transform:translateY(-4px); box-shadow:0 16px 35px rgba(15,37,67,.12); }
@@ -69,7 +69,7 @@
                     <img src="{{ $blog->image_url ?? asset('images/blog-placeholder.svg') }}" alt="{{ $blog->title }}" class="blog-article-image mb-4">
 
                     @if($blog->excerpt)
-                    <div class="p-4 p-md-5 rounded-4 mb-4" style="background:#eaf3fc;border-left:4px solid #075985;">
+                    <div class="p-4 p-md-5 rounded-3 mb-4" style="background:#eaf3fc;border-left:4px solid #075985;">
                         <p class="mb-0 fs-5 text-secondary">{{ $blog->excerpt }}</p>
                     </div>
                     @endif
@@ -84,7 +84,7 @@
                 </article>
 
                 <aside class="col-lg-4">
-                    <div class="p-4 rounded-4 mb-4 text-white" style="background:linear-gradient(140deg,#073c78,#061c3b);">
+                    <div class="p-4 rounded-3 mb-4 text-white" style="background:linear-gradient(140deg,#073c78,#061c3b);">
                         <span class="small text-uppercase fw-bold" style="letter-spacing:.1em;color:#fbbf24;">Need expert support?</span>
                         <h2 class="h4 fw-bold mt-2">Put these insights into action.</h2>
                         <p class="small mb-4" style="color:#dbeafe;line-height:1.7;">Talk to our team about consultancy, legal, business, or travel support.</p>

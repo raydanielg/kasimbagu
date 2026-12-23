@@ -19,7 +19,7 @@
             <div class="swiper-wrapper">
 
                 <div class="swiper-slide h-auto">
-                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden hover-lift">
+                    <div class="card border-0 shadow-sm rounded-3 overflow-hidden hover-lift">
                         <div class="position-relative">
                             <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400&q=80" class="card-img-top" alt="Dubai" style="height:210px;object-fit:cover;">
                             <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 rounded-0 fw-bold">🇦🇪 UAE</span>
@@ -33,7 +33,7 @@
                 </div>
 
                 <div class="swiper-slide h-auto">
-                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden hover-lift">
+                    <div class="card border-0 shadow-sm rounded-3 overflow-hidden hover-lift">
                         <div class="position-relative">
                             <img src="https://images.unsplash.com/photo-1527838832700-5059252407fa?w=400&q=80" class="card-img-top" alt="Turkey" style="height:210px;object-fit:cover;">
                             <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 rounded-0 fw-bold">🇹🇷 Turkey</span>
@@ -47,7 +47,7 @@
                 </div>
 
                 <div class="swiper-slide h-auto">
-                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden hover-lift">
+                    <div class="card border-0 shadow-sm rounded-3 overflow-hidden hover-lift">
                         <div class="position-relative">
                             <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400&q=80" class="card-img-top" alt="London" style="height:210px;object-fit:cover;">
                             <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 rounded-0 fw-bold">🇬🇧 UK</span>
@@ -61,7 +61,7 @@
                 </div>
 
                 <div class="swiper-slide h-auto">
-                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden hover-lift">
+                    <div class="card border-0 shadow-sm rounded-3 overflow-hidden hover-lift">
                         <div class="position-relative">
                             <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=400&q=80" class="card-img-top" alt="USA" style="height:210px;object-fit:cover;">
                             <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 rounded-0 fw-bold">🇺🇸 USA</span>
@@ -75,7 +75,7 @@
                 </div>
 
                 <div class="swiper-slide h-auto">
-                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden hover-lift">
+                    <div class="card border-0 shadow-sm rounded-3 overflow-hidden hover-lift">
                         <div class="position-relative">
                             <img src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=400&q=80" class="card-img-top" alt="China" style="height:210px;object-fit:cover;">
                             <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 rounded-0 fw-bold">🇨🇳 China</span>
@@ -89,7 +89,7 @@
                 </div>
 
                 <div class="swiper-slide h-auto">
-                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden hover-lift">
+                    <div class="card border-0 shadow-sm rounded-3 overflow-hidden hover-lift">
                         <div class="position-relative">
                             <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=400&q=80" class="card-img-top" alt="India" style="height:210px;object-fit:cover;">
                             <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 rounded-0 fw-bold">🇮🇳 India</span>
@@ -110,5 +110,5 @@
 
 <style>
     .dest-pagination .swiper-pagination-bullet { width: 10px; height: 10px; background: #004a99; opacity: 0.3; }
-    .dest-pagination .swiper-pagination-bullet-active { width: 25px; border-radius: 20px; background: #004a99; opacity: 1; }
+    .dest-pagination .swiper-pagination-bullet-active { width: 25px; border-radius:8px; background: #004a99; opacity: 1; }
 </style>

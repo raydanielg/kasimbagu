@@ -13,7 +13,7 @@
     .k1-hero-content { position:relative; z-index:2; }
     .k1-hero-badge { background:rgba(255,193,7,0.92); color:#1a1a1a; padding:6px 18px; border-radius:50px; display:inline-block; font-weight:700; font-size:0.85rem; margin-bottom:22px; letter-spacing:0.5px; }
     .k1-hero .swiper-pagination-bullet { width:12px; height:12px; background:#fff; opacity:0.5; transition:all 0.3s ease; }
-    .k1-hero .swiper-pagination-bullet-active { width:32px; border-radius:20px; background:#ffc107; opacity:1; }
+    .k1-hero .swiper-pagination-bullet-active { width:32px; border-radius:8px; background:#ffc107; opacity:1; }
     @media(max-width:768px){ 
         .k1-hero { height: 480px; } 
         .k1-hero-content .btn { font-size: 0.9rem !important; padding: 0.5rem 1rem !important; }
@@ -49,7 +49,7 @@
         width: 56px;
         height: 56px;
         background: linear-gradient(135deg, #10b981, #059669);
-        border-radius: 14px;
+        border-radius:8px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -80,7 +80,7 @@
         height: 56px;
         background: rgba(251,146,60,0.15);
         border: 2px solid rgba(251,146,60,0.3);
-        border-radius: 14px;
+        border-radius:8px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -100,7 +100,7 @@
     }
     
     /* ── Interface cards ── */
-    .k1-iface-card { border-radius:20px; overflow:hidden; position:relative; height:360px; cursor:pointer; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+    .k1-iface-card { border-radius:8px; overflow:hidden; position:relative; height:360px; cursor:pointer; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
     .k1-iface-card img { width:100%; height:100%; object-fit:cover; transition:transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
     .k1-iface-card:hover img { transform:scale(1.1); }
     .k1-iface-card .overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(4,10,26,0.97) 0%,rgba(4,10,26,0.42) 55%,transparent 100%); transition:all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
@@ -108,11 +108,11 @@
     .k1-iface-card:hover { transform: translateY(-12px); box-shadow: 0 30px 60px rgba(0,0,0,0.3); }
     .k1-iface-card .card-content { position:absolute; bottom:0; left:0; right:0; padding:28px; transition: all 0.4s ease; }
     .k1-iface-card:hover .card-content { transform: translateY(-8px); }
-    .k1-iface-card .card-icon { width:50px; height:50px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:14px; transition: all 0.4s ease; }
+    .k1-iface-card .card-icon { width:50px; height:50px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:14px; transition: all 0.4s ease; }
     .k1-iface-card:hover .card-icon { transform: scale(1.15) rotate(5deg); }
     
     /* ── Service cards ── */
-    .k1-svc-card { background:#fff !important; border:1px solid #f1f5f9; border-radius:16px; padding:24px; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); height:100%; position: relative; overflow: hidden; }
+    .k1-svc-card { background:#fff !important; border:1px solid #f1f5f9; border-radius:8px; padding:24px; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); height:100%; position: relative; overflow: hidden; }
     .k1-svc-card::before { content:''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--gold), #e8b84b); transform: scaleX(0); transition: transform 0.4s ease; }
     .k1-svc-card:hover::before { transform: scaleX(1); }
     .k1-svc-card:hover { transform:translateY(-10px); box-shadow:0 25px 60px rgba(201,153,58,0.2); border-color:var(--gold); }
@@ -121,7 +121,7 @@
     .k1-svc-card * { color: #000000 !important; }
     .k1-svc-card .k1-svc-icon { color: white !important; }
     .k1-svc-card a { color: #000000 !important; }
-    .k1-svc-icon { width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; margin-bottom:16px; font-size:1.25rem; transition: all 0.4s ease; }
+    .k1-svc-icon { width:52px; height:52px; border-radius:8px; display:flex; align-items:center; justify-content:center; margin-bottom:16px; font-size:1.25rem; transition: all 0.4s ease; }
     .k1-svc-card:hover .k1-svc-icon { transform: scale(1.1) rotate(-5deg); }
     
     /* Force black text on legal section cards */
@@ -141,19 +141,19 @@
     .k1-section-divider { height:4px; background:linear-gradient(90deg,var(--gold),transparent); border-radius:2px; width:60px; margin:16px auto 0; }
     
     /* ── Why cards ── */
-    .k1-why-card { background:rgba(255,255,255,0.04); border:1px solid rgba(201,153,58,0.12); border-radius:18px; padding:28px; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; }
+    .k1-why-card { background:rgba(255,255,255,0.04); border:1px solid rgba(201,153,58,0.12); border-radius:8px; padding:28px; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; }
     .k1-why-card::before { content:''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(201,153,58,0.1) 0%, transparent 70%); opacity: 0; transition: opacity 0.5s ease; }
     .k1-why-card:hover::before { opacity: 1; }
     .k1-why-card:hover { background:rgba(201,153,58,0.08); border-color:rgba(201,153,58,0.4); transform:translateY(-8px); box-shadow: 0 20px 50px rgba(201,153,58,0.15); }
     
     /* ── Blog cards ── */
-    .k1-blog-card { border-radius:16px; overflow:hidden; border:1px solid #f1f5f9; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    .k1-blog-card { border-radius:8px; overflow:hidden; border:1px solid #f1f5f9; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
     .k1-blog-card:hover { transform:translateY(-10px); box-shadow:0 25px 60px rgba(0,0,0,0.12); }
     .k1-blog-card img { height:200px; object-fit:cover; width:100%; transition:transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
     .k1-blog-card:hover img { transform:scale(1.08); }
     
     /* ── Value cards ── */
-    .k1-value-card { background:#fff; border:1px solid #f1f5f9; border-radius:16px; padding:28px 20px; text-align:center; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; }
+    .k1-value-card { background:#fff; border:1px solid #f1f5f9; border-radius:8px; padding:28px 20px; text-align:center; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; }
     .k1-value-card::after { content:''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold), #e8b84b); transform: scaleX(0); transition: transform 0.4s ease; }
     .k1-value-card:hover::after { transform: scaleX(1); }
     .k1-value-card:hover { transform:translateY(-8px); box-shadow:0 20px 50px rgba(201,153,58,0.15); border-color:var(--gold); }
@@ -272,8 +272,8 @@
         </div>
         <div class="row g-4">
             <div class="col-lg-6 col-md-12 k1-animate-left k1-stagger-1">
-                <div class="p-4 p-lg-5 rounded-4 h-100" style="background:rgba(201,153,58,0.07);border:1px solid rgba(201,153,58,0.2);">
-                    <div style="width:56px;height:56px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:white;margin-bottom:20px;">
+                <div class="p-4 p-lg-5 rounded-3 h-100" style="background:rgba(201,153,58,0.07);border:1px solid rgba(201,153,58,0.2);">
+                    <div style="width:56px;height:56px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:white;margin-bottom:20px;">
                         <i class="bi bi-eye-fill"></i>
                     </div>
                     <h3 class="fw-bold text-white mb-3">Our Vision</h3>
@@ -281,8 +281,8 @@
                 </div>
             </div>
             <div class="col-lg-6 col-md-12 k1-animate-right k1-stagger-2">
-                <div class="p-4 p-lg-5 rounded-4 h-100" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
-                    <div style="width:56px;height:56px;background:linear-gradient(135deg,#1d4ed8,#3b82f6);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:white;margin-bottom:20px;">
+                <div class="p-4 p-lg-5 rounded-3 h-100" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
+                    <div style="width:56px;height:56px;background:linear-gradient(135deg,#1d4ed8,#3b82f6);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:white;margin-bottom:20px;">
                         <i class="bi bi-bullseye"></i>
                     </div>
                     <h3 class="fw-bold text-white mb-3">Our Mission</h3>
@@ -305,7 +305,7 @@
             @foreach($values as $v)
             <div class="col-lg-4 col-md-6">
                 <div class="k1-value-card">
-                    <div style="width:58px;height:58px;background:{{ $v['bg'] }};border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:{{ $v['color'] }};margin:0 auto 16px;border:1px solid {{ $v['bg'] }};">
+                    <div style="width:58px;height:58px;background:{{ $v['bg'] }};border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:{{ $v['color'] }};margin:0 auto 16px;border:1px solid {{ $v['bg'] }};">
                         <i class="bi {{ $v['icon'] }}"></i>
                     </div>
                     <h5 class="fw-bold mb-2">{{ $v['title'] }}</h5>
@@ -421,7 +421,7 @@
                 <p style="color:#94a3b8;font-size:1.05rem;line-height:1.85;max-width:560px;">Our legal team combines deep expertise with an approachable, client-centred philosophy. Whether you face a courtroom dispute, need a contract reviewed, or require immigration guidance — we are your dedicated legal partner.</p>
             </div>
             <div class="col-lg-5 col-md-12 k1-animate-right k1-stagger-2">
-                <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=700&q=80" alt="Legal" class="img-fluid rounded-4 shadow-lg">
+                <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=700&q=80" alt="Legal" class="img-fluid rounded-3 shadow-lg">
             </div>
         </div>
         <div class="row g-4">
@@ -446,7 +446,7 @@
         <div class="row g-3">
             <div class="col-lg-3 col-md-4 col-sm-6 k1-animate-scale k1-stagger-1">
                 <div class="p-4 rounded-3 h-100 text-center" style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,153,58,0.2);transition:all 0.3s ease;">
-                    <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.2rem;color:white;box-shadow:0 4px 12px rgba(201,153,58,0.3);">
+                    <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:6px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.2rem;color:white;box-shadow:0 4px 12px rgba(201,153,58,0.3);">
                         <i class="bi bi-receipt"></i>
                     </div>
                     <h6 class="fw-bold mb-2" style="color:#fed7aa;font-size:0.95rem;">TRAB & TRAT</h6>
@@ -455,7 +455,7 @@
             </div>
             <div class="col-lg-3 col-md-4 col-sm-6 k1-animate-scale k1-stagger-2">
                 <div class="p-4 rounded-3 h-100 text-center" style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,153,58,0.2);transition:all 0.3s ease;">
-                    <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.2rem;color:white;box-shadow:0 4px 12px rgba(201,153,58,0.3);">
+                    <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:6px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.2rem;color:white;box-shadow:0 4px 12px rgba(201,153,58,0.3);">
                         <i class="bi bi-building"></i>
                     </div>
                     <h6 class="fw-bold mb-2" style="color:#fed7aa;font-size:0.95rem;">COURT</h6>
@@ -464,7 +464,7 @@
             </div>
             <div class="col-lg-3 col-md-4 col-sm-6 k1-animate-scale k1-stagger-3">
                 <div class="p-4 rounded-3 h-100 text-center" style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,153,58,0.2);transition:all 0.3s ease;">
-                    <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.2rem;color:white;box-shadow:0 4px 12px rgba(201,153,58,0.3);">
+                    <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:6px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.2rem;color:white;box-shadow:0 4px 12px rgba(201,153,58,0.3);">
                         <i class="bi bi-people"></i>
                     </div>
                     <h6 class="fw-bold mb-2" style="color:#fed7aa;font-size:0.95rem;">CMA</h6>
@@ -473,7 +473,7 @@
             </div>
             <div class="col-lg-3 col-md-4 col-sm-6 k1-animate-scale k1-stagger-4">
                 <div class="p-4 rounded-3 h-100 text-center" style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,153,58,0.2);transition:all 0.3s ease;">
-                    <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.2rem;color:white;box-shadow:0 4px 12px rgba(201,153,58,0.3);">
+                    <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:6px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.2rem;color:white;box-shadow:0 4px 12px rgba(201,153,58,0.3);">
                         <i class="bi bi-shield-check"></i>
                     </div>
                     <h6 class="fw-bold mb-2" style="color:#fed7aa;font-size:0.95rem;">OMBUDSMAN</h6>
@@ -482,7 +482,7 @@
             </div>
             <div class="col-lg-3 col-md-4 col-sm-6 k1-animate-scale k1-stagger-5">
                 <div class="p-4 rounded-3 h-100 text-center" style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,153,58,0.2);transition:all 0.3s ease;">
-                    <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.2rem;color:white;box-shadow:0 4px 12px rgba(201,153,58,0.3);">
+                    <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:6px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.2rem;color:white;box-shadow:0 4px 12px rgba(201,153,58,0.3);">
                         <i class="bi bi-hammer"></i>
                     </div>
                     <h6 class="fw-bold mb-2" style="color:#fed7aa;font-size:0.95rem;">ARBITRATION</h6>
@@ -491,7 +491,7 @@
             </div>
             <div class="col-lg-3 col-md-4 col-sm-6 k1-animate-scale k1-stagger-6">
                 <div class="p-4 rounded-3 h-100 text-center" style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,153,58,0.2);transition:all 0.3s ease;">
-                    <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.2rem;color:white;box-shadow:0 4px 12px rgba(201,153,58,0.3);">
+                    <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:6px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.2rem;color:white;box-shadow:0 4px 12px rgba(201,153,58,0.3);">
                         <i class="bi bi-handshake"></i>
                     </div>
                     <h6 class="fw-bold mb-2" style="color:#fed7aa;font-size:0.95rem;">MEDIATION</h6>
@@ -500,7 +500,7 @@
             </div>
             <div class="col-lg-3 col-md-4 col-sm-6 k1-animate-scale k1-stagger-7">
                 <div class="p-4 rounded-3 h-100 text-center" style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,153,58,0.2);transition:all 0.3s ease;">
-                    <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.2rem;color:white;box-shadow:0 4px 12px rgba(201,153,58,0.3);">
+                    <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:6px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.2rem;color:white;box-shadow:0 4px 12px rgba(201,153,58,0.3);">
                         <i class="bi bi-chat-heart"></i>
                     </div>
                     <h6 class="fw-bold mb-2" style="color:#fed7aa;font-size:0.95rem;">CONCILLIATION</h6>
@@ -509,7 +509,7 @@
             </div>
             <div class="col-lg-3 col-md-4 col-sm-6 k1-animate-scale k1-stagger-8">
                 <div class="p-4 rounded-3 h-100 text-center" style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,153,58,0.2);transition:all 0.3s ease;">
-                    <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.2rem;color:white;box-shadow:0 4px 12px rgba(201,153,58,0.3);">
+                    <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:6px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.2rem;color:white;box-shadow:0 4px 12px rgba(201,153,58,0.3);">
                         <i class="bi bi-chat-square-text"></i>
                     </div>
                     <h6 class="fw-bold mb-2" style="color:#fed7aa;font-size:0.95rem;">NEGOTIATIONS</h6>
@@ -533,7 +533,7 @@
                 <p style="color:#94a3b8;font-size:1.05rem;line-height:1.85;max-width:580px;">We bridge academic knowledge with real-world impact. Our research and consultancy services help NGOs, institutions, and researchers turn ideas into funded, implemented projects.</p>
             </div>
             <div class="col-lg-5 col-md-12 k1-animate-right k1-stagger-2">
-                <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=700&q=80" alt="Research" class="img-fluid rounded-4 shadow-lg">
+                <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=700&q=80" alt="Research" class="img-fluid rounded-3 shadow-lg">
             </div>
         </div>
         <div class="row g-4">
@@ -606,7 +606,7 @@
                 <p style="color:#94a3b8;font-size:1.05rem;line-height:1.85;max-width:580px;">We are your trusted partner for building compliant, well-structured organizations. From the first registration to full operational compliance — we handle the complexity so you can focus on growth.</p>
             </div>
             <div class="col-lg-5 col-md-12 k1-animate-right k1-stagger-2">
-                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=80" alt="Company" class="img-fluid rounded-4 shadow-lg">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=80" alt="Company" class="img-fluid rounded-3 shadow-lg">
             </div>
         </div>
         <div class="row g-4">
@@ -648,7 +648,7 @@
         <div class="row g-4">
             @foreach($traServices as $i => $ts)
             <div class="col-lg-4 col-md-6 k1-animate-scale k1-stagger-{{ $i + 1 }}">
-                <div class="tra-service-card p-4 rounded-4 h-100 text-center">
+                <div class="tra-service-card p-4 rounded-3 h-100 text-center">
                     <div class="tra-service-icon">
                         <i class="bi {{ $ts['icon'] }}"></i>
                     </div>
@@ -660,7 +660,7 @@
         </div>
         <div class="row g-4 mt-4">
             <div class="col-lg-4 col-md-6 k1-animate-scale k1-stagger-1">
-                <div class="tra-service-card p-4 rounded-4 h-100 text-center">
+                <div class="tra-service-card p-4 rounded-3 h-100 text-center">
                     <div class="tra-service-icon">
                         <i class="bi bi-file-earmark-text"></i>
                     </div>
@@ -669,7 +669,7 @@
                 </div>
             </div>
             <div class="col-lg-4 col-md-6 k1-animate-scale k1-stagger-2">
-                <div class="tra-service-card p-4 rounded-4 h-100 text-center">
+                <div class="tra-service-card p-4 rounded-3 h-100 text-center">
                     <div class="tra-service-icon">
                         <i class="bi bi-clipboard-check"></i>
                     </div>
@@ -678,7 +678,7 @@
                 </div>
             </div>
             <div class="col-lg-4 col-md-6 k1-animate-scale k1-stagger-3">
-                <div class="tra-service-card p-4 rounded-4 h-100 text-center">
+                <div class="tra-service-card p-4 rounded-3 h-100 text-center">
                     <div class="tra-service-icon">
                         <i class="bi bi-shield-check"></i>
                     </div>
@@ -703,13 +703,13 @@
                 <p style="color:#94a3b8;font-size:1.05rem;line-height:1.85;max-width:580px;">We provide comprehensive registration and compliance services for NGOs, CBOs, CSOs, Charities, Foundations, Societies, and Trusts. Our team ensures your organization meets all regulatory requirements in Tanzania.</p>
             </div>
             <div class="col-lg-5 col-md-12 k1-animate-right k1-stagger-2">
-                <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=700&q=80" alt="NGO" class="img-fluid rounded-4 shadow-lg">
+                <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=700&q=80" alt="NGO" class="img-fluid rounded-3 shadow-lg">
             </div>
         </div>
         <div class="row g-4">
             @foreach($ngoServices as $i => $ng)
             <div class="col-lg-4 col-md-6 k1-animate-scale k1-stagger-{{ $i + 1 }}">
-                <div class="ngo-service-card p-4 rounded-4 h-100 text-center">
+                <div class="ngo-service-card p-4 rounded-3 h-100 text-center">
                     <div class="ngo-service-icon">
                         <i class="bi {{ $ng['icon'] }}"></i>
                     </div>
@@ -767,21 +767,15 @@
 
         {{-- Division header --}}
         <div class="text-center mb-5">
-            <span class="k1-section-badge"><i class="bi bi-boxes me-2"></i>Company Profile</span>
+            <span class="k1-section-badge"><i class="bi bi-boxes me-2"></i>Interface Five</span>
             <h2 class="display-4 fw-bold text-white mt-2" style="font-family:'EB Garamond',serif;">Inventory Management &amp; <span style="color:var(--gold);">Stock Verification</span></h2>
-            <p style="color:#94a3b8;margin:12px auto 0;max-width:720px;">A dedicated Kasimbagu division helping businesses maintain accurate inventory records through professional stock verification, asset audits, and inventory management solutions that reduce losses and improve decision-making.</p>
-            <div class="d-flex flex-wrap justify-content-center gap-3 mt-4" style="font-size:0.8rem;color:#94a3b8;">
-                <span><i class="bi bi-person-badge me-1" style="color:var(--gold);"></i>Presented by <strong class="text-white">Richard Gaspary Anselemi</strong></span>
-                <span><i class="bi bi-calendar3 me-1" style="color:var(--gold);"></i>December 2026</span>
-                <span><i class="bi bi-globe me-1" style="color:var(--gold);"></i>www.kasimbagu.com</span>
-            </div>
         </div>
 
         {{-- Overview & Mission --}}
         <div class="row g-4 mb-5">
             <div class="col-lg-6 k1-animate-left k1-stagger-1">
                 <div class="k1-why-card h-100 d-flex gap-4">
-                    <div style="width:54px;height:54px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.3rem;color:white;box-shadow:0 8px 24px rgba(0,0,0,0.3);">
+                    <div style="width:54px;height:54px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.3rem;color:white;box-shadow:0 8px 24px rgba(0,0,0,0.3);">
                         <i class="bi bi-building-gear"></i>
                     </div>
                     <div>
@@ -792,7 +786,7 @@
             </div>
             <div class="col-lg-6 k1-animate-right k1-stagger-2">
                 <div class="k1-why-card h-100 d-flex gap-4">
-                    <div style="width:54px;height:54px;background:linear-gradient(135deg,#0d9488,#0f766e);border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.3rem;color:white;box-shadow:0 8px 24px rgba(0,0,0,0.3);">
+                    <div style="width:54px;height:54px;background:linear-gradient(135deg,#0d9488,#0f766e);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.3rem;color:white;box-shadow:0 8px 24px rgba(0,0,0,0.3);">
                         <i class="bi bi-bullseye"></i>
                     </div>
                     <div>
@@ -816,7 +810,7 @@
             <div class="col-lg-4 col-md-6 k1-animate-scale k1-stagger-{{ $i + 1 }}">
                 <div class="k1-why-card h-100 text-center position-relative">
                     <div style="position:absolute;top:18px;right:22px;font-family:'EB Garamond',serif;font-size:2.6rem;font-weight:700;color:rgba(201,153,58,0.25);line-height:1;">{{ $goal['num'] }}</div>
-                    <div style="width:56px;height:56px;background:rgba(201,153,58,0.12);border:1px solid rgba(201,153,58,0.3);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;">
+                    <div style="width:56px;height:56px;background:rgba(201,153,58,0.12);border:1px solid rgba(201,153,58,0.3);border-radius:8px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;">
                         <i class="bi {{ $goal['icon'] }}" style="color:var(--gold);font-size:1.4rem;"></i>
                     </div>
                     <h5 class="fw-bold text-white mb-2">{{ $goal['title'] }}</h5>
@@ -840,7 +834,7 @@
             <div class="col-lg-3 col-md-6 k1-animate-scale k1-stagger-{{ $i + 1 }}">
                 <div class="k1-why-card h-100">
                     <div class="d-flex align-items-center gap-3 mb-3">
-                        <div style="width:46px;height:46px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.15rem;color:white;">
+                        <div style="width:46px;height:46px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.15rem;color:white;">
                             <i class="bi {{ $svc['icon'] }}"></i>
                         </div>
                         <span style="font-family:'EB Garamond',serif;font-size:1.8rem;font-weight:700;color:rgba(201,153,58,0.4);line-height:1;">{{ $svc['num'] }}</span>
@@ -887,7 +881,7 @@
                         ['icon'=>'bi-people-fill','text'=>'Solving Youth Problem by Employment']
                     ] as $m)
                     <div class="d-flex align-items-center gap-3 mb-3">
-                        <div style="width:40px;height:40px;background:rgba(201,153,58,0.12);border:1px solid rgba(201,153,58,0.3);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <div style="width:40px;height:40px;background:rgba(201,153,58,0.12);border:1px solid rgba(201,153,58,0.3);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                             <i class="bi {{ $m['icon'] }}" style="color:var(--gold);font-size:1rem;"></i>
                         </div>
                         <div class="text-white fw-semibold" style="font-size:0.95rem;line-height:1.5;">{!! $m['text'] !!}</div>
@@ -919,7 +913,7 @@
                     ] as $i => $why)
                     <div class="col-12 k1-animate-scale k1-stagger-{{ $i + 3 }}">
                         <div class="k1-why-card d-flex gap-4">
-                            <div style="width:50px;height:50px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.2rem;color:white;box-shadow:0 8px 24px rgba(0,0,0,0.3);">
+                            <div style="width:50px;height:50px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.2rem;color:white;box-shadow:0 8px 24px rgba(0,0,0,0.3);">
                                 <i class="bi {{ $why['icon'] }}"></i>
                             </div>
                             <div>
@@ -948,7 +942,7 @@
             ] as $i => $ind)
             <div class="col-lg-4 col-md-6 k1-animate-scale k1-stagger-{{ $i + 1 }}">
                 <div class="k1-why-card d-flex align-items-center gap-3" style="padding:20px 24px;">
-                    <div style="width:44px;height:44px;background:rgba(201,153,58,0.12);border:1px solid rgba(201,153,58,0.3);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <div style="width:44px;height:44px;background:rgba(201,153,58,0.12);border:1px solid rgba(201,153,58,0.3);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                         <i class="bi {{ $ind['icon'] }}" style="color:var(--gold);font-size:1.15rem;"></i>
                     </div>
                     <div class="text-white fw-semibold" style="font-size:0.92rem;">{{ $ind['name'] }}</div>
@@ -958,7 +952,7 @@
         </div>
 
         {{-- Division contacts --}}
-        <div class="p-4 p-lg-5 rounded-4 k1-animate-scale k1-stagger-3" style="background:rgba(201,153,58,0.08);border:1px solid rgba(201,153,58,0.28);backdrop-filter:blur(10px);">
+        <div class="p-4 p-lg-5 rounded-3 k1-animate-scale k1-stagger-3" style="background:rgba(201,153,58,0.08);border:1px solid rgba(201,153,58,0.28);backdrop-filter:blur(10px);">
             <div class="row g-4 align-items-center">
                 <div class="col-lg-4 text-center text-lg-start">
                     <div style="color:#94a3b8;font-size:0.72rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;margin-bottom:8px;">Our Contacts</div>
@@ -968,7 +962,7 @@
                     <div class="row g-3">
                         <div class="col-md-6">
                             <a href="tel:+255653291058" class="d-flex align-items-center gap-3 text-decoration-none">
-                                <div style="width:40px;height:40px;background:rgba(201,153,58,0.15);border:1px solid rgba(201,153,58,0.3);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                <div style="width:40px;height:40px;background:rgba(201,153,58,0.15);border:1px solid rgba(201,153,58,0.3);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                                     <i class="bi bi-telephone-fill" style="color:var(--gold);font-size:0.95rem;"></i>
                                 </div>
                                 <span class="text-white fw-semibold" style="font-size:0.92rem;">+255 653 291 058</span>
@@ -976,7 +970,7 @@
                         </div>
                         <div class="col-md-6">
                             <a href="mailto:info@kasimbagu.com" class="d-flex align-items-center gap-3 text-decoration-none">
-                                <div style="width:40px;height:40px;background:rgba(201,153,58,0.15);border:1px solid rgba(201,153,58,0.3);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                <div style="width:40px;height:40px;background:rgba(201,153,58,0.15);border:1px solid rgba(201,153,58,0.3);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                                     <i class="bi bi-envelope-fill" style="color:var(--gold);font-size:0.95rem;"></i>
                                 </div>
                                 <span class="text-white fw-semibold" style="font-size:0.92rem;">info@kasimbagu.com</span>
@@ -984,7 +978,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="d-flex align-items-center gap-3">
-                                <div style="width:40px;height:40px;background:rgba(201,153,58,0.15);border:1px solid rgba(201,153,58,0.3);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                <div style="width:40px;height:40px;background:rgba(201,153,58,0.15);border:1px solid rgba(201,153,58,0.3);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                                     <i class="bi bi-instagram" style="color:var(--gold);font-size:0.95rem;"></i>
                                 </div>
                                 <span class="text-white fw-semibold" style="font-size:0.92rem;">@kasimbaguconsultancyagency</span>
@@ -992,7 +986,7 @@
                         </div>
                         <div class="col-md-6">
                             <a href="https://www.kasimbagu.com" target="_blank" class="d-flex align-items-center gap-3 text-decoration-none">
-                                <div style="width:40px;height:40px;background:rgba(201,153,58,0.15);border:1px solid rgba(201,153,58,0.3);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                <div style="width:40px;height:40px;background:rgba(201,153,58,0.15);border:1px solid rgba(201,153,58,0.3);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                                     <i class="bi bi-globe" style="color:var(--gold);font-size:0.95rem;"></i>
                                 </div>
                                 <span class="text-white fw-semibold" style="font-size:0.92rem;">www.kasimbagu.com</span>
@@ -1021,7 +1015,7 @@
         </div>
         <div class="row g-4 align-items-stretch">
             <div class="col-lg-4 col-md-12 k1-animate-left k1-stagger-1">
-                <div class="p-4 p-lg-5 rounded-4 h-100" style="background:rgba(201,153,58,0.08);border:1px solid rgba(201,153,58,0.25);backdrop-filter:blur(10px);">
+                <div class="p-4 p-lg-5 rounded-3 h-100" style="background:rgba(201,153,58,0.08);border:1px solid rgba(201,153,58,0.25);backdrop-filter:blur(10px);">
                     <div class="text-center mb-4">
                         <div style="width:80px;height:80px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 8px 24px rgba(201,153,58,0.3);">
                             <i class="bi bi-award-fill text-white" style="font-size:2rem;"></i>
@@ -1044,7 +1038,7 @@
             <div class="col-lg-8 k1-animate-right k1-stagger-2">
                 <div class="row g-3 h-100">
                     <div class="col-md-6 k1-animate-scale k1-stagger-3">
-                        <div class="p-4 rounded-4 h-100" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);transition:all 0.3s ease;">
+                        <div class="p-4 rounded-3 h-100" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);transition:all 0.3s ease;">
                             <div style="color:var(--gold);font-size:1.8rem;margin-bottom:16px;"><i class="bi bi-building-fill"></i></div>
                             <div style="color:#94a3b8;font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;font-weight:700;margin-bottom:10px;">Head Office</div>
                             <div class="text-white fw-bold mb-1" style="font-size:1.1rem;">Dar es Salaam</div>
@@ -1053,7 +1047,7 @@
                         </div>
                     </div>
                     <div class="col-md-6 k1-animate-scale k1-stagger-4">
-                        <div class="p-4 rounded-4 h-100" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);transition:all 0.3s ease;">
+                        <div class="p-4 rounded-3 h-100" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);transition:all 0.3s ease;">
                             <div style="color:var(--gold);font-size:1.8rem;margin-bottom:16px;"><i class="bi bi-geo-alt-fill"></i></div>
                             <div style="color:#94a3b8;font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;font-weight:700;margin-bottom:10px;">Branch Office</div>
                             <div class="text-white fw-bold mb-1" style="font-size:1.1rem;">Moshi</div>
@@ -1062,7 +1056,7 @@
                         </div>
                     </div>
                     <div class="col-12 k1-animate-scale k1-stagger-5">
-                        <div class="p-4 rounded-4" style="background:rgba(201,153,58,0.06);border:1px solid rgba(201,153,58,0.18);">
+                        <div class="p-4 rounded-3" style="background:rgba(201,153,58,0.06);border:1px solid rgba(201,153,58,0.18);">
                             <div style="color:#94a3b8;font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;font-weight:700;margin-bottom:16px;">Areas of Practice</div>
                             <div class="d-flex flex-wrap gap-2">
                                 @foreach(['Legal Activities','Research Writing','Proposal Development','Company Registration','NGO/CSO Setup','Tax Compliance','Immigration Law','Arbitration','Business Plans','Org. Structuring'] as $area)
@@ -1114,7 +1108,7 @@
             ] as $i => $client)
             <div class="col-lg-4 col-md-6 k1-animate-scale k1-stagger-{{ $i + 1 }}">
                 <div class="k1-why-card h-100" style="background:rgba(255,255,255,0.04);border:1px solid rgba(201,153,58,0.12);">
-                    <div style="width:52px;height:52px;background:{{ $client['color'] }}22;border:1px solid {{ $client['color'] }}44;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+                    <div style="width:52px;height:52px;background:{{ $client['color'] }}22;border:1px solid {{ $client['color'] }}44;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
                         <i class="bi {{ $client['icon'] }}" style="color:{{ $client['color'] }};font-size:1.4rem;"></i>
                     </div>
                     <h5 class="fw-bold text-white mb-3" style="font-size:1.05rem;">{{ $client['title'] }}</h5>
@@ -1144,7 +1138,7 @@
             @foreach($whys as $i => $w)
             <div class="col-lg-6 col-md-12 k1-animate-scale k1-stagger-{{ $i + 1 }}">
                 <div class="k1-why-card d-flex gap-4">
-                    <div style="width:54px;height:54px;background:{{ $w['grad'] }};border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.3rem;color:white;box-shadow:0 8px 24px rgba(0,0,0,0.3);">
+                    <div style="width:54px;height:54px;background:{{ $w['grad'] }};border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.3rem;color:white;box-shadow:0 8px 24px rgba(0,0,0,0.3);">
                         <i class="bi {{ $w['icon'] }}"></i>
                     </div>
                     <div>
@@ -1169,7 +1163,7 @@
             <div class="swiper-wrapper">
                 @foreach($testi as $t)
                 <div class="swiper-slide">
-                    <div class="p-4 p-md-5 rounded-4 shadow-sm mx-2 h-100" style="background:white;border:1px solid #e8d9b8;">
+                    <div class="p-4 p-md-5 rounded-3 shadow-sm mx-2 h-100" style="background:white;border:1px solid #e8d9b8;">
                         <div style="color:var(--gold);font-size:3.5rem;line-height:1;font-family:'EB Garamond',serif;">&ldquo;</div>
                         <p style="font-size:1.05rem;line-height:1.85;color:#334155;font-family:'EB Garamond',serif;">{{ $t['q'] }}</p>
                         <div class="d-flex align-items-center gap-3 mt-4">
@@ -1208,10 +1202,10 @@
         <div class="row g-4">
             @forelse($blogs ?? [] as $i => $blog)
             <div class="col-lg-4 col-md-6 k1-animate-scale k1-stagger-{{ $i + 1 }}">
-                <div class="k1-blog-card h-100" style="border-radius:16px;overflow:hidden;border:1px solid #e8d9b8;transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);background:#fff;">
+                <div class="k1-blog-card h-100" style="border-radius:8px;overflow:hidden;border:1px solid #e8d9b8;transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);background:#fff;">
                     <div style="overflow:hidden;position:relative;">
                         <img src="{{ $blog->image_url ?? asset('images/blog-placeholder.svg') }}" alt="{{ $blog->title }}" style="width:100%;height:220px;object-fit:cover;transition:transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);">
-                        <div style="position:absolute;top:12px;left:12px;background:rgba(201,153,58,0.95);color:white;padding:6px 14px;border-radius:20px;font-size:0.75rem;font-weight:600;">{{ $blog->category }}</div>
+                        <div style="position:absolute;top:12px;left:12px;background:rgba(201,153,58,0.95);color:white;padding:6px 14px;border-radius:8px;font-size:0.75rem;font-weight:600;">{{ $blog->category }}</div>
                     </div>
                     <div class="p-4">
                         <div class="d-flex align-items-center gap-2 mb-3">
@@ -1225,7 +1219,7 @@
             </div>
             @empty
             <div class="col-12">
-                <div class="p-5 rounded-4 text-center" style="background:linear-gradient(135deg,rgba(201,153,58,0.05),rgba(201,153,58,0.02));border:2px dashed rgba(201,153,58,0.2);">
+                <div class="p-5 rounded-3 text-center" style="background:linear-gradient(135deg,rgba(201,153,58,0.05),rgba(201,153,58,0.02));border:2px dashed rgba(201,153,58,0.2);">
                     <div style="width:80px;height:80px;background:rgba(201,153,58,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
                         <i class="bi bi-newspaper" style="font-size:2.5rem;color:var(--gold);"></i>
                     </div>
@@ -1256,7 +1250,7 @@
         <div class="row g-4">
             @forelse($upcomingEvents ?? [] as $i => $event)
             <div class="col-lg-4 col-md-6 k1-animate-scale k1-stagger-{{ $i + 1 }}">
-                <div class="k1-blog-card h-100" style="border-radius:16px;overflow:hidden;border:1px solid #e8d9b8;transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);background:#fff;">
+                <div class="k1-blog-card h-100" style="border-radius:8px;overflow:hidden;border:1px solid #e8d9b8;transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);background:#fff;">
                     <div style="overflow:hidden;position:relative;">
                         @if($event->image)
                         <img src="{{ $event->image }}" alt="{{ $event->title }}" style="width:100%;height:220px;object-fit:cover;transition:transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);">
@@ -1265,7 +1259,7 @@
                             <i class="bi bi-calendar-event text-white" style="font-size:3rem;opacity:0.5;"></i>
                         </div>
                         @endif
-                        <div style="position:absolute;top:12px;right:12px;background:rgba(201,153,58,0.95);color:white;padding:6px 14px;border-radius:20px;font-size:0.75rem;font-weight:600;">
+                        <div style="position:absolute;top:12px;right:12px;background:rgba(201,153,58,0.95);color:white;padding:6px 14px;border-radius:8px;font-size:0.75rem;font-weight:600;">
                             <i class="bi bi-calendar3 me-1"></i>{{ $event->event_date ? $event->event_date->format('M d') : '' }}
                         </div>
                     </div>
@@ -1278,7 +1272,7 @@
             </div>
             @empty
             <div class="col-12">
-                <div class="p-5 rounded-4 text-center" style="background:linear-gradient(135deg,rgba(201,153,58,0.05),rgba(201,153,58,0.02));border:2px dashed rgba(201,153,58,0.2);">
+                <div class="p-5 rounded-3 text-center" style="background:linear-gradient(135deg,rgba(201,153,58,0.05),rgba(201,153,58,0.02));border:2px dashed rgba(201,153,58,0.2);">
                     <div style="width:80px;height:80px;background:rgba(201,153,58,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
                         <i class="bi bi-calendar-event" style="font-size:2.5rem;color:var(--gold);"></i>
                     </div>
@@ -1303,9 +1297,9 @@
             <div class="col-lg-5 col-md-12">
                 <h5 class="fw-bold mb-4">Our Offices</h5>
                 <div class="d-flex flex-column gap-3">
-                    <div class="p-4 rounded-4" style="background:white;border:1px solid #e8d9b8;">
+                    <div class="p-4 rounded-3" style="background:white;border:1px solid #e8d9b8;">
                         <div class="d-flex align-items-center gap-3 mb-3">
-                            <div style="width:44px;height:44px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-building-fill text-white"></i></div>
+                            <div style="width:44px;height:44px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-building-fill text-white"></i></div>
                             <div><div class="fw-bold" style="color:#1a202c;">Head Office</div><div class="text-secondary small">Dar es Salaam, Tanzania</div></div>
                         </div>
                         <div class="d-flex flex-column gap-2 ms-1" style="font-size:0.88rem;">
@@ -1313,9 +1307,9 @@
                             <a href="mailto:info@kasimbagu.com" class="text-decoration-none text-dark d-flex gap-2"><i class="bi bi-envelope-fill" style="color:var(--gold);"></i>info@kasimbagu.com</a>
                         </div>
                     </div>
-                    <div class="p-4 rounded-4" style="background:white;border:1px solid #e8d9b8;">
+                    <div class="p-4 rounded-3" style="background:white;border:1px solid #e8d9b8;">
                         <div class="d-flex align-items-center gap-3 mb-3">
-                            <div style="width:44px;height:44px;background:linear-gradient(135deg,#1d4ed8,#3b82f6);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-building text-white"></i></div>
+                            <div style="width:44px;height:44px;background:linear-gradient(135deg,#1d4ed8,#3b82f6);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-building text-white"></i></div>
                             <div><div class="fw-bold" style="color:#1a202c;">Branch Office</div><div class="text-secondary small">Moshi, Kilimanjaro, Tanzania</div></div>
                         </div>
                         <div class="d-flex flex-column gap-2 ms-1" style="font-size:0.88rem;">
@@ -1330,7 +1324,7 @@
                 </div>
             </div>
             <div class="col-lg-7 col-md-12">
-                <div class="p-4 p-md-5 rounded-4 bg-white shadow-sm" style="border:1px solid #e8d9b8;">
+                <div class="p-4 p-md-5 rounded-3 bg-white shadow-sm" style="border:1px solid #e8d9b8;">
                     <h5 class="fw-bold mb-4" style="font-family:'EB Garamond',serif;font-size:1.4rem;">Send Us a Message</h5>
                     <form id="consultancyContactForm" action="{{ route('inquiry.submit') }}" method="POST">
                         @csrf

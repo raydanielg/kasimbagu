@@ -24,7 +24,7 @@
         }
         .event-card {
             background: white;
-            border-radius: 12px;
+            border-radius:6px;
             overflow: hidden;
             transition: all 0.3s ease;
             border: 1px solid #e8d9b8;

@@ -16,7 +16,7 @@
     }
     .blog-card {
         overflow:hidden; height:100%; background:#fff; border:1px solid #e5eaf1;
-        border-radius:18px; box-shadow:0 8px 26px rgba(15,37,67,.06);
+        border-radius:8px; box-shadow:0 8px 26px rgba(15,37,67,.06);
         transition:transform .25s ease, box-shadow .25s ease;
     }
     .blog-card:hover { transform:translateY(-5px); box-shadow:0 18px 42px rgba(15,37,67,.13); }
@@ -78,7 +78,7 @@
                 </div>
                 @empty
                 <div class="col-12">
-                    <div class="text-center rounded-4 p-5 bg-white border">
+                    <div class="text-center rounded-3 p-5 bg-white border">
                         <i class="bi bi-journal-x text-secondary" style="font-size:3rem;"></i>
                         <h2 class="h4 mt-3">No articles published yet</h2>
                         <p class="text-secondary mb-0">Please check back soon for the latest insights from Kasimbagu.</p>

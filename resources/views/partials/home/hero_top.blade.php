@@ -6,7 +6,7 @@
     .floating-badge { background: rgba(255,193,7,0.92); color: #1a1a1a; padding: 6px 18px; border-radius: 50px; display: inline-block; font-weight: 700; font-size: 0.85rem; margin-bottom: 22px; letter-spacing: 0.5px; }
     .hero-pagination { bottom: 24px !important; }
     .hero-pagination .swiper-pagination-bullet { width: 12px; height: 12px; background: #fff; opacity: 0.5; transition: all 0.3s ease; }
-    .hero-pagination .swiper-pagination-bullet-active { width: 32px; border-radius: 20px; background: #ffc107; opacity: 1; }
+    .hero-pagination .swiper-pagination-bullet-active { width: 32px; border-radius:8px; background: #ffc107; opacity: 1; }
     @media (max-width: 768px) { 
         .hero-slider { height: 480px; } 
         .hero-content .btn { font-size: 0.9rem !important; padding: 0.5rem 1rem !important; }

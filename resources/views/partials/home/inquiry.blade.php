@@ -17,7 +17,7 @@
                         ['bi-whatsapp','+255 653 291 058','https://wa.me/255653291058']
                     ] as $item)
                     <div class="d-flex align-items-center gap-3">
-                        <div style="width:48px;height:48px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <div style="width:48px;height:48px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                             <i class="bi {{ $item[0] }}" style="color:#fbbf24;font-size:1.2rem;"></i>
                         </div>
                         <a href="{{ $item[2] }}" target="{{ str_starts_with($item[2],'http') ? '_blank' : '_self' }}" class="text-decoration-none" style="color:#e2e8f0;font-size:0.95rem;">{{ $item[1] }}</a>
@@ -28,7 +28,7 @@
 
             {{-- Right: Form --}}
             <div class="col-lg-8">
-                <div class="rounded-4 p-4 p-md-5" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);">
+                <div class="rounded-3 p-4 p-md-5" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);">
                     @if(session('success'))
                         <div class="alert alert-success rounded-3 mb-4">{{ session('success') }}</div>
                     @endif

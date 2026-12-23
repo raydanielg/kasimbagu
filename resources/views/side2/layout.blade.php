@@ -47,7 +47,7 @@
 <nav class="navbar navbar-expand-lg sticky-top" id="k2Nav">
     <div class="container">
         <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('travel') }}">
-            <div style="width:40px;height:40px;background:linear-gradient(135deg,#0284c7,#38bdf8);border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <div style="width:40px;height:40px;background:linear-gradient(135deg,#0284c7,#38bdf8);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                 <i class="bi bi-airplane-fill text-white" style="font-size:1.05rem;"></i>
             </div>
             <div style="line-height:1.1;">
@@ -80,7 +80,7 @@
 <div class="offcanvas offcanvas-start" tabindex="-1" id="k2Offcanvas" style="background:#020c1d;max-width:280px;">
     <div class="offcanvas-header py-4" style="border-bottom:1px solid rgba(255,255,255,0.07);">
         <div class="d-flex align-items-center gap-2">
-            <div style="width:36px;height:36px;background:linear-gradient(135deg,#0284c7,#38bdf8);border-radius:9px;display:flex;align-items:center;justify-content:center;">
+            <div style="width:36px;height:36px;background:linear-gradient(135deg,#0284c7,#38bdf8);border-radius:6px;display:flex;align-items:center;justify-content:center;">
                 <i class="bi bi-airplane-fill text-white" style="font-size:0.9rem;"></i>
             </div>
             <div style="line-height:1.1;">
@@ -115,7 +115,7 @@
         <div class="row gy-4">
             <div class="col-lg-4 col-md-6">
                 <div class="d-flex align-items-center gap-2 mb-3">
-                    <div style="width:38px;height:38px;background:linear-gradient(135deg,#0284c7,#38bdf8);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+                    <div style="width:38px;height:38px;background:linear-gradient(135deg,#0284c7,#38bdf8);border-radius:6px;display:flex;align-items:center;justify-content:center;">
                         <i class="bi bi-airplane-fill text-white" style="font-size:1rem;"></i>
                     </div>
                     <div style="line-height:1.1;">
