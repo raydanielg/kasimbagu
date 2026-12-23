@@ -777,12 +777,16 @@
         </div>
         <div class="row g-4 mb-5">
             @foreach([
-                ['num'=>'01','icon'=>'bi-clipboard2-check-fill','title'=>'Physical Stock Taking & Warehouse Consultancy'],
-                ['num'=>'02','icon'=>'bi-search-heart','title'=>'Asset Verification & Stock Investigation Services'],
-                ['num'=>'03','icon'=>'bi-arrow-left-right','title'=>'Inventory Reconciliation & Inventory Audit Support'],
-                ['num'=>'04','icon'=>'bi-upc-scan','title'=>'Barcode & Inventory System Setup']
+                ['num'=>'01','icon'=>'bi-clipboard2-check-fill','title'=>'Physical Stock Taking'],
+                ['num'=>'02','icon'=>'bi-box-seam-fill','title'=>'Warehouse Consultancy'],
+                ['num'=>'03','icon'=>'bi-search-heart','title'=>'Asset Verification'],
+                ['num'=>'04','icon'=>'bi-incognito','title'=>'Stock Investigation'],
+                ['num'=>'05','icon'=>'bi-arrow-left-right','title'=>'Inventory Reconciliation'],
+                ['num'=>'06','icon'=>'bi-file-earmark-check-fill','title'=>'Inventory Audit Support'],
+                ['num'=>'07','icon'=>'bi-upc-scan','title'=>'Barcode Setup'],
+                ['num'=>'08','icon'=>'bi-gear-fill','title'=>'Inventory System Setup']
             ] as $i => $svc)
-            <div class="col-lg-3 col-md-6 k1-animate-scale k1-stagger-{{ $i + 1 }}">
+            <div class="col-lg-3 col-md-6 k1-animate-scale k1-stagger-{{ ($i % 6) + 1 }}">
                 <div class="k1-why-card h-100">
                     <div class="d-flex align-items-center gap-3 mb-3">
                         <div style="width:46px;height:46px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.15rem;color:white;">
@@ -796,86 +800,8 @@
             @endforeach
         </div>
 
-        {{-- Milestones --}}
-        <div class="row g-4 mb-5 justify-content-center">
-            <div class="col-lg-6 col-md-10 k1-animate-scale k1-stagger-1">
-                <div class="k1-why-card h-100">
-                    <div style="color:#94a3b8;font-size:0.72rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;margin-bottom:20px;"><i class="bi bi-flag-fill me-2" style="color:var(--gold);"></i>Our Milestones</div>
-                    @foreach([
-                        ['icon'=>'bi-award-fill','text'=>'Founded &amp; Established in 2022'],
-                        ['icon'=>'bi-buildings-fill','text'=>'Worked with 10 Companies in East Africa'],
-                        ['icon'=>'bi-people-fill','text'=>'Solving Youth Problem by Employment']
-                    ] as $m)
-                    <div class="d-flex align-items-center gap-3 mb-3">
-                        <div style="width:40px;height:40px;background:rgba(201,153,58,0.12);border:1px solid rgba(201,153,58,0.3);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                            <i class="bi {{ $m['icon'] }}" style="color:var(--gold);font-size:1rem;"></i>
-                        </div>
-                        <div class="text-white fw-semibold" style="font-size:0.95rem;line-height:1.5;">{!! $m['text'] !!}</div>
-                    </div>
-                    @endforeach
-                    <div class="mt-4 pt-4" style="border-top:1px solid rgba(201,153,58,0.18);">
-                        <div style="color:#94a3b8;font-size:0.72rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;margin-bottom:14px;">Growth &amp; Expansion</div>
-                        <div class="d-flex align-items-end gap-2" style="height:110px;">
-                            @foreach([['year'=>'2022','h'=>28],['year'=>'2023','h'=>44],['year'=>'2024','h'=>62],['year'=>'2025','h'=>82],['year'=>'2026','h'=>100]] as $bar)
-                            <div class="flex-fill text-center">
-                                <div style="height:{{ $bar['h'] }}px;background:linear-gradient(180deg,var(--gold),#a07825);border-radius:6px 6px 0 0;transition:height 0.6s ease;"></div>
-                                <div style="color:#64748b;font-size:0.7rem;margin-top:8px;">{{ $bar['year'] }}</div>
-                            </div>
-                            @endforeach
-                        </div>
-                        <p style="color:#94a3b8;font-size:0.82rem;margin:14px 0 0;">Founded in 2022, the company keeps growing and offers quality services to its clients over the years.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        {{-- Division contacts --}}
-        <div class="p-4 p-lg-5 rounded-3 k1-animate-scale k1-stagger-3" style="background:rgba(201,153,58,0.08);border:1px solid rgba(201,153,58,0.28);backdrop-filter:blur(10px);">
-            <div class="row g-4 align-items-center">
-                <div class="col-lg-4 text-center text-lg-start">
-                    <div style="color:#94a3b8;font-size:0.72rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;margin-bottom:8px;">Our Contacts</div>
-                    <h4 class="fw-bold text-white mb-0" style="font-family:'EB Garamond',serif;">Contact Us <span style="color:var(--gold);">Via</span></h4>
-                </div>
-                <div class="col-lg-8">
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <a href="tel:+255653291058" class="d-flex align-items-center gap-3 text-decoration-none">
-                                <div style="width:40px;height:40px;background:rgba(201,153,58,0.15);border:1px solid rgba(201,153,58,0.3);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                                    <i class="bi bi-telephone-fill" style="color:var(--gold);font-size:0.95rem;"></i>
-                                </div>
-                                <span class="text-white fw-semibold" style="font-size:0.92rem;">+255 653 291 058</span>
-                            </a>
-                        </div>
-                        <div class="col-md-6">
-                            <a href="mailto:info@kasimbagu.com" class="d-flex align-items-center gap-3 text-decoration-none">
-                                <div style="width:40px;height:40px;background:rgba(201,153,58,0.15);border:1px solid rgba(201,153,58,0.3);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                                    <i class="bi bi-envelope-fill" style="color:var(--gold);font-size:0.95rem;"></i>
-                                </div>
-                                <span class="text-white fw-semibold" style="font-size:0.92rem;">info@kasimbagu.com</span>
-                            </a>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="d-flex align-items-center gap-3">
-                                <div style="width:40px;height:40px;background:rgba(201,153,58,0.15);border:1px solid rgba(201,153,58,0.3);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                                    <i class="bi bi-instagram" style="color:var(--gold);font-size:0.95rem;"></i>
-                                </div>
-                                <span class="text-white fw-semibold" style="font-size:0.92rem;">@kasimbaguconsultancyagency</span>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <a href="https://www.kasimbagu.com" target="_blank" class="d-flex align-items-center gap-3 text-decoration-none">
-                                <div style="width:40px;height:40px;background:rgba(201,153,58,0.15);border:1px solid rgba(201,153,58,0.3);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                                    <i class="bi bi-globe" style="color:var(--gold);font-size:0.95rem;"></i>
-                                </div>
-                                <span class="text-white fw-semibold" style="font-size:0.92rem;">www.kasimbagu.com</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="text-center mt-4">
-                <a href="{{ route('services') }}" class="btn btn-lg rounded-0 px-5 fw-bold text-dark" style="background:var(--gold);">Request This Service <i class="bi bi-arrow-right ms-2"></i></a>
-            </div>
+        <div class="text-center">
+            <a href="{{ route('services') }}" class="btn btn-lg rounded-0 px-5 fw-bold text-dark" style="background:var(--gold);">Request This Service <i class="bi bi-arrow-right ms-2"></i></a>
         </div>
     </div>
 </section>
