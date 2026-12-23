@@ -69,6 +69,41 @@
         color: #065f46;
     }
     
+    /* ── Inventory Division Service Cards ── */
+    .inv-service-card {
+        background: #fdf8ec;
+        border: 2px solid #f0e3bd;
+        transition: all 0.3s ease;
+    }
+    .inv-service-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--gold);
+        box-shadow: 0 18px 40px rgba(201,153,58,0.25);
+    }
+    .inv-service-icon {
+        width: 56px;
+        height: 56px;
+        background: linear-gradient(135deg, #c9993a, #a07825);
+        border-radius:8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 16px;
+        font-size: 1.4rem;
+        color: white;
+        box-shadow: 0 4px 12px rgba(201,153,58,0.3);
+    }
+    .inv-service-title {
+        color: #3b2d0c;
+        font-size: 1.05rem;
+        font-weight: 700;
+    }
+    .inv-service-desc {
+        font-size: 0.88rem;
+        line-height: 1.65;
+        color: #5c4a1e;
+    }
+    
     /* ── TRA Service Cards ── */
     .tra-service-card {
         background: rgba(255,255,255,0.05);
@@ -759,49 +794,43 @@
 </section>
 
 {{-- ═══ INVENTORY MANAGEMENT & STOCK VERIFICATION DIVISION ═══ --}}
-<section id="inventory-division" class="py-5 position-relative overflow-hidden k1-animate-on-scroll" style="background:linear-gradient(150deg,#0b1526 0%,#122036 50%,#0b1526 100%);">
-    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(201,153,58,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(201,153,58,0.05) 1px,transparent 1px);background-size:38px 38px;pointer-events:none;"></div>
-    <div style="position:absolute;top:-100px;right:-100px;width:440px;height:440px;background:radial-gradient(circle,rgba(201,153,58,0.22),transparent);border-radius:50%;filter:blur(70px);pointer-events:none;"></div>
-    <div style="position:absolute;bottom:-100px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(201,153,58,0.16),transparent);border-radius:50%;filter:blur(70px);pointer-events:none;"></div>
-    <div class="container py-4 position-relative" style="z-index:1;">
-
-        {{-- Division header --}}
-        <div class="text-center mb-5">
-            <span class="k1-section-badge"><i class="bi bi-boxes me-2"></i>Interface Five</span>
-            <h2 class="display-4 fw-bold text-white mt-2" style="font-family:'EB Garamond',serif;">Inventory Management &amp; <span style="color:var(--gold);">Stock Verification</span></h2>
+<section id="inventory-division" class="py-5 position-relative overflow-hidden k1-animate-on-scroll" style="background:linear-gradient(155deg,#3b2d0c 0%,#4a3a12 60%,#3b2d0c 100%);"><div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.04) 1px,transparent 1px);background-size:22px 22px;pointer-events:none;"></div>
+    <div class="container py-4">
+        <div class="row align-items-center g-5 mb-5">
+            <div class="col-lg-7 col-md-12 k1-animate-left k1-stagger-1">
+                <span class="k1-section-badge" style="background:rgba(201,153,58,0.15);border-color:rgba(201,153,58,0.3);color:var(--gold);"><i class="bi bi-boxes me-2"></i>Interface Five</span>
+                <h2 class="display-4 fw-bold text-white mt-2 mb-3" style="font-family:'EB Garamond',serif;">Inventory Management &amp; <span style="color:var(--gold);">Stock Verification</span></h2>
+                <p style="color:#d6cdb8;font-size:1.05rem;line-height:1.85;max-width:580px;">We help businesses maintain accurate inventory records through professional stock verification, asset audits, and inventory management solutions that reduce losses and improve decision-making.</p>
+            </div>
+            <div class="col-lg-5 col-md-12 k1-animate-right k1-stagger-2">
+                <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=700&q=80" alt="Inventory Management & Stock Verification" class="img-fluid rounded-3 shadow-lg">
+            </div>
         </div>
-
-        {{-- Services --}}
-        <div class="text-center mb-4">
-            <h3 class="fw-bold text-white" style="font-family:'EB Garamond',serif;font-size:2rem;">Our <span style="color:var(--gold);">Services</span></h3>
-        </div>
-        <div class="row g-4 mb-5">
+        <div class="row g-4">
             @foreach([
-                ['icon'=>'bi-clipboard2-check-fill','title'=>'Physical Stock Taking'],
-                ['icon'=>'bi-box-seam-fill','title'=>'Warehouse Consultancy'],
-                ['icon'=>'bi-search-heart','title'=>'Asset Verification'],
-                ['icon'=>'bi-incognito','title'=>'Stock Investigation'],
-                ['icon'=>'bi-arrow-left-right','title'=>'Inventory Reconciliation'],
-                ['icon'=>'bi-file-earmark-check-fill','title'=>'Inventory Audit Support'],
-                ['icon'=>'bi-upc-scan','title'=>'Barcode Setup'],
-                ['icon'=>'bi-gear-fill','title'=>'Inventory System Setup']
+                ['icon'=>'bi-clipboard2-check-fill','title'=>'Physical Stock Taking','desc'=>'Accurate physical counting and verification of stock levels to match records and expose discrepancies.'],
+                ['icon'=>'bi-box-seam-fill','title'=>'Warehouse Consultancy','desc'=>'Expert advice on warehouse layout, storage systems, and stock handling for efficient operations.'],
+                ['icon'=>'bi-search-heart','title'=>'Asset Verification','desc'=>'Verification and tagging of company assets to confirm existence, condition, and correct records.'],
+                ['icon'=>'bi-incognito','title'=>'Stock Investigation','desc'=>'Professional investigation of stock losses, theft, and irregularities with clear findings.'],
+                ['icon'=>'bi-arrow-left-right','title'=>'Inventory Reconciliation','desc'=>'Matching physical counts against system records and resolving variances accurately.'],
+                ['icon'=>'bi-file-earmark-check-fill','title'=>'Inventory Audit Support','desc'=>'Full support during internal and external audits with reliable inventory evidence.'],
+                ['icon'=>'bi-upc-scan','title'=>'Barcode Setup','desc'=>'Design and implementation of barcode labelling for fast and accurate stock tracking.'],
+                ['icon'=>'bi-gear-fill','title'=>'Inventory System Setup','desc'=>'Setting up inventory management systems that improve control, accuracy, and reporting.']
             ] as $i => $svc)
-            <div class="col-lg-3 col-md-6 k1-animate-scale k1-stagger-{{ ($i % 6) + 1 }}">
-                <div class="k1-why-card h-100">
-                    <div class="d-flex align-items-center gap-3 mb-3">
-                        <div style="width:46px;height:46px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.15rem;color:white;">
-                            <i class="bi {{ $svc['icon'] }}"></i>
-                        </div>
+            <div class="col-lg-4 col-md-6 k1-animate-scale k1-stagger-{{ ($i % 6) + 1 }}">
+                <div class="inv-service-card p-4 rounded-3 h-100 text-center">
+                    <div class="inv-service-icon">
+                        <i class="bi {{ $svc['icon'] }}"></i>
                     </div>
-                    <h6 class="fw-bold text-white mb-0" style="font-size:0.95rem;line-height:1.5;">{{ $svc['title'] }}</h6>
+                    <h5 class="fw-bold mb-2 text-center inv-service-title">{{ $svc['title'] }}</h5>
+                    <p class="mb-0 text-center inv-service-desc">{{ $svc['desc'] }}</p>
                 </div>
             </div>
             @endforeach
         </div>
-
-        <div class="text-center">
-            <a href="{{ route('inventory-division-profile') }}" target="_blank" class="btn btn-lg rounded-0 px-5 fw-bold text-dark" style="background:rgba(201,153,58,0.15);border:1px solid rgba(201,153,58,0.4);color:var(--gold);">
-                <i class="bi bi-file-earmark-pdf-fill me-2"></i>View Our Services
+        <div class="text-center mt-5">
+            <a href="{{ route('inventory-division-profile') }}" target="_blank" class="btn btn-lg rounded-0 px-5 fw-bold text-white" style="background:rgba(201,153,58,0.2);border:1px solid rgba(201,153,58,0.5);color:#fff;">
+                <i class="bi bi-file-earmark-pdf-fill me-2"></i>View Profile
             </a>
             <a href="{{ route('services') }}" class="btn btn-lg rounded-0 px-5 fw-bold text-dark ms-3" style="background:var(--gold);">Request This Service <i class="bi bi-arrow-right ms-2"></i></a>
         </div>
