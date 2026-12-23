@@ -771,55 +771,6 @@
             <h2 class="display-4 fw-bold text-white mt-2" style="font-family:'EB Garamond',serif;">Inventory Management &amp; <span style="color:var(--gold);">Stock Verification</span></h2>
         </div>
 
-        {{-- Overview & Mission --}}
-        <div class="row g-4 mb-5">
-            <div class="col-lg-6 k1-animate-left k1-stagger-1">
-                <div class="k1-why-card h-100 d-flex gap-4">
-                    <div style="width:54px;height:54px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.3rem;color:white;box-shadow:0 8px 24px rgba(0,0,0,0.3);">
-                        <i class="bi bi-building-gear"></i>
-                    </div>
-                    <div>
-                        <div style="color:#94a3b8;font-size:0.72rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;margin-bottom:8px;">Company Overview</div>
-                        <p style="color:#e2e8f0;font-size:0.95rem;line-height:1.8;margin:0;">We help businesses maintain accurate inventory records through professional stock verification, asset audits, and inventory management solutions that reduce losses and improve decision-making.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-6 k1-animate-right k1-stagger-2">
-                <div class="k1-why-card h-100 d-flex gap-4">
-                    <div style="width:54px;height:54px;background:linear-gradient(135deg,#0d9488,#0f766e);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.3rem;color:white;box-shadow:0 8px 24px rgba(0,0,0,0.3);">
-                        <i class="bi bi-bullseye"></i>
-                    </div>
-                    <div>
-                        <div style="color:#94a3b8;font-size:0.72rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;margin-bottom:8px;">Our Mission</div>
-                        <p style="color:#e2e8f0;font-size:0.95rem;line-height:1.8;margin:0;">Empowering businesses with accurate inventory data, strong internal controls, and reliable verification solutions — helping organisations improve accountability and operational efficiency.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        {{-- Company Goals --}}
-        <div class="text-center mb-4">
-            <h3 class="fw-bold text-white" style="font-family:'EB Garamond',serif;font-size:2rem;">Company <span style="color:var(--gold);">Goals</span></h3>
-        </div>
-        <div class="row g-4 mb-5">
-            @foreach([
-                ['num'=>'01','icon'=>'bi-trophy-fill','title'=>'Leadership','desc'=>'Become a trusted industry leader in inventory verification.'],
-                ['num'=>'02','icon'=>'bi-diagram-3-fill','title'=>'Expansion','desc'=>'Expand across Tanzania and East Africa.'],
-                ['num'=>'03','icon'=>'bi-graph-up-arrow','title'=>'Growth','desc'=>'Achieve sustainable business growth.']
-            ] as $i => $goal)
-            <div class="col-lg-4 col-md-6 k1-animate-scale k1-stagger-{{ $i + 1 }}">
-                <div class="k1-why-card h-100 text-center position-relative">
-                    <div style="position:absolute;top:18px;right:22px;font-family:'EB Garamond',serif;font-size:2.6rem;font-weight:700;color:rgba(201,153,58,0.25);line-height:1;">{{ $goal['num'] }}</div>
-                    <div style="width:56px;height:56px;background:rgba(201,153,58,0.12);border:1px solid rgba(201,153,58,0.3);border-radius:8px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;">
-                        <i class="bi {{ $goal['icon'] }}" style="color:var(--gold);font-size:1.4rem;"></i>
-                    </div>
-                    <h5 class="fw-bold text-white mb-2">{{ $goal['title'] }}</h5>
-                    <p style="color:#94a3b8;font-size:0.88rem;line-height:1.7;margin:0;">{{ $goal['desc'] }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-
         {{-- Services --}}
         <div class="text-center mb-4">
             <h3 class="fw-bold text-white" style="font-family:'EB Garamond',serif;font-size:2rem;">Our <span style="color:var(--gold);">Services</span></h3>
@@ -845,34 +796,9 @@
             @endforeach
         </div>
 
-        {{-- Service Process --}}
-        <div class="text-center mb-4">
-            <h3 class="fw-bold text-white" style="font-family:'EB Garamond',serif;font-size:2rem;">Our Service <span style="color:var(--gold);">Process</span></h3>
-        </div>
-        <div class="row g-4 mb-5">
-            @foreach([
-                ['step'=>'Step 1','icon'=>'bi-clipboard-data','title'=>'Assessment & Planning','desc'=>'Understanding client inventory systems and identifying key verification requirements.'],
-                ['step'=>'Step 2','icon'=>'bi-check2-square','title'=>'Verification & Reconciliation','desc'=>'Conducting physical counts, asset verification, and reconciling inventory records.'],
-                ['step'=>'Step 3','icon'=>'bi-file-earmark-bar-graph','title'=>'Reporting & Improvement','desc'=>'Providing detailed reports and practical recommendations to improve inventory control and accuracy.']
-            ] as $i => $proc)
-            <div class="col-lg-4 col-md-6 k1-animate-scale k1-stagger-{{ $i + 1 }}">
-                <div class="k1-why-card h-100 position-relative">
-                    <div class="d-flex align-items-center gap-3 mb-3">
-                        <div style="width:46px;height:46px;background:rgba(201,153,58,0.12);border:1px solid rgba(201,153,58,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                            <i class="bi {{ $proc['icon'] }}" style="color:var(--gold);font-size:1.15rem;"></i>
-                        </div>
-                        <span class="badge rounded-0 px-2 py-1" style="background:rgba(201,153,58,0.15);color:var(--gold);border:1px solid rgba(201,153,58,0.3);font-size:0.72rem;font-weight:700;letter-spacing:1px;">{{ $proc['step'] }}</span>
-                    </div>
-                    <h5 class="fw-bold text-white mb-2" style="font-size:1.05rem;">{{ $proc['title'] }}</h5>
-                    <p style="color:#94a3b8;font-size:0.88rem;line-height:1.7;margin:0;">{{ $proc['desc'] }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-
-        {{-- Milestones & Why Choose Us --}}
-        <div class="row g-4 mb-5">
-            <div class="col-lg-5 k1-animate-left k1-stagger-1">
+        {{-- Milestones --}}
+        <div class="row g-4 mb-5 justify-content-center">
+            <div class="col-lg-6 col-md-10 k1-animate-scale k1-stagger-1">
                 <div class="k1-why-card h-100">
                     <div style="color:#94a3b8;font-size:0.72rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;margin-bottom:20px;"><i class="bi bi-flag-fill me-2" style="color:var(--gold);"></i>Our Milestones</div>
                     @foreach([
@@ -901,54 +827,6 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-7 k1-animate-right k1-stagger-2">
-                <div class="row g-4 h-100">
-                    <div class="col-12">
-                        <div style="color:#94a3b8;font-size:0.72rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;"><i class="bi bi-patch-check-fill me-2" style="color:var(--gold);"></i>Why Choose Us?</div>
-                    </div>
-                    @foreach([
-                        ['icon'=>'bi-graph-up','title'=>'Growth & Expansion','desc'=>'Founded in 2022, the company keeps growing and offers quality services to its clients over the years.'],
-                        ['icon'=>'bi-people-fill','title'=>'Experienced Team','desc'=>'A team that has been together since establishment, ready to offer quality services.'],
-                        ['icon'=>'bi-shield-lock-fill','title'=>'Confidential Service','desc'=>'Information and documents shared in the process are strictly confidential between us and the client.']
-                    ] as $i => $why)
-                    <div class="col-12 k1-animate-scale k1-stagger-{{ $i + 3 }}">
-                        <div class="k1-why-card d-flex gap-4">
-                            <div style="width:50px;height:50px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.2rem;color:white;box-shadow:0 8px 24px rgba(0,0,0,0.3);">
-                                <i class="bi {{ $why['icon'] }}"></i>
-                            </div>
-                            <div>
-                                <h5 class="fw-bold text-white mb-2" style="font-size:1.05rem;">{{ $why['title'] }}</h5>
-                                <p style="color:#94a3b8;font-size:0.88rem;line-height:1.7;margin:0;">{{ $why['desc'] }}</p>
-                            </div>
-                        </div>
-                    </div>
-                    @endforeach
-                </div>
-            </div>
-        </div>
-
-        {{-- Industries We Serve --}}
-        <div class="text-center mb-4">
-            <h3 class="fw-bold text-white" style="font-family:'EB Garamond',serif;font-size:2rem;">The Industries We <span style="color:var(--gold);">Serve</span></h3>
-        </div>
-        <div class="row g-3 mb-5">
-            @foreach([
-                ['icon'=>'bi-bank2','name'=>'Government Institutions & Companies'],
-                ['icon'=>'bi-hospital-fill','name'=>'Hospitals & Pharmacies'],
-                ['icon'=>'bi-mortarboard-fill','name'=>'Schools & Universities'],
-                ['icon'=>'bi-cart3','name'=>'Supermarkets'],
-                ['icon'=>'bi-globe2','name'=>'NGOs, Societies & Trusts'],
-                ['icon'=>'bi-gear-wide-connected','name'=>'Manufacturing & Warehouses']
-            ] as $i => $ind)
-            <div class="col-lg-4 col-md-6 k1-animate-scale k1-stagger-{{ $i + 1 }}">
-                <div class="k1-why-card d-flex align-items-center gap-3" style="padding:20px 24px;">
-                    <div style="width:44px;height:44px;background:rgba(201,153,58,0.12);border:1px solid rgba(201,153,58,0.3);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                        <i class="bi {{ $ind['icon'] }}" style="color:var(--gold);font-size:1.15rem;"></i>
-                    </div>
-                    <div class="text-white fw-semibold" style="font-size:0.92rem;">{{ $ind['name'] }}</div>
-                </div>
-            </div>
-            @endforeach
         </div>
 
         {{-- Division contacts --}}
