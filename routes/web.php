@@ -24,6 +24,9 @@ Route::get('/consultacy', [App\Http\Controllers\PageController::class, 'side1Ind
 Route::get('/company-profile', function () {
     return view('side1.pdfview');
 })->name('company-profile');
+Route::get('/inventory-division-profile', function () {
+    return view('side1.inventory-pdfview');
+})->name('inventory-division-profile');
 
 // Site 2: Kasimbagu Travelling Agency
 Route::get('/travel', function () {

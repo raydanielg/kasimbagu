@@ -777,14 +777,14 @@
         </div>
         <div class="row g-4 mb-5">
             @foreach([
-                ['num'=>'01','icon'=>'bi-clipboard2-check-fill','title'=>'Physical Stock Taking'],
-                ['num'=>'02','icon'=>'bi-box-seam-fill','title'=>'Warehouse Consultancy'],
-                ['num'=>'03','icon'=>'bi-search-heart','title'=>'Asset Verification'],
-                ['num'=>'04','icon'=>'bi-incognito','title'=>'Stock Investigation'],
-                ['num'=>'05','icon'=>'bi-arrow-left-right','title'=>'Inventory Reconciliation'],
-                ['num'=>'06','icon'=>'bi-file-earmark-check-fill','title'=>'Inventory Audit Support'],
-                ['num'=>'07','icon'=>'bi-upc-scan','title'=>'Barcode Setup'],
-                ['num'=>'08','icon'=>'bi-gear-fill','title'=>'Inventory System Setup']
+                ['icon'=>'bi-clipboard2-check-fill','title'=>'Physical Stock Taking'],
+                ['icon'=>'bi-box-seam-fill','title'=>'Warehouse Consultancy'],
+                ['icon'=>'bi-search-heart','title'=>'Asset Verification'],
+                ['icon'=>'bi-incognito','title'=>'Stock Investigation'],
+                ['icon'=>'bi-arrow-left-right','title'=>'Inventory Reconciliation'],
+                ['icon'=>'bi-file-earmark-check-fill','title'=>'Inventory Audit Support'],
+                ['icon'=>'bi-upc-scan','title'=>'Barcode Setup'],
+                ['icon'=>'bi-gear-fill','title'=>'Inventory System Setup']
             ] as $i => $svc)
             <div class="col-lg-3 col-md-6 k1-animate-scale k1-stagger-{{ ($i % 6) + 1 }}">
                 <div class="k1-why-card h-100">
@@ -792,7 +792,6 @@
                         <div style="width:46px;height:46px;background:linear-gradient(135deg,var(--gold),#a07825);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.15rem;color:white;">
                             <i class="bi {{ $svc['icon'] }}"></i>
                         </div>
-                        <span style="font-family:'EB Garamond',serif;font-size:1.8rem;font-weight:700;color:rgba(201,153,58,0.4);line-height:1;">{{ $svc['num'] }}</span>
                     </div>
                     <h6 class="fw-bold text-white mb-0" style="font-size:0.95rem;line-height:1.5;">{{ $svc['title'] }}</h6>
                 </div>
@@ -801,7 +800,10 @@
         </div>
 
         <div class="text-center">
-            <a href="{{ route('services') }}" class="btn btn-lg rounded-0 px-5 fw-bold text-dark" style="background:var(--gold);">Request This Service <i class="bi bi-arrow-right ms-2"></i></a>
+            <a href="{{ route('inventory-division-profile') }}" target="_blank" class="btn btn-lg rounded-0 px-5 fw-bold text-dark" style="background:rgba(201,153,58,0.15);border:1px solid rgba(201,153,58,0.4);color:var(--gold);">
+                <i class="bi bi-file-earmark-pdf-fill me-2"></i>View Our Services
+            </a>
+            <a href="{{ route('services') }}" class="btn btn-lg rounded-0 px-5 fw-bold text-dark ms-3" style="background:var(--gold);">Request This Service <i class="bi bi-arrow-right ms-2"></i></a>
         </div>
     </div>
 </section>
